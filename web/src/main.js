@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { buildSrinagarWorld, SRINAGAR_DISTRICTS } from './world/srinagarWorld.js';
-import { KashmirAtmosphere } from './atmosphere/kashmirWeather.js';
+import { KashmirAtmosphere, KASHMIR_SEASONS } from './atmosphere/kashmirWeather.js';
 import { TrafficAndShikaras } from './entities/trafficAndBoats.js';
 import { PlayerController } from './entities/playerController.js';
 import { MissionSystem, MISSION_CATALOG } from './missions/missionSystem.js';
+import { CityAudioEngine } from './audio/cityAudio.js';
+import { SrinagarAssetLoader } from './assets/assetLoader.js';
 
 function initApp() {
   const mount = document.getElementById('viewport');
@@ -40,11 +42,15 @@ function initApp() {
   scene.add(sunLight.target);
 
   const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const { waterMaterial, colliders, worldRefs } = buildSrinagarWorld(scene, maxAnisotropy);
+  const { waterMaterial, colliders, updateCityDetails, worldRefs } = buildSrinagarWorld(scene, maxAnisotropy);
   const atmosphere = new KashmirAtmosphere(scene, renderer, sunLight, hemiLight, waterMaterial, worldRefs);
   const traffic = new TrafficAndShikaras(scene);
   const player = new PlayerController(scene, camera, colliders, atmosphere);
   const missions = new MissionSystem(scene);
+  const audio = new CityAudioEngine();
+  // Asset loader ready for optional Blender-exported .glb hero overrides
+  const assetLoader = new SrinagarAssetLoader(renderer);
+  window.__SRINAGAR_ASSETS__ = assetLoader;
 
   const seasonSelect = document.getElementById('season-select');
   const timeSlider = document.getElementById('time-slider');
@@ -54,7 +60,14 @@ function initApp() {
   const hudMission = document.getElementById('hud-mission');
   const hudSpeed = document.getElementById('hud-speed');
   const hudGrip = document.getElementById('hud-grip');
+  const gripBar = document.getElementById('grip-bar');
+  const hudScore = document.getElementById('hud-score');
+  const hudClock = document.getElementById('hud-clock');
+  const hudSeasonBadge = document.getElementById('hud-season-badge');
   const sirenBtn = document.getElementById('btn-siren');
+  const audioBtn = document.getElementById('btn-audio');
+  const drawerBtn = document.getElementById('btn-drawer');
+  const drawerEl = document.getElementById('control-drawer');
   const minimap = document.getElementById('minimap');
   const mctx = minimap.getContext('2d');
 
@@ -69,11 +82,29 @@ function initApp() {
 
   const syncClimate = () => {
     const h = parseFloat(timeSlider.value);
-    timeLabel.textContent = formatTime(h);
+    const str = formatTime(h);
+    timeLabel.textContent = str;
+    hudClock.textContent = str;
+    hudSeasonBadge.textContent = (KASHMIR_SEASONS[seasonSelect.value]?.label || 'Harud').split(' ')[0];
     atmosphere.apply(seasonSelect.value, h);
   };
   seasonSelect.addEventListener('change', syncClimate);
   timeSlider.addEventListener('input', syncClimate);
+
+  audioBtn.addEventListener('click', () => {
+    const on = audio.toggle();
+    audioBtn.textContent = on ? 'Audio: On' : 'Audio: Off';
+    audioBtn.classList.toggle('active', on);
+  });
+
+  const toggleDrawer = () => {
+    const collapsed = drawerEl.classList.toggle('collapsed');
+    drawerBtn.classList.toggle('active', !collapsed);
+  };
+  drawerBtn.addEventListener('click', toggleDrawer);
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyM') toggleDrawer();
+  });
 
   document.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => player.setMode(btn.getAttribute('data-mode')));
@@ -104,7 +135,7 @@ function initApp() {
   const missionRow = document.getElementById('mission-bar');
   for (const m of MISSION_CATALOG) {
     const b = document.createElement('button');
-    b.className = 'pill mission-btn';
+    b.className = 'pill';
     b.textContent = m.title;
     b.title = m.desc;
     b.addEventListener('click', () => missions.startMission(m.id, player));
@@ -139,23 +170,35 @@ function initApp() {
     return best.name;
   }
 
-  function drawMinimap(pos) {
+  function drawMinimap(pos, headingRad) {
     const w = minimap.width;
     const h = minimap.height;
     mctx.clearRect(0, 0, w, h);
-    mctx.fillStyle = '#0d1824';
+    mctx.fillStyle = '#0f1b28';
     mctx.fillRect(0, 0, w, h);
+
+    // Subtle city grid lines
+    mctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+    mctx.lineWidth = 1;
+    for (let gx = 0; gx < w; gx += 28) {
+      mctx.beginPath(); mctx.moveTo(gx, 0); mctx.lineTo(gx, h); mctx.stroke();
+    }
+    for (let gy = 0; gy < h; gy += 28) {
+      mctx.beginPath(); mctx.moveTo(0, gy); mctx.lineTo(w, gy); mctx.stroke();
+    }
 
     const toMap = (wx, wz) => [((wx + 240) / 540) * w, ((wz + 250) / 490) * h];
 
+    // Dal Lake
     const [dx, dz] = toMap(190, -70);
-    mctx.fillStyle = 'rgba(14, 116, 144, 0.58)';
+    mctx.fillStyle = 'rgba(14, 116, 144, 0.62)';
     mctx.beginPath();
-    mctx.ellipse(dx, dz, 42, 66, 0, 0, Math.PI * 2);
+    mctx.ellipse(dx, dz, 36, 46, 0, 0, Math.PI * 2);
     mctx.fill();
 
-    mctx.strokeStyle = 'rgba(14, 116, 144, 0.68)';
-    mctx.lineWidth = 6;
+    // Jhelum River
+    mctx.strokeStyle = 'rgba(14, 116, 144, 0.72)';
+    mctx.lineWidth = 5;
     mctx.beginPath();
     const [j1x, j1y] = toMap(-230, 81);
     const [j2x, j2y] = toMap(90, 81);
@@ -163,29 +206,59 @@ function initApp() {
     mctx.lineTo(j2x, j2y);
     mctx.stroke();
 
+    // Road avenues
+    mctx.strokeStyle = 'rgba(203, 213, 225, 0.35)';
+    mctx.lineWidth = 2;
+    mctx.beginPath();
+    const [r1x, r1y] = toMap(-160, 35);
+    const [r2x, r2y] = toMap(75, 35);
+    mctx.moveTo(r1x, r1y); mctx.lineTo(r2x, r2y);
+    const [b1x, b1y] = toMap(75, -195);
+    mctx.moveTo(r2x, r2y); mctx.lineTo(b1x, b1y);
+    mctx.stroke();
+
     for (const dist of SRINAGAR_DISTRICTS) {
       const [mx, my] = toMap(dist.x, dist.z);
       mctx.fillStyle = dist.color;
       mctx.beginPath();
-      mctx.arc(mx, my, 3, 0, Math.PI * 2);
+      mctx.arc(mx, my, 2.8, 0, Math.PI * 2);
       mctx.fill();
     }
 
+    const [px, py] = toMap(pos.x, pos.z);
     const wp = missions.getActiveWaypoint();
     if (wp) {
       const [wx, wy] = toMap(wp.x, wp.z);
+      // GPS Route line
+      mctx.strokeStyle = '#38bdf8';
+      mctx.lineWidth = 2;
+      mctx.setLineDash([4, 3]);
+      mctx.beginPath();
+      mctx.moveTo(px, py);
+      mctx.lineTo(wx, wy);
+      mctx.stroke();
+      mctx.setLineDash([]);
+
       mctx.strokeStyle = '#22d3ee';
       mctx.lineWidth = 2;
       mctx.beginPath();
-      mctx.arc(wx, wy, 7, 0, Math.PI * 2);
+      mctx.arc(wx, wy, 6, 0, Math.PI * 2);
       mctx.stroke();
     }
 
-    const [px, py] = toMap(pos.x, pos.z);
+    // GTA-style directional player arrow
+    mctx.save();
+    mctx.translate(px, py);
+    mctx.rotate(-headingRad);
     mctx.fillStyle = '#ffffff';
     mctx.beginPath();
-    mctx.arc(px, py, 4, 0, Math.PI * 2);
+    mctx.moveTo(0, -6);
+    mctx.lineTo(4.5, 4.5);
+    mctx.lineTo(0, 2);
+    mctx.lineTo(-4.5, 4.5);
+    mctx.closePath();
     mctx.fill();
+    mctx.restore();
   }
 
   let lastTs = performance.now();
@@ -200,13 +273,20 @@ function initApp() {
     player.update(dt, elapsed);
     const pPos = player.getActivePosition();
     traffic.update(dt, elapsed, player.sirenOn && player.mode === 'ambulance', pPos);
+    updateCityDetails(dt, elapsed);
     atmosphere.update(dt, pPos, elapsed);
     missions.update(dt, elapsed, pPos);
 
-    hudMode.textContent = player.mode === 'ambulance' ? 'Ambulance SUV' : player.mode === 'shikara' ? 'Dal Shikara' : 'On Foot';
+    const speedKmh = Math.round(player.getSpeedKmh());
+    audio.update(speedKmh, player.mode === 'ambulance', player.sirenOn, elapsed);
+
+    hudMode.textContent = player.mode === 'ambulance' ? 'AMBULANCE SUV' : player.mode === 'shikara' ? 'DAL SHIKARA' : 'ON FOOT';
     hudDistrict.textContent = nearestDistrict(pPos);
-    hudSpeed.textContent = `${Math.round(player.getSpeedKmh())} km/h`;
-    hudGrip.textContent = `${Math.round(atmosphere.tireGrip * 100)}%`;
+    hudSpeed.textContent = `${speedKmh} KM/H`;
+    const gripPct = Math.round(atmosphere.tireGrip * 100);
+    hudGrip.textContent = `${gripPct}%`;
+    gripBar.style.width = `${gripPct}%`;
+    hudScore.textContent = `₹ ${(12500 + missions.completedCount * 5000).toLocaleString('en-IN')}`;
     sirenBtn.classList.toggle('active', player.sirenOn && player.mode === 'ambulance');
 
     if (missions.active) {
@@ -221,7 +301,8 @@ function initApp() {
       btn.classList.toggle('active', btn.getAttribute('data-mode') === player.mode);
     });
 
-    drawMinimap(pPos);
+    const heading = player.mode === 'ambulance' ? player.ambYaw : player.mode === 'shikara' ? player.boatYaw : player.yaw;
+    drawMinimap(pPos, heading);
     renderer.render(scene, camera);
   }
 

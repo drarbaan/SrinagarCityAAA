@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createKashmirTextures } from '../textures/pbrProcedural.js';
 import { createDalWaterMaterial } from '../shaders/dalWaterShader.js';
+import { OSM_BUILDINGS } from './srinagarOsmData.js';
 
 export const SRINAGAR_DISTRICTS = [
   { id: 'lal_chowk', name: 'Lal Chowk (Ghanta Ghar)', x: -135, z: 35, color: '#f59e0b' },
@@ -505,9 +506,123 @@ export function buildSrinagarWorld(scene, maxAnisotropy = 8) {
   for (let z = -160; z <= 30; z += 28) addLamp(66.5, z);
   for (let x = -140; x <= 60; x += 30) addLamp(x, 43.5);
 
+  // 11. Kashmiri Shopfront Signs on key avenue buildings
+  const signMats = tex.shopSigns.map(
+    (st) => new THREE.MeshStandardMaterial({ map: st, emissive: 0xffffff, emissiveMap: st, emissiveIntensity: 0.35, roughness: 0.4 })
+  );
+  const signPlacements = [
+    [-162, 19.3, 0, 10, 2.2, 0],
+    [-108, 19.3, 0, 10, 2.2, 2],
+    [44.2, 14, Math.PI / 2, 9.5, 2.2, 1],
+    [-6, 21.3, 0, 9.5, 2.2, 3]
+  ];
+  for (const [sx, sz, ry, sw, sh, idx] of signPlacements) {
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), signMats[idx % signMats.length]);
+    sign.position.set(sx, 3.9, sz);
+    sign.rotation.y = ry;
+    scene.add(sign);
+  }
+
+  // 12. Real OpenStreetMap Outer-District Kashmiri Building Blocks (non-blocking)
+  const osmGroup = new THREE.Group();
+  let osmPlaced = 0;
+  for (const ob of OSM_BUILDINGS) {
+    const ox = ob[0] + 50;
+    const oz = ob[1] - 50;
+    // Skip main drivable roads, plazas, and water basins
+    if (isWaterArea(ox, oz)) continue;
+    if (Math.abs(oz - 35) < 20 && ox > -175 && ox < 90) continue;
+    if (Math.abs(ox - 75) < 24 && oz > -205 && oz < 50) continue;
+    if (Math.abs(ox + 125) < 24 && oz > -175 && oz < 65) continue;
+    if (Math.hypot(ox + 135, oz - 35) < 38) continue;
+    if (ox < -250 || ox > 80 || oz < -240 || oz > 190) continue;
+
+    const w = Math.min(18, Math.max(5, ob[2]));
+    const d = Math.min(18, Math.max(5, ob[3]));
+    const h = ob[4] * 3.2;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), ob[6] ? taqMat : dhajjiMat);
+    mesh.position.set(ox, h / 2, oz);
+    mesh.rotation.y = ob[5];
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    osmGroup.add(mesh);
+    addCollider(ox, oz, w, d, h);
+    osmPlaced++;
+    if (osmPlaced >= 90) break;
+  }
+  scene.add(osmGroup);
+
+  // 13. Traffic Signals at Lal Chowk & Polo View Intersections
+  const signalHeads = [];
+  const sigGreenMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 1.6 });
+  const sigRedMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.2 });
+  for (const [tx, tz] of [[-112, 26], [-28, 26], [66, 26]]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 4.8, 8), poleMat);
+    post.position.set(tx, 2.4, tz);
+    scene.add(post);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.3, 0.5), poleMat);
+    box.position.set(tx, 4.6, tz);
+    scene.add(box);
+    const gBulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), sigGreenMat);
+    gBulb.position.set(tx, 4.3, tz + 0.26);
+    scene.add(gBulb);
+    const rBulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), sigRedMat);
+    rBulb.position.set(tx, 4.9, tz + 0.26);
+    scene.add(rBulb);
+    signalHeads.push({ gBulb, rBulb });
+  }
+
+  // 14. Instanced Sidewalk Pedestrians (40 citizens walking Lal Chowk & Boulevard)
+  const pedCount = 40;
+  const pedGeom = new THREE.CylinderGeometry(0.24, 0.34, 1.55, 8);
+  const pedMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 });
+  const pedInst = new THREE.InstancedMesh(pedGeom, pedMat, pedCount);
+  pedInst.castShadow = true;
+  const pedStates = [];
+  const pedPalette = [0x334155, 0x7c2d12, 0x1e3a8a, 0x3f6212, 0x581c87, 0x78350f];
+  const dummy = new THREE.Object3D();
+
+  for (let i = 0; i < pedCount; i++) {
+    const onBoulevard = i % 2 === 0;
+    const base = onBoulevard
+      ? { x: 65.8, z: -150 + i * 9, axis: 'z', min: -165, max: 32, dir: i % 4 === 0 ? 1 : -1 }
+      : { x: -150 + i * 5.2, z: 26.2, axis: 'x', min: -160, max: 62, dir: i % 3 === 0 ? 1 : -1 };
+    pedStates.push({ ...base, speed: 1.4 + (i % 4) * 0.35, phase: i * 0.7 });
+    pedInst.setColorAt(i, new THREE.Color(pedPalette[i % pedPalette.length]));
+  }
+  pedInst.instanceColor.needsUpdate = true;
+  scene.add(pedInst);
+
+  const updateCityDetails = (dt, elapsed) => {
+    // Cycle traffic lights every 8s
+    const greenOn = Math.floor(elapsed / 8) % 2 === 0;
+    sigGreenMat.emissiveIntensity = greenOn ? 1.8 : 0.15;
+    sigRedMat.emissiveIntensity = greenOn ? 0.15 : 1.8;
+
+    for (let i = 0; i < pedCount; i++) {
+      const p = pedStates[i];
+      if (p.axis === 'z') {
+        p.z += p.dir * p.speed * dt;
+        if (p.z > p.max) p.z = p.min;
+        if (p.z < p.min) p.z = p.max;
+      } else {
+        p.x += p.dir * p.speed * dt;
+        if (p.x > p.max) p.x = p.min;
+        if (p.x < p.min) p.x = p.max;
+      }
+      const bob = Math.abs(Math.sin(elapsed * 6.5 + p.phase)) * 0.08;
+      dummy.position.set(p.x, 0.85 + bob, p.z);
+      dummy.rotation.y = p.axis === 'z' ? (p.dir > 0 ? 0 : Math.PI) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+      dummy.updateMatrix();
+      pedInst.setMatrixAt(i, dummy.matrix);
+    }
+    pedInst.instanceMatrix.needsUpdate = true;
+  };
+
   return {
     waterMaterial,
     colliders,
+    updateCityDetails,
     worldRefs: {
       chinarMat,
       snowRoofMat,

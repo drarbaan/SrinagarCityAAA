@@ -2,7 +2,7 @@
   "FileVersion": 3,
   "EngineAssociation": "5.8",
   "Category": "",
-  "Description": "Srinagar: Valley of Reflections — AAA realistic open-world UE 5.8 project set in Srinagar, Kashmir.",
+  "Description": "Srinagar: Valley of Reflections — AAA realistic open-world UE 5.8 project set in Srinagar, Kashmir (with Pixel Streaming for browser delivery).",
   "Modules": [
     {
       "Name": "SrinagarCity",
@@ -42,6 +42,10 @@
     },
     {
       "Name": "PCG",
+      "Enabled": true
+    },
+    {
+      "Name": "PixelStreaming",
       "Enabled": true
     }
   ]

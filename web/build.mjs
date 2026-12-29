@@ -19,7 +19,7 @@ const jsCode = output[0].code;
 const template = await fs.readFile(path.join(root, 'src', 'index.html'), 'utf8');
 const finalHtml = template.replace(
   '<!-- BUNDLED_SCRIPT_PLACEHOLDER -->',
-  `<script>\n${jsCode}\n</script>`
+  () => `<script>\n${jsCode}\n</script>`
 );
 
 const distDir = path.join(root, 'dist');

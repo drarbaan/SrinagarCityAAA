@@ -1,0 +1,41 @@
+services:
+  signalling:
+    image: ghcr.io/epicgames/pixel-streaming-signalling-webserver:5.4
+    container_name: srinagar-ps-signalling
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - "--HttpPort=8080"
+      - "--StreamerPort=8888"
+      - "--SFUPort=8889"
+      - "--ServeHttps=false"
+      - "--peerConnectionOptions={\"iceServers\":[{\"urls\":[\"stun:stun.l.google.com:19302\"]}]}"
+
+  srinagar-ue5:
+    image: ghcr.io/epicgames/unreal-engine:runtime-pixel-streaming-5.4
+    container_name: srinagar-ue5-runtime
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      - signalling
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ../../Saved/Linux:/app/SrinagarCity:ro
+    command:
+      - "/app/SrinagarCity/SrinagarCity.sh"
+      - "-RenderOffScreen"
+      - "-PixelStreamingURL=ws://127.0.0.1:8888"
+      - "-PixelStreamingEncoderCodec=H264"
+      - "-PixelStreamingWebRTCMaxFps=60"
+      - "-PixelStreamingWebRTCMinBitrate=2000000"
+      - "-PixelStreamingWebRTCMaxBitrate=25000000"
+      - "-ResX=1920"
+      - "-ResY=1080"
+      - "-AudioMixer"
+      - "-Unattended"

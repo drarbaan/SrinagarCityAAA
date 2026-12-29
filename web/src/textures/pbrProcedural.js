@@ -330,5 +330,33 @@ export function createKashmirTextures(maxAnisotropy = 16) {
     }
   }, [1, 1], 2.2, maxAnisotropy);
 
-  return { taq, dhajji, asphalt, cobblestone, zincRoof, cedar, pinjraWindow };
+  // 8. Kashmiri Shopfront Signs
+  const makeSignTex = (title, sub, bgHex, fgHex) => {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, 512, 128);
+    ctx.strokeStyle = fgHex;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(8, 8, 496, 112);
+    ctx.fillStyle = fgHex;
+    ctx.font = 'bold 34px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, 256, 62);
+    ctx.font = '20px system-ui, sans-serif';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(sub, 256, 98);
+    return finalizeTexture(c, { repeat: [1, 1], srgb: true, anisotropy: maxAnisotropy });
+  };
+
+  const shopSigns = [
+    makeSignTex('KASHMIR SAFFRON & SHAWLS', 'LAL CHOWK HERITAGE EMPORIUM', '#3b1518', '#fbbf24'),
+    makeSignTex('DAL LAKE SHIKARA GHAT', 'BOULEVARD ROAD • SRINAGAR', '#0c2d48', '#38bdf8'),
+    makeSignTex('J&K EMERGENCY 108', 'RESIDENCY ROAD DISPATCH', '#1e293b', '#f87171'),
+    makeSignTex('CHINAR ARTISAN CAFE', 'POLO VIEW PROMENADE', '#143628', '#a7f3d0')
+  ];
+
+  return { taq, dhajji, asphalt, cobblestone, zincRoof, cedar, pinjraWindow, shopSigns };
 }

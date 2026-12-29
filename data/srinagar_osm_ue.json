@@ -1,0 +1,11592 @@
+{
+  "buildings": [
+    {
+      "center_cm": [
+        21864.9,
+        -65901.3
+      ],
+      "width_cm": 4790.5,
+      "depth_cm": 1846.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -85.41,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -21137.5,
+        -14918.4
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 3406.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -76.23,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        116726.8,
+        -6355.3
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4800.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 173.48,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        13154.4,
+        -61137.3
+      ],
+      "width_cm": 2521.7,
+      "depth_cm": 1719.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 4.69,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -16671.1,
+        -13255.2
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4800.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 149.47,
+      "name": "Dr Ali Jan Shopping Complex"
+    },
+    {
+      "center_cm": [
+        15298.4,
+        -60961.2
+      ],
+      "width_cm": 2356.4,
+      "depth_cm": 1719.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -175.31,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        18430.3,
+        -60704.7
+      ],
+      "width_cm": 2461.0,
+      "depth_cm": 1719.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 4.7,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -36914.6,
+        -6229.3
+      ],
+      "width_cm": 3394.0,
+      "depth_cm": 2942.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 15.78,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -39760.6,
+        2119.3
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 3852.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 18.85,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        90206.5,
+        -13613.6
+      ],
+      "width_cm": 2382.0,
+      "depth_cm": 2330.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 1.77,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -30902.2,
+        -1289.8
+      ],
+      "width_cm": 3363.6,
+      "depth_cm": 1892.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -71.92,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        93855.2,
+        -1026.6
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1284.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.09,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -13163.6,
+        6627.5
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2434.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 103.75,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        88547.1,
+        -3025.2
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1321.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.91,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -82586.1,
+        -30540.7
+      ],
+      "width_cm": 4766.1,
+      "depth_cm": 1724.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 106.65,
+      "name": "Chinar Commercial Complex"
+    },
+    {
+      "center_cm": [
+        84268.8,
+        77792.5
+      ],
+      "width_cm": 3685.6,
+      "depth_cm": 4349.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -23.45,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        26503.0,
+        16086.3
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2323.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.1,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        106423.2,
+        -48896.6
+      ],
+      "width_cm": 1848.8,
+      "depth_cm": 476.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -179.69,
+      "name": "King Soleman"
+    },
+    {
+      "center_cm": [
+        130390.5,
+        -43545.1
+      ],
+      "width_cm": 2794.0,
+      "depth_cm": 4800.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -90.64,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        44878.3,
+        -32222.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2044.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -7.46,
+      "name": "Foreigners Registration Office"
+    },
+    {
+      "center_cm": [
+        97476.2,
+        13633.7
+      ],
+      "width_cm": 2801.2,
+      "depth_cm": 1132.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -129.81,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        97604.7,
+        16270.0
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1781.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 49.88,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        94278.8,
+        23885.2
+      ],
+      "width_cm": 1959.0,
+      "depth_cm": 1530.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 18.07,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        89189.1,
+        4125.6
+      ],
+      "width_cm": 3173.0,
+      "depth_cm": 1297.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 106.92,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        85024.7,
+        -13820.0
+      ],
+      "width_cm": 4690.8,
+      "depth_cm": 2197.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 13.43,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        85808.5,
+        8660.7
+      ],
+      "width_cm": 1206.3,
+      "depth_cm": 979.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -68.98,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        83867.4,
+        11413.8
+      ],
+      "width_cm": 1847.4,
+      "depth_cm": 718.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -73.11,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        84527.8,
+        9917.5
+      ],
+      "width_cm": 1200.9,
+      "depth_cm": 1154.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.92,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        82749.7,
+        6902.9
+      ],
+      "width_cm": 4736.5,
+      "depth_cm": 703.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.9,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        85688.7,
+        4886.2
+      ],
+      "width_cm": 3091.9,
+      "depth_cm": 3883.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -73.09,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        91101.9,
+        778.8
+      ],
+      "width_cm": 1013.9,
+      "depth_cm": 747.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -73.07,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        93503.6,
+        1924.3
+      ],
+      "width_cm": 3034.4,
+      "depth_cm": 1391.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -73.09,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        91915.8,
+        1612.4
+      ],
+      "width_cm": 2679.9,
+      "depth_cm": 1162.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -73.1,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        88077.2,
+        -163.0
+      ],
+      "width_cm": 2361.2,
+      "depth_cm": 1389.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.91,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        89735.8,
+        771.4
+      ],
+      "width_cm": 2991.0,
+      "depth_cm": 1339.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 108.96,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        87093.0,
+        1132.8
+      ],
+      "width_cm": 2382.6,
+      "depth_cm": 1008.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.92,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        85502.8,
+        -1182.0
+      ],
+      "width_cm": 1850.2,
+      "depth_cm": 1621.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 106.89,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        82905.9,
+        -2740.2
+      ],
+      "width_cm": 1928.5,
+      "depth_cm": 844.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.91,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        35117.9,
+        12987.4
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1564.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 105.14,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        15939.3,
+        5402.9
+      ],
+      "width_cm": 3612.4,
+      "depth_cm": 2361.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 105.08,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        9192.4,
+        17820.0
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1358.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 106.16,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        13347.1,
+        13687.0
+      ],
+      "width_cm": 2724.0,
+      "depth_cm": 1090.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -73.84,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        23247.0,
+        6469.0
+      ],
+      "width_cm": 1700.5,
+      "depth_cm": 1462.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.84,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        22907.1,
+        7642.1
+      ],
+      "width_cm": 1700.1,
+      "depth_cm": 1060.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.84,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        22624.6,
+        8616.6
+      ],
+      "width_cm": 1699.4,
+      "depth_cm": 984.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.17,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        22354.2,
+        9549.0
+      ],
+      "width_cm": 1700.1,
+      "depth_cm": 962.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.16,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        22868.9,
+        10370.7
+      ],
+      "width_cm": 2360.6,
+      "depth_cm": 609.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.16,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        21910.9,
+        11079.2
+      ],
+      "width_cm": 1700.3,
+      "depth_cm": 997.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.16,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        21628.2,
+        12055.0
+      ],
+      "width_cm": 1700.1,
+      "depth_cm": 1028.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.84,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        21351.0,
+        13011.0
+      ],
+      "width_cm": 1699.3,
+      "depth_cm": 973.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.17,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        21072.2,
+        13973.5
+      ],
+      "width_cm": 1699.5,
+      "depth_cm": 1021.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.83,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        15508.8,
+        15096.0
+      ],
+      "width_cm": 4370.2,
+      "depth_cm": 867.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.83,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        14350.7,
+        17656.2
+      ],
+      "width_cm": 3199.3,
+      "depth_cm": 3072.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 106.39,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        112308.9,
+        -11614.2
+      ],
+      "width_cm": 2418.0,
+      "depth_cm": 1665.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -96.53,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        124386.4,
+        -10796.4
+      ],
+      "width_cm": 3607.5,
+      "depth_cm": 2935.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 176.05,
+      "name": "Masjid Syed Yaqoob"
+    },
+    {
+      "center_cm": [
+        -108063.7,
+        -31737.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4164.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 74.77,
+      "name": "Akhara Building"
+    },
+    {
+      "center_cm": [
+        89802.4,
+        -31298.8
+      ],
+      "width_cm": 1444.2,
+      "depth_cm": 1163.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 168.21,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        86785.8,
+        -38839.2
+      ],
+      "width_cm": 3582.3,
+      "depth_cm": 2307.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 71.68,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        88626.2,
+        -40018.5
+      ],
+      "width_cm": 3735.7,
+      "depth_cm": 1370.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -105.55,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        87779.7,
+        -35464.8
+      ],
+      "width_cm": 4410.0,
+      "depth_cm": 3980.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -101.81,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        90046.5,
+        -22214.9
+      ],
+      "width_cm": 999.9,
+      "depth_cm": 896.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 94.07,
+      "name": "TV Tower"
+    },
+    {
+      "center_cm": [
+        71548.9,
+        -6175.1
+      ],
+      "width_cm": 2279.1,
+      "depth_cm": 1399.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 95.64,
+      "name": "TRC Masjid"
+    },
+    {
+      "center_cm": [
+        -99268.6,
+        -28423.3
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4800.0,
+      "height_cm": 1360.0,
+      "yaw_deg": -163.43,
+      "name": "Auqaf Building"
+    },
+    {
+      "center_cm": [
+        -99027.0,
+        -27665.3
+      ],
+      "width_cm": 3243.9,
+      "depth_cm": 1704.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -150.72,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -97763.7,
+        -25844.9
+      ],
+      "width_cm": 3023.0,
+      "depth_cm": 2848.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -1.53,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -95210.6,
+        -20259.0
+      ],
+      "width_cm": 3829.2,
+      "depth_cm": 2922.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -87.41,
+      "name": "Mattoo Complex"
+    },
+    {
+      "center_cm": [
+        -101025.4,
+        -40166.5
+      ],
+      "width_cm": 2833.2,
+      "depth_cm": 1207.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 99.25,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -90608.4,
+        -38672.2
+      ],
+      "width_cm": 499.9,
+      "depth_cm": 469.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -62.42,
+      "name": "Ghanta Ghar"
+    },
+    {
+      "center_cm": [
+        13246.6,
+        -64448.0
+      ],
+      "width_cm": 4432.0,
+      "depth_cm": 2201.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 94.69,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        17312.8,
+        -68678.7
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2484.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 4.68,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -103792.2,
+        -36596.5
+      ],
+      "width_cm": 4439.5,
+      "depth_cm": 1401.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 97.46,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -84929.7,
+        -42638.8
+      ],
+      "width_cm": 4602.3,
+      "depth_cm": 2913.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -55.28,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -80910.5,
+        -47096.6
+      ],
+      "width_cm": 3986.3,
+      "depth_cm": 2810.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -57.92,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -74762.2,
+        -45033.6
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1268.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 120.71,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -77134.5,
+        -40020.0
+      ],
+      "width_cm": 2882.9,
+      "depth_cm": 1986.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 121.25,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -81326.0,
+        -37054.9
+      ],
+      "width_cm": 3516.9,
+      "depth_cm": 2001.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -153.25,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -70363.2,
+        -45511.6
+      ],
+      "width_cm": 2737.5,
+      "depth_cm": 1514.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -146.78,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -67080.2,
+        -43505.0
+      ],
+      "width_cm": 2750.4,
+      "depth_cm": 842.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -151.56,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -73931.4,
+        -48644.8
+      ],
+      "width_cm": 1925.3,
+      "depth_cm": 1627.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 26.92,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -72274.2,
+        -47116.4
+      ],
+      "width_cm": 1544.3,
+      "depth_cm": 873.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -148.11,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -72644.9,
+        -50445.5
+      ],
+      "width_cm": 1416.1,
+      "depth_cm": 1260.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -153.45,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -70540.6,
+        -53250.8
+      ],
+      "width_cm": 2218.3,
+      "depth_cm": 1832.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 122.63,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -71250.6,
+        -55510.6
+      ],
+      "width_cm": 1963.2,
+      "depth_cm": 1518.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 121.11,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -69246.9,
+        -54453.0
+      ],
+      "width_cm": 1646.6,
+      "depth_cm": 1295.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 32.74,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -78436.6,
+        -49756.8
+      ],
+      "width_cm": 2155.1,
+      "depth_cm": 1783.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -58.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -80151.8,
+        -49909.2
+      ],
+      "width_cm": 1738.9,
+      "depth_cm": 1132.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -150.17,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -78467.0,
+        -53047.3
+      ],
+      "width_cm": 2617.5,
+      "depth_cm": 1542.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -61.17,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -78382.1,
+        -35328.1
+      ],
+      "width_cm": 2915.5,
+      "depth_cm": 3471.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 112.84,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -88754.9,
+        -40292.3
+      ],
+      "width_cm": 3761.1,
+      "depth_cm": 1945.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 30.37,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        50791.0,
+        -22553.8
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 3326.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -58.46,
+      "name": "Jammu and Kashmir Bank International banking Division"
+    },
+    {
+      "center_cm": [
+        -96433.8,
+        -37600.8
+      ],
+      "width_cm": 2634.8,
+      "depth_cm": 1649.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -159.12,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -96669.8,
+        -35896.7
+      ],
+      "width_cm": 4100.7,
+      "depth_cm": 995.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 14.79,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -98549.8,
+        -39913.9
+      ],
+      "width_cm": 2218.9,
+      "depth_cm": 1299.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -149.15,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -93575.8,
+        -42913.0
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1774.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 31.81,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -98584.1,
+        -45980.3
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1655.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 31.43,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -93883.3,
+        -45305.9
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1492.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 31.14,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -103347.6,
+        -50279.5
+      ],
+      "width_cm": 4075.8,
+      "depth_cm": 3038.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 41.42,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -106038.5,
+        -51451.2
+      ],
+      "width_cm": 1263.3,
+      "depth_cm": 1056.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -139.77,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -101916.8,
+        -52778.3
+      ],
+      "width_cm": 2774.1,
+      "depth_cm": 2226.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 113.85,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -107336.6,
+        -53527.3
+      ],
+      "width_cm": 3660.2,
+      "depth_cm": 1982.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 120.21,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -100312.9,
+        -51919.6
+      ],
+      "width_cm": 2506.5,
+      "depth_cm": 1870.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -58.25,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -99256.9,
+        -49860.0
+      ],
+      "width_cm": 4013.7,
+      "depth_cm": 2325.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 121.84,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -94320.1,
+        -54021.5
+      ],
+      "width_cm": 3972.0,
+      "depth_cm": 2446.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 30.7,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -95032.8,
+        -51148.4
+      ],
+      "width_cm": 2434.0,
+      "depth_cm": 2294.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 120.52,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -96493.1,
+        -49274.2
+      ],
+      "width_cm": 1793.8,
+      "depth_cm": 1372.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -57.12,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -90027.0,
+        -49185.8
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1448.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -150.95,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -96823.5,
+        -60944.1
+      ],
+      "width_cm": 3072.9,
+      "depth_cm": 1434.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 33.19,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -96897.9,
+        -58826.8
+      ],
+      "width_cm": 3861.9,
+      "depth_cm": 1000.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 34.3,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -97646.5,
+        -57982.2
+      ],
+      "width_cm": 4367.0,
+      "depth_cm": 943.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -144.19,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -98821.7,
+        -54008.7
+      ],
+      "width_cm": 2949.8,
+      "depth_cm": 1678.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 124.76,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -97367.0,
+        -56311.6
+      ],
+      "width_cm": 1815.1,
+      "depth_cm": 1291.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 126.15,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -104286.8,
+        -28608.2
+      ],
+      "width_cm": 1644.1,
+      "depth_cm": 956.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 81.45,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -103837.9,
+        -27357.0
+      ],
+      "width_cm": 1571.9,
+      "depth_cm": 1110.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -26.77,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -95136.6,
+        -23972.7
+      ],
+      "width_cm": 4129.2,
+      "depth_cm": 2353.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 92.93,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -76542.5,
+        -16330.8
+      ],
+      "width_cm": 4538.2,
+      "depth_cm": 1716.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -24.55,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -69113.4,
+        33979.2
+      ],
+      "width_cm": 1845.6,
+      "depth_cm": 1396.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 86.28,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -98253.1,
+        -35684.6
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4545.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 15.54,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -94152.1,
+        -36374.4
+      ],
+      "width_cm": 2780.5,
+      "depth_cm": 2476.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -161.29,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        91933.2,
+        34538.0
+      ],
+      "width_cm": 2867.6,
+      "depth_cm": 2550.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -90.26,
+      "name": "Chest Disease Hospital"
+    },
+    {
+      "center_cm": [
+        102018.5,
+        -74872.8
+      ],
+      "width_cm": 3275.7,
+      "depth_cm": 1745.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 92.84,
+      "name": "Modern Hospital"
+    },
+    {
+      "center_cm": [
+        91873.0,
+        31328.0
+      ],
+      "width_cm": 2263.3,
+      "depth_cm": 1089.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 1.3,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        83246.4,
+        60143.7
+      ],
+      "width_cm": 3400.8,
+      "depth_cm": 1562.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -90.86,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        87513.2,
+        61995.4
+      ],
+      "width_cm": 1830.3,
+      "depth_cm": 1033.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 104.89,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        88995.7,
+        61056.7
+      ],
+      "width_cm": 1474.5,
+      "depth_cm": 961.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 101.91,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        88739.0,
+        62478.7
+      ],
+      "width_cm": 1341.8,
+      "depth_cm": 820.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 12.26,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        90358.9,
+        61472.6
+      ],
+      "width_cm": 1233.1,
+      "depth_cm": 834.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -166.64,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        87222.6,
+        58057.1
+      ],
+      "width_cm": 1099.8,
+      "depth_cm": 829.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 92.55,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        86340.0,
+        59568.6
+      ],
+      "width_cm": 1373.5,
+      "depth_cm": 593.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 91.04,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        88704.7,
+        66099.1
+      ],
+      "width_cm": 1507.3,
+      "depth_cm": 927.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -46.07,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        87680.7,
+        65575.4
+      ],
+      "width_cm": 1347.8,
+      "depth_cm": 701.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 42.76,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        99236.0,
+        61951.5
+      ],
+      "width_cm": 1202.8,
+      "depth_cm": 1043.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -126.65,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        96699.8,
+        62973.2
+      ],
+      "width_cm": 1815.2,
+      "depth_cm": 1125.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 52.18,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        95158.7,
+        64551.7
+      ],
+      "width_cm": 2231.8,
+      "depth_cm": 1171.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -35.97,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        93785.2,
+        67332.3
+      ],
+      "width_cm": 1697.1,
+      "depth_cm": 930.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -39.61,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        92583.0,
+        65957.2
+      ],
+      "width_cm": 1741.9,
+      "depth_cm": 1607.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 143.12,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        89476.5,
+        66787.9
+      ],
+      "width_cm": 1664.5,
+      "depth_cm": 1066.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -44.07,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        86075.0,
+        63956.4
+      ],
+      "width_cm": 1364.9,
+      "depth_cm": 1329.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 45.02,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        84411.6,
+        62503.2
+      ],
+      "width_cm": 2189.7,
+      "depth_cm": 923.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -131.77,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -65049.1,
+        -30828.4
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1853.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 17.94,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -58946.1,
+        -28598.9
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1775.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -162.29,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -50910.6,
+        -26263.4
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1958.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 17.54,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -19425.0,
+        -23231.5
+      ],
+      "width_cm": 1665.8,
+      "depth_cm": 717.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 92.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -21149.6,
+        -28813.7
+      ],
+      "width_cm": 2109.2,
+      "depth_cm": 1038.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -167.62,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -23816.8,
+        -27869.7
+      ],
+      "width_cm": 3186.4,
+      "depth_cm": 1804.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -79.04,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -26847.3,
+        -28014.2
+      ],
+      "width_cm": 1918.5,
+      "depth_cm": 717.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.1,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -27084.8,
+        -27192.2
+      ],
+      "width_cm": 1918.5,
+      "depth_cm": 948.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.9,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -27345.0,
+        -26290.8
+      ],
+      "width_cm": 1917.5,
+      "depth_cm": 931.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.08,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -27587.9,
+        -25448.5
+      ],
+      "width_cm": 1918.2,
+      "depth_cm": 840.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.07,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -30131.7,
+        -23265.6
+      ],
+      "width_cm": 4557.8,
+      "depth_cm": 1403.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -176.74,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -34163.9,
+        -23453.5
+      ],
+      "width_cm": 3067.6,
+      "depth_cm": 1423.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -178.86,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -32125.0,
+        -28720.4
+      ],
+      "width_cm": 1203.1,
+      "depth_cm": 932.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -165.12,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -31046.8,
+        -28188.3
+      ],
+      "width_cm": 2176.7,
+      "depth_cm": 989.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -89.03,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -32554.9,
+        -26155.0
+      ],
+      "width_cm": 1948.1,
+      "depth_cm": 1060.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.94,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -32871.5,
+        -31384.7
+      ],
+      "width_cm": 1808.0,
+      "depth_cm": 1038.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.29,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -33393.0,
+        -30080.3
+      ],
+      "width_cm": 1426.2,
+      "depth_cm": 1389.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 15.63,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -33864.0,
+        -28269.8
+      ],
+      "width_cm": 1476.3,
+      "depth_cm": 1110.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 14.9,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -34468.0,
+        -26000.4
+      ],
+      "width_cm": 3173.6,
+      "depth_cm": 1476.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 104.9,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -43141.5,
+        -41924.5
+      ],
+      "width_cm": 4318.3,
+      "depth_cm": 1726.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 31.54,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -50877.1,
+        -46954.6
+      ],
+      "width_cm": 1453.9,
+      "depth_cm": 995.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 21.8,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -52232.5,
+        -45522.5
+      ],
+      "width_cm": 1792.5,
+      "depth_cm": 1680.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 111.82,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -50130.0,
+        -40378.0
+      ],
+      "width_cm": 1470.4,
+      "depth_cm": 877.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -68.2,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -48455.6,
+        -40677.5
+      ],
+      "width_cm": 1578.4,
+      "depth_cm": 713.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 111.82,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -47064.2,
+        -38771.9
+      ],
+      "width_cm": 3277.5,
+      "depth_cm": 1316.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 21.81,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -48363.2,
+        -36983.5
+      ],
+      "width_cm": 2339.7,
+      "depth_cm": 1634.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -70.24,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -46534.7,
+        -36346.7
+      ],
+      "width_cm": 2186.8,
+      "depth_cm": 1820.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -68.08,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -44840.1,
+        -36096.7
+      ],
+      "width_cm": 1931.5,
+      "depth_cm": 1465.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 111.8,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -43228.0,
+        -39009.7
+      ],
+      "width_cm": 3862.8,
+      "depth_cm": 1525.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 114.6,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -41518.3,
+        -37338.3
+      ],
+      "width_cm": 3850.1,
+      "depth_cm": 1752.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 115.9,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -36303.5,
+        -38122.5
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2452.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -151.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -33007.6,
+        -36626.8
+      ],
+      "width_cm": 1808.6,
+      "depth_cm": 1142.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 25.1,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -33846.5,
+        -34833.0
+      ],
+      "width_cm": 2539.5,
+      "depth_cm": 1809.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 115.07,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -34984.3,
+        -31686.2
+      ],
+      "width_cm": 3111.4,
+      "depth_cm": 1661.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 104.66,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -35835.2,
+        -28432.6
+      ],
+      "width_cm": 3532.2,
+      "depth_cm": 1661.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 104.66,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -36564.2,
+        -25644.9
+      ],
+      "width_cm": 2448.6,
+      "depth_cm": 1661.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -75.34,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -37589.2,
+        -23744.9
+      ],
+      "width_cm": 1720.0,
+      "depth_cm": 1533.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -170.31,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -39572.7,
+        -24082.9
+      ],
+      "width_cm": 2207.7,
+      "depth_cm": 1533.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 9.67,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -42805.3,
+        -24572.0
+      ],
+      "width_cm": 2838.2,
+      "depth_cm": 1582.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -169.97,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -5803.3,
+        -29580.3
+      ],
+      "width_cm": 1682.0,
+      "depth_cm": 1224.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -90.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -6990.7,
+        -29916.7
+      ],
+      "width_cm": 1682.0,
+      "depth_cm": 1162.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 90.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -8182.8,
+        -29580.3
+      ],
+      "width_cm": 1682.0,
+      "depth_cm": 1211.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -90.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -17715.1,
+        -19869.9
+      ],
+      "width_cm": 1250.7,
+      "depth_cm": 914.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -87.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -16970.0,
+        -19415.8
+      ],
+      "width_cm": 1412.7,
+      "depth_cm": 1206.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -86.97,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -15197.3,
+        -19846.9
+      ],
+      "width_cm": 2104.7,
+      "depth_cm": 1598.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 166.32,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -13032.5,
+        -20505.5
+      ],
+      "width_cm": 1850.7,
+      "depth_cm": 1252.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -88.18,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -11956.5,
+        -20966.1
+      ],
+      "width_cm": 1780.4,
+      "depth_cm": 955.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -88.1,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -10947.3,
+        -20681.2
+      ],
+      "width_cm": 2041.4,
+      "depth_cm": 1062.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -88.27,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -8407.3,
+        -21327.7
+      ],
+      "width_cm": 2522.3,
+      "depth_cm": 2090.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 83.64,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -6864.3,
+        -21727.0
+      ],
+      "width_cm": 1570.8,
+      "depth_cm": 1796.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -6.47,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -5659.8,
+        -22086.2
+      ],
+      "width_cm": 1554.0,
+      "depth_cm": 944.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -96.51,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -4631.9,
+        -22067.8
+      ],
+      "width_cm": 1612.5,
+      "depth_cm": 1084.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -96.57,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -4701.5,
+        -20764.4
+      ],
+      "width_cm": 1410.8,
+      "depth_cm": 1307.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -6.52,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -6354.5,
+        -6465.2
+      ],
+      "width_cm": 1896.4,
+      "depth_cm": 1003.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 7.49,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -7469.1,
+        -8072.7
+      ],
+      "width_cm": 1835.5,
+      "depth_cm": 1142.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 12.08,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -9353.8,
+        -9339.5
+      ],
+      "width_cm": 3251.8,
+      "depth_cm": 1662.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 103.19,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -12294.3,
+        -13742.8
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4167.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 101.41,
+      "name": "City Mall"
+    },
+    {
+      "center_cm": [
+        -21496.8,
+        -26776.5
+      ],
+      "width_cm": 2404.0,
+      "depth_cm": 1906.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 11.59,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -13119.5,
+        -26618.7
+      ],
+      "width_cm": 1864.6,
+      "depth_cm": 1802.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 12.77,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -14278.8,
+        -27103.7
+      ],
+      "width_cm": 1704.3,
+      "depth_cm": 1238.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 103.42,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -15834.1,
+        -26915.1
+      ],
+      "width_cm": 3224.7,
+      "depth_cm": 2988.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 103.41,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -13701.9,
+        -23746.5
+      ],
+      "width_cm": 2421.6,
+      "depth_cm": 1112.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -170.29,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -9145.6,
+        -26544.8
+      ],
+      "width_cm": 4169.6,
+      "depth_cm": 1593.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 0.37,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -9385.7,
+        -24719.9
+      ],
+      "width_cm": 4377.4,
+      "depth_cm": 2004.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -179.63,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -6889.4,
+        -26301.6
+      ],
+      "width_cm": 2906.2,
+      "depth_cm": 1406.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -94.61,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -5761.8,
+        -26459.3
+      ],
+      "width_cm": 2889.2,
+      "depth_cm": 821.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 85.39,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -4273.2,
+        -26078.4
+      ],
+      "width_cm": 2963.2,
+      "depth_cm": 1896.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 85.37,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        62539.6,
+        -100.9
+      ],
+      "width_cm": 3475.3,
+      "depth_cm": 412.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 15.44,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        66370.6,
+        953.8
+      ],
+      "width_cm": 3474.7,
+      "depth_cm": 412.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -164.6,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        65832.3,
+        -12459.5
+      ],
+      "width_cm": 3475.3,
+      "depth_cm": 412.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 15.44,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        69750.9,
+        -11361.7
+      ],
+      "width_cm": 3475.0,
+      "depth_cm": 411.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -164.58,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        69491.1,
+        -3632.8
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 405.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 105.56,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        60577.6,
+        -2663.4
+      ],
+      "width_cm": 3475.2,
+      "depth_cm": 411.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -75.12,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        62644.9,
+        -10522.4
+      ],
+      "width_cm": 3474.1,
+      "depth_cm": 411.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -75.11,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        61142.9,
+        -5434.6
+      ],
+      "width_cm": 1033.2,
+      "depth_cm": 951.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -164.62,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        61939.5,
+        -8298.9
+      ],
+      "width_cm": 1033.2,
+      "depth_cm": 951.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -164.62,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        61495.6,
+        -6829.9
+      ],
+      "width_cm": 1482.8,
+      "depth_cm": 1141.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -75.23,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        58244.4,
+        -8609.7
+      ],
+      "width_cm": 2881.9,
+      "depth_cm": 1008.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -169.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        57562.1,
+        -7533.0
+      ],
+      "width_cm": 2063.2,
+      "depth_cm": 691.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -166.65,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        73236.0,
+        -8886.6
+      ],
+      "width_cm": 1375.1,
+      "depth_cm": 704.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 101.33,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        73227.1,
+        -10521.9
+      ],
+      "width_cm": 1305.7,
+      "depth_cm": 718.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -179.51,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        10045.0,
+        65088.3
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1390.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 43.92,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        85135.2,
+        47030.7
+      ],
+      "width_cm": 1679.7,
+      "depth_cm": 870.9,
+      "height_cm": 1020.0,
+      "yaw_deg": -80.68,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        86414.1,
+        79990.6
+      ],
+      "width_cm": 1466.7,
+      "depth_cm": 1149.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 160.81,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        125848.8,
+        -35763.5
+      ],
+      "width_cm": 3071.5,
+      "depth_cm": 1965.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -47.9,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        7167.4,
+        -73806.1
+      ],
+      "width_cm": 4040.5,
+      "depth_cm": 3955.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 5.18,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        3478.4,
+        -71815.7
+      ],
+      "width_cm": 2414.9,
+      "depth_cm": 2632.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 96.47,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        2166.6,
+        -74488.0
+      ],
+      "width_cm": 789.1,
+      "depth_cm": 945.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 92.48,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        3132.6,
+        -69736.3
+      ],
+      "width_cm": 2636.9,
+      "depth_cm": 2293.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -178.78,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        4561.6,
+        -66421.5
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4661.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 95.22,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        1986.5,
+        -60545.1
+      ],
+      "width_cm": 1885.9,
+      "depth_cm": 1360.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 14.5,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        5322.8,
+        -59887.7
+      ],
+      "width_cm": 3225.4,
+      "depth_cm": 1231.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -173.66,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -89662.4,
+        -21027.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2335.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 90.94,
+      "name": "Mechanized Car Parking"
+    },
+    {
+      "center_cm": [
+        -97334.0,
+        -16386.5
+      ],
+      "width_cm": 1260.7,
+      "depth_cm": 828.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -30.75,
+      "name": "Hanfia Haji Masjid"
+    },
+    {
+      "center_cm": [
+        134448.9,
+        -36439.8
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4800.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 43.41,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -30770.9,
+        -4337.5
+      ],
+      "width_cm": 3029.6,
+      "depth_cm": 1134.0,
+      "height_cm": 340.0,
+      "yaw_deg": -73.65,
+      "name": "Department of Geography"
+    },
+    {
+      "center_cm": [
+        -40855.0,
+        -3431.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1053.2,
+      "height_cm": 340.0,
+      "yaw_deg": -72.84,
+      "name": "ARTS LIBRARY"
+    },
+    {
+      "center_cm": [
+        105881.1,
+        -36352.0
+      ],
+      "width_cm": 3555.7,
+      "depth_cm": 1935.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -2.28,
+      "name": "All Saints Chruch"
+    },
+    {
+      "center_cm": [
+        -19857.4,
+        9027.9
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 3816.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 15.68,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -15741.7,
+        10334.7
+      ],
+      "width_cm": 3566.5,
+      "depth_cm": 2250.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 19.87,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -25487.6,
+        10726.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1525.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -71.51,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -22717.3,
+        6678.3
+      ],
+      "width_cm": 2729.6,
+      "depth_cm": 871.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -72.44,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -23571.1,
+        3296.5
+      ],
+      "width_cm": 3318.4,
+      "depth_cm": 1266.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -69.68,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -21910.9,
+        3776.0
+      ],
+      "width_cm": 2004.2,
+      "depth_cm": 1047.9,
+      "height_cm": 1020.0,
+      "yaw_deg": 114.17,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -30346.6,
+        12455.5
+      ],
+      "width_cm": 4599.7,
+      "depth_cm": 2932.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 106.33,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -14172.0,
+        552.8
+      ],
+      "width_cm": 2602.0,
+      "depth_cm": 1513.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -160.19,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -42278.0,
+        13994.3
+      ],
+      "width_cm": 2740.1,
+      "depth_cm": 4325.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -66.41,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -45712.8,
+        12757.9
+      ],
+      "width_cm": 2235.1,
+      "depth_cm": 2354.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.35,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -38578.8,
+        14934.4
+      ],
+      "width_cm": 2103.7,
+      "depth_cm": 1394.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -171.97,
+      "name": "SP College Library"
+    },
+    {
+      "center_cm": [
+        -48251.6,
+        21590.3
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1896.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 11.08,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -50841.0,
+        15518.2
+      ],
+      "width_cm": 2313.1,
+      "depth_cm": 1989.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -74.06,
+      "name": "Interdisciplinary Research Block SPC"
+    },
+    {
+      "center_cm": [
+        -49667.2,
+        12042.5
+      ],
+      "width_cm": 2837.8,
+      "depth_cm": 1728.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -70.28,
+      "name": "Dept. of PG Biochemistry & IT"
+    },
+    {
+      "center_cm": [
+        -57031.7,
+        21990.4
+      ],
+      "width_cm": 2970.4,
+      "depth_cm": 3146.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -115.33,
+      "name": "Dept. of Biotechnology"
+    },
+    {
+      "center_cm": [
+        -49287.6,
+        23899.0
+      ],
+      "width_cm": 4597.1,
+      "depth_cm": 1231.9,
+      "height_cm": 680.0,
+      "yaw_deg": -167.53,
+      "name": "Dept. of Clinical Biochemistry"
+    },
+    {
+      "center_cm": [
+        -51617.7,
+        28771.4
+      ],
+      "width_cm": 4600.5,
+      "depth_cm": 884.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -177.32,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -50284.8,
+        25764.1
+      ],
+      "width_cm": 2598.5,
+      "depth_cm": 3405.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -78.78,
+      "name": "SP College Hostel"
+    },
+    {
+      "center_cm": [
+        -47609.7,
+        27593.2
+      ],
+      "width_cm": 4123.4,
+      "depth_cm": 1370.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 99.16,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -53148.0,
+        22995.6
+      ],
+      "width_cm": 2667.5,
+      "depth_cm": 2795.6,
+      "height_cm": 680.0,
+      "yaw_deg": -74.56,
+      "name": "Lecture hall"
+    },
+    {
+      "center_cm": [
+        -35276.8,
+        31861.6
+      ],
+      "width_cm": 3540.6,
+      "depth_cm": 3462.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -80.69,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -36668.2,
+        29615.9
+      ],
+      "width_cm": 2204.3,
+      "depth_cm": 1088.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -163.57,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -66484.0,
+        12278.5
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 3854.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 16.95,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -61996.2,
+        15905.8
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 3018.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 18.6,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -57531.4,
+        16556.4
+      ],
+      "width_cm": 3037.2,
+      "depth_cm": 1761.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -158.87,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -58091.8,
+        14876.7
+      ],
+      "width_cm": 2542.1,
+      "depth_cm": 1173.6,
+      "height_cm": 1020.0,
+      "yaw_deg": 22.88,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -67331.6,
+        14201.0
+      ],
+      "width_cm": 1649.3,
+      "depth_cm": 1131.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -157.21,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -70151.5,
+        15749.5
+      ],
+      "width_cm": 2731.2,
+      "depth_cm": 1769.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 175.54,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -72736.4,
+        19818.6
+      ],
+      "width_cm": 3107.8,
+      "depth_cm": 3172.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 45.0,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -66745.5,
+        20943.4
+      ],
+      "width_cm": 1589.2,
+      "depth_cm": 1189.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 161.03,
+      "name": "Ram Temple"
+    },
+    {
+      "center_cm": [
+        -86166.4,
+        -17158.3
+      ],
+      "width_cm": 4711.8,
+      "depth_cm": 1683.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -89.14,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -86229.0,
+        -21738.7
+      ],
+      "width_cm": 2653.2,
+      "depth_cm": 1407.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 91.99,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -86446.3,
+        -24848.3
+      ],
+      "width_cm": 2731.6,
+      "depth_cm": 1941.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 91.77,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        103532.1,
+        32282.4
+      ],
+      "width_cm": 1914.3,
+      "depth_cm": 1234.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 162.76,
+      "name": "Saint Luke's Church"
+    },
+    {
+      "center_cm": [
+        99018.9,
+        34137.2
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 1863.0,
+      "height_cm": 1020.0,
+      "yaw_deg": -25.76,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        113477.9,
+        15086.9
+      ],
+      "width_cm": 1667.8,
+      "depth_cm": 1282.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 117.61,
+      "name": "Sulaiman Masjid"
+    },
+    {
+      "center_cm": [
+        111686.7,
+        10094.9
+      ],
+      "width_cm": 1485.5,
+      "depth_cm": 1408.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 73.85,
+      "name": "Durga Nag Temple"
+    },
+    {
+      "center_cm": [
+        103826.9,
+        -2629.6
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 3147.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 87.72,
+      "name": "Paras Health"
+    },
+    {
+      "center_cm": [
+        -57447.9,
+        -14092.4
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2784.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -78.46,
+      "name": "SPS Library"
+    },
+    {
+      "center_cm": [
+        -50680.1,
+        -6833.0
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4786.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 12.88,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -46306.8,
+        -10756.4
+      ],
+      "width_cm": 3970.6,
+      "depth_cm": 1533.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -71.16,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -49826.8,
+        -9965.1
+      ],
+      "width_cm": 2762.4,
+      "depth_cm": 2111.4,
+      "height_cm": 1020.0,
+      "yaw_deg": 70.05,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -54488.1,
+        -13528.1
+      ],
+      "width_cm": 3921.4,
+      "depth_cm": 1751.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 104.65,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -71384.8,
+        -12585.6
+      ],
+      "width_cm": 3984.4,
+      "depth_cm": 4164.3,
+      "height_cm": 1020.0,
+      "yaw_deg": -81.28,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -83670.8,
+        -14313.0
+      ],
+      "width_cm": 2715.4,
+      "depth_cm": 2377.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 157.35,
+      "name": "Adhaar Seva Kendra Head Office"
+    },
+    {
+      "center_cm": [
+        -81457.5,
+        -10424.0
+      ],
+      "width_cm": 3718.5,
+      "depth_cm": 1722.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 19.65,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -86621.3,
+        -55199.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4800.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 120.19,
+      "name": "Sheikh Bagh Parking Lot"
+    },
+    {
+      "center_cm": [
+        -106741.7,
+        -62084.7
+      ],
+      "width_cm": 2076.8,
+      "depth_cm": 1490.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 46.93,
+      "name": "Masjid al-Noor"
+    },
+    {
+      "center_cm": [
+        -62774.9,
+        -51462.9
+      ],
+      "width_cm": 1611.9,
+      "depth_cm": 1706.2,
+      "height_cm": 1020.0,
+      "yaw_deg": 18.71,
+      "name": "Masjid Aisha"
+    },
+    {
+      "center_cm": [
+        -62378.2,
+        -43548.1
+      ],
+      "width_cm": 2223.9,
+      "depth_cm": 2095.3,
+      "height_cm": 1020.0,
+      "yaw_deg": 7.81,
+      "name": "Lee Heritage"
+    },
+    {
+      "center_cm": [
+        -59478.9,
+        -41731.5
+      ],
+      "width_cm": 2475.8,
+      "depth_cm": 2326.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -75.28,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -49844.6,
+        -44429.9
+      ],
+      "width_cm": 1837.6,
+      "depth_cm": 1100.8,
+      "height_cm": 1020.0,
+      "yaw_deg": 35.06,
+      "name": "Shiv Temple"
+    },
+    {
+      "center_cm": [
+        -57153.9,
+        -34939.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 4355.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 18.35,
+      "name": "SDA Multilevel Parking"
+    },
+    {
+      "center_cm": [
+        -2742.7,
+        -10734.1
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 881.6,
+      "height_cm": 1020.0,
+      "yaw_deg": -83.11,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        10172.4,
+        -20925.0
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2904.1,
+      "height_cm": 1020.0,
+      "yaw_deg": -175.65,
+      "name": "Indoor Sports Hall"
+    },
+    {
+      "center_cm": [
+        99090.4,
+        -73462.0
+      ],
+      "width_cm": 2561.5,
+      "depth_cm": 1990.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 93.41,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        104666.3,
+        -73187.2
+      ],
+      "width_cm": 3601.2,
+      "depth_cm": 1738.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -83.56,
+      "name": "Hotel Grand Habib"
+    },
+    {
+      "center_cm": [
+        89248.6,
+        -66392.5
+      ],
+      "width_cm": 2178.7,
+      "depth_cm": 1080.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 89.27,
+      "name": "Kashmir Intitute of Excellence (KIE)"
+    },
+    {
+      "center_cm": [
+        88913.3,
+        -70951.7
+      ],
+      "width_cm": 2065.5,
+      "depth_cm": 1788.1,
+      "height_cm": 1020.0,
+      "yaw_deg": 84.21,
+      "name": "Aakash Institute Rajbagh"
+    },
+    {
+      "center_cm": [
+        1399.2,
+        11027.2
+      ],
+      "width_cm": 2849.0,
+      "depth_cm": 1553.5,
+      "height_cm": 1020.0,
+      "yaw_deg": 58.42,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -2676.2,
+        9186.5
+      ],
+      "width_cm": 3204.4,
+      "depth_cm": 1917.2,
+      "height_cm": 1020.0,
+      "yaw_deg": -126.08,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -34920.5,
+        25028.4
+      ],
+      "width_cm": 1009.3,
+      "depth_cm": 690.5,
+      "height_cm": 1020.0,
+      "yaw_deg": -169.13,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -37161.7,
+        23864.6
+      ],
+      "width_cm": 4704.3,
+      "depth_cm": 4796.4,
+      "height_cm": 1020.0,
+      "yaw_deg": -165.54,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -41769.4,
+        23101.6
+      ],
+      "width_cm": 4800.0,
+      "depth_cm": 2046.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -169.17,
+      "name": ""
+    },
+    {
+      "center_cm": [
+        -52227.3,
+        20234.7
+      ],
+      "width_cm": 2336.2,
+      "depth_cm": 1792.0,
+      "height_cm": 1020.0,
+      "yaw_deg": 12.64,
+      "name": "Dept. of Geography"
+    },
+    {
+      "center_cm": [
+        -51683.1,
+        18467.8
+      ],
+      "width_cm": 1608.5,
+      "depth_cm": 1405.8,
+      "height_cm": 1020.0,
+      "yaw_deg": -151.41,
+      "name": "Directorate of Colleges UT of JK"
+    },
+    {
+      "center_cm": [
+        -29399.6,
+        17259.1
+      ],
+      "width_cm": 1813.0,
+      "depth_cm": 1103.7,
+      "height_cm": 1020.0,
+      "yaw_deg": 101.14,
+      "name": "Admission Block"
+    },
+    {
+      "center_cm": [
+        -28722.6,
+        19997.0
+      ],
+      "width_cm": 2784.3,
+      "depth_cm": 1800.7,
+      "height_cm": 1020.0,
+      "yaw_deg": -78.73,
+      "name": ""
+    }
+  ],
+  "roads": [
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          371571.1,
+          -220146.5
+        ],
+        [
+          370730.2,
+          -219391.8
+        ],
+        [
+          369679.9,
+          -217969.1
+        ],
+        [
+          368887.9,
+          -216906.0
+        ],
+        [
+          368096.7,
+          -215890.8
+        ],
+        [
+          366885.1,
+          -214406.9
+        ],
+        [
+          365425.5,
+          -212959.8
+        ],
+        [
+          364040.6,
+          -211710.7
+        ],
+        [
+          362333.8,
+          -210263.6
+        ],
+        [
+          359230.1,
+          -207604.2
+        ],
+        [
+          356843.8,
+          -205662.8
+        ],
+        [
+          353356.6,
+          -202879.8
+        ],
+        [
+          351229.4,
+          -201234.5
+        ],
+        [
+          348719.5,
+          -199366.5
+        ],
+        [
+          345850.0,
+          -197178.0
+        ],
+        [
+          343847.3,
+          -195656.3
+        ],
+        [
+          339951.6,
+          -192366.8
+        ],
+        [
+          337426.0,
+          -190217.2
+        ],
+        [
+          337305.2,
+          -190114.8
+        ],
+        [
+          335005.6,
+          -188148.9
+        ],
+        [
+          327511.9,
+          -181704.6
+        ],
+        [
+          322494.1,
+          -177579.1
+        ],
+        [
+          319053.8,
+          -174593.5
+        ],
+        [
+          316444.4,
+          -172342.6
+        ],
+        [
+          311423.7,
+          -168173.7
+        ],
+        [
+          306650.2,
+          -164228.5
+        ],
+        [
+          299950.4,
+          -158536.8
+        ],
+        [
+          296037.2,
+          -155465.5
+        ],
+        [
+          291342.0,
+          -151798.6
+        ],
+        [
+          285517.3,
+          -147284.6
+        ],
+        [
+          280583.3,
+          -143524.2
+        ],
+        [
+          277454.7,
+          -141026.2
+        ],
+        [
+          274561.3,
+          -138479.2
+        ],
+        [
+          271076.8,
+          -135033.9
+        ],
+        [
+          266832.5,
+          -130415.2
+        ],
+        [
+          263679.0,
+          -126791.8
+        ],
+        [
+          257186.8,
+          -119420.2
+        ],
+        [
+          253192.4,
+          -114930.7
+        ],
+        [
+          247096.6,
+          -108079.0
+        ],
+        [
+          243881.3,
+          -104493.4
+        ],
+        [
+          242149.7,
+          -102359.4
+        ],
+        [
+          239899.8,
+          -99583.1
+        ],
+        [
+          237822.4,
+          -97097.3
+        ],
+        [
+          235379.0,
+          -94193.0
+        ],
+        [
+          235002.7,
+          -93745.5
+        ],
+        [
+          234545.4,
+          -93214.5
+        ],
+        [
+          232740.0,
+          -91223.0
+        ],
+        [
+          225523.9,
+          -83128.9
+        ],
+        [
+          225011.2,
+          -82553.4
+        ],
+        [
+          219903.9,
+          -76840.5
+        ],
+        [
+          216935.8,
+          -73525.4
+        ],
+        [
+          216553.1,
+          -72746.2
+        ]
+      ]
+    },
+    {
+      "name": "Maulana Azad (MA) Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -107990.7,
+          -34020.3
+        ],
+        [
+          -107332.4,
+          -33864.5
+        ],
+        [
+          -106003.7,
+          -33540.6
+        ],
+        [
+          -103174.7,
+          -32715.7
+        ],
+        [
+          -101288.2,
+          -32208.1
+        ],
+        [
+          -93658.1,
+          -29995.0
+        ],
+        [
+          -92159.7,
+          -29480.7
+        ],
+        [
+          -87643.4,
+          -27928.9
+        ],
+        [
+          -86999.8,
+          -27707.4
+        ],
+        [
+          -85821.4,
+          -27345.6
+        ],
+        [
+          -84777.7,
+          -26987.2
+        ],
+        [
+          -84394.1,
+          -26855.8
+        ],
+        [
+          -68013.5,
+          -21773.0
+        ],
+        [
+          -67365.3,
+          -21579.3
+        ],
+        [
+          -43937.4,
+          -14565.0
+        ],
+        [
+          -43055.9,
+          -14297.9
+        ],
+        [
+          -42369.9,
+          -14117.5
+        ],
+        [
+          -40502.7,
+          -13594.3
+        ],
+        [
+          -36966.6,
+          -12602.5
+        ],
+        [
+          -19028.7,
+          -7775.7
+        ],
+        [
+          -17086.8,
+          -7110.0
+        ],
+        [
+          -4951.5,
+          -3458.7
+        ],
+        [
+          -4232.3,
+          -3260.5
+        ],
+        [
+          7816.4,
+          57.9
+        ],
+        [
+          8614.0,
+          286.1
+        ],
+        [
+          22443.1,
+          4262.4
+        ]
+      ]
+    },
+    {
+      "name": "Budshah Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -131828.9,
+          -34671.6
+        ],
+        [
+          -121551.6,
+          -34391.0
+        ],
+        [
+          -107990.7,
+          -34020.3
+        ]
+      ]
+    },
+    {
+      "name": "MA Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          86109.1,
+          20796.7
+        ],
+        [
+          85350.3,
+          20629.7
+        ]
+      ]
+    },
+    {
+      "name": "Budshah Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -107936.3,
+          -34985.5
+        ],
+        [
+          -121475.9,
+          -35362.9
+        ],
+        [
+          -131906.4,
+          -35654.5
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          69656.7,
+          17395.9
+        ],
+        [
+          69941.6,
+          16418.5
+        ],
+        [
+          72917.1,
+          4269.1
+        ],
+        [
+          76794.4,
+          -8500.4
+        ],
+        [
+          78090.8,
+          -12944.2
+        ],
+        [
+          78345.3,
+          -14821.1
+        ],
+        [
+          78142.5,
+          -17163.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          151545.5,
+          -21360.0
+        ],
+        [
+          151059.6,
+          -21140.7
+        ],
+        [
+          145863.7,
+          -20214.5
+        ],
+        [
+          126262.4,
+          -16396.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          80294.6,
+          60349.6
+        ],
+        [
+          81099.5,
+          59508.1
+        ],
+        [
+          81611.3,
+          58534.0
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -3834.9,
+          53463.4
+        ],
+        [
+          -4054.3,
+          49949.1
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -4534.7,
+          44523.3
+        ],
+        [
+          -4536.6,
+          43499.2
+        ],
+        [
+          -4438.8,
+          42040.9
+        ],
+        [
+          -4264.6,
+          41328.5
+        ],
+        [
+          -3755.6,
+          39984.8
+        ],
+        [
+          2189.9,
+          22052.4
+        ],
+        [
+          4704.4,
+          13784.7
+        ],
+        [
+          8261.7,
+          1500.6
+        ],
+        [
+          8614.0,
+          286.1
+        ]
+      ]
+    },
+    {
+      "name": "Nalahmar Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -359462.5,
+          214401.3
+        ],
+        [
+          -358354.2,
+          215680.4
+        ],
+        [
+          -351400.9,
+          224755.2
+        ],
+        [
+          -347325.3,
+          229924.8
+        ],
+        [
+          -341313.4,
+          237905.3
+        ],
+        [
+          -340910.5,
+          238439.7
+        ],
+        [
+          -339875.0,
+          239555.1
+        ],
+        [
+          -339119.9,
+          240096.1
+        ],
+        [
+          -338513.1,
+          240456.8
+        ],
+        [
+          -337592.0,
+          240636.0
+        ],
+        [
+          -336758.4,
+          240614.9
+        ],
+        [
+          -333687.0,
+          240028.2
+        ],
+        [
+          -328375.0,
+          238116.8
+        ],
+        [
+          -323326.7,
+          237170.6
+        ],
+        [
+          -317951.9,
+          237041.5
+        ],
+        [
+          -314885.1,
+          236496.0
+        ],
+        [
+          -309599.9,
+          235426.3
+        ],
+        [
+          -305997.3,
+          235042.2
+        ],
+        [
+          -304299.8,
+          234860.7
+        ],
+        [
+          -299195.2,
+          234357.6
+        ],
+        [
+          -291584.5,
+          234040.3
+        ],
+        [
+          -286847.8,
+          233111.9
+        ],
+        [
+          -281889.0,
+          232085.6
+        ],
+        [
+          -278951.3,
+          231586.8
+        ],
+        [
+          -274564.1,
+          231471.1
+        ],
+        [
+          -271931.6,
+          231491.1
+        ],
+        [
+          -263755.6,
+          231555.7
+        ],
+        [
+          -263120.3,
+          231544.5
+        ],
+        [
+          -260981.1,
+          231505.6
+        ],
+        [
+          -257640.4,
+          231349.7
+        ],
+        [
+          -250900.1,
+          229884.8
+        ],
+        [
+          -243866.6,
+          228514.4
+        ],
+        [
+          -239127.2,
+          227219.8
+        ],
+        [
+          -235656.5,
+          226281.4
+        ],
+        [
+          -233575.4,
+          225719.2
+        ],
+        [
+          -231201.1,
+          225299.5
+        ],
+        [
+          -227284.1,
+          225741.5
+        ],
+        [
+          -222891.4,
+          226733.3
+        ],
+        [
+          -220963.3,
+          227348.9
+        ],
+        [
+          -212478.5,
+          230058.4
+        ],
+        [
+          -205690.2,
+          233755.3
+        ],
+        [
+          -205035.6,
+          234127.2
+        ],
+        [
+          -202984.0,
+          235291.6
+        ],
+        [
+          -200434.4,
+          237637.1
+        ],
+        [
+          -192248.3,
+          244621.2
+        ],
+        [
+          -188164.5,
+          249743.1
+        ],
+        [
+          -186745.4,
+          251533.1
+        ],
+        [
+          -184556.4,
+          254103.4
+        ],
+        [
+          -182696.6,
+          255698.6
+        ],
+        [
+          -175866.9,
+          261556.3
+        ],
+        [
+          -172314.1,
+          264648.7
+        ],
+        [
+          -169375.5,
+          267882.6
+        ],
+        [
+          -168093.8,
+          268835.5
+        ],
+        [
+          -167113.7,
+          269321.9
+        ],
+        [
+          -164829.7,
+          270056.6
+        ],
+        [
+          -160832.6,
+          271088.6
+        ],
+        [
+          -158699.8,
+          271856.7
+        ],
+        [
+          -156387.3,
+          272857.4
+        ],
+        [
+          -155744.6,
+          273391.8
+        ],
+        [
+          -155003.2,
+          274008.5
+        ],
+        [
+          -153051.2,
+          275389.9
+        ],
+        [
+          -150985.8,
+          276725.8
+        ],
+        [
+          -148980.3,
+          277556.2
+        ],
+        [
+          -147165.7,
+          277961.4
+        ],
+        [
+          -145172.2,
+          278086.1
+        ],
+        [
+          -143183.3,
+          277862.4
+        ],
+        [
+          -141348.3,
+          277086.5
+        ],
+        [
+          -140163.5,
+          276356.2
+        ],
+        [
+          -137864.8,
+          274658.6
+        ],
+        [
+          -135699.8,
+          272634.8
+        ],
+        [
+          -133797.5,
+          270234.7
+        ],
+        [
+          -132372.9,
+          267888.1
+        ],
+        [
+          -130986.2,
+          265686.2
+        ],
+        [
+          -129254.5,
+          262815.3
+        ],
+        [
+          -125781.1,
+          256737.3
+        ],
+        [
+          -124857.2,
+          255028.5
+        ],
+        [
+          -124198.8,
+          253114.9
+        ],
+        [
+          -123904.7,
+          250592.4
+        ],
+        [
+          -123815.2,
+          248688.9
+        ],
+        [
+          -123767.3,
+          242902.5
+        ],
+        [
+          -123874.2,
+          237086.0
+        ],
+        [
+          -123922.2,
+          235215.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          94197.5,
+          -128495.0
+        ],
+        [
+          95016.3,
+          -128272.3
+        ],
+        [
+          95862.8,
+          -128123.2
+        ],
+        [
+          97020.9,
+          -128051.9
+        ],
+        [
+          99764.0,
+          -128183.3
+        ],
+        [
+          106449.9,
+          -128503.9
+        ],
+        [
+          110590.9,
+          -128806.7
+        ],
+        [
+          113534.2,
+          -128955.8
+        ],
+        [
+          116624.9,
+          -128312.4
+        ],
+        [
+          116998.4,
+          -128135.4
+        ],
+        [
+          120631.3,
+          -126407.7
+        ],
+        [
+          126722.5,
+          -124028.8
+        ],
+        [
+          130889.3,
+          -122337.9
+        ],
+        [
+          134660.6,
+          -120315.2
+        ],
+        [
+          135507.0,
+          -119687.4
+        ],
+        [
+          136028.0,
+          -118872.5
+        ],
+        [
+          136241.0,
+          -117735.9
+        ],
+        [
+          136276.1,
+          -116638.3
+        ],
+        [
+          135959.8,
+          -113714.0
+        ],
+        [
+          135304.2,
+          -107658.2
+        ],
+        [
+          134672.6,
+          -103160.9
+        ],
+        [
+          134347.1,
+          -100665.1
+        ],
+        [
+          134100.9,
+          -99025.4
+        ],
+        [
+          133801.2,
+          -97022.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          129214.9,
+          -75100.6
+        ],
+        [
+          126943.8,
+          -74951.4
+        ],
+        [
+          124133.3,
+          -74719.9
+        ],
+        [
+          115839.3,
+          -74930.3
+        ],
+        [
+          110580.8,
+          -75530.3
+        ],
+        [
+          104121.7,
+          -76738.1
+        ],
+        [
+          102137.4,
+          -76951.8
+        ],
+        [
+          100995.0,
+          -76915.1
+        ],
+        [
+          97282.7,
+          -76871.7
+        ],
+        [
+          95694.9,
+          -76709.1
+        ],
+        [
+          86948.2,
+          -75651.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -66843.4,
+          39932.5
+        ],
+        [
+          -64883.1,
+          40308.8
+        ],
+        [
+          -63259.4,
+          40474.7
+        ],
+        [
+          -60397.3,
+          40651.7
+        ],
+        [
+          -59023.4,
+          40730.7
+        ],
+        [
+          -57816.4,
+          40810.8
+        ],
+        [
+          -48111.6,
+          42526.3
+        ],
+        [
+          -39103.0,
+          44625.8
+        ],
+        [
+          -37214.6,
+          45141.2
+        ],
+        [
+          -34052.9,
+          45877.0
+        ],
+        [
+          -28550.0,
+          46816.5
+        ],
+        [
+          -27000.0,
+          47203.9
+        ],
+        [
+          -25483.2,
+          47658.1
+        ],
+        [
+          -20833.2,
+          49660.7
+        ],
+        [
+          -14199.8,
+          52203.3
+        ],
+        [
+          -12847.2,
+          52660.8
+        ],
+        [
+          -9202.2,
+          53549.1
+        ]
+      ]
+    },
+    {
+      "name": "Abdullah Bridge",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          74566.7,
+          -29031.0
+        ],
+        [
+          72817.5,
+          -37005.9
+        ],
+        [
+          72308.5,
+          -39385.9
+        ],
+        [
+          71830.9,
+          -41630.1
+        ],
+        [
+          71299.8,
+          -44133.7
+        ],
+        [
+          70736.4,
+          -46731.9
+        ],
+        [
+          69890.0,
+          -50524.6
+        ],
+        [
+          69452.0,
+          -52411.4
+        ],
+        [
+          69033.4,
+          -54159.2
+        ],
+        [
+          68624.0,
+          -55908.0
+        ],
+        [
+          68238.5,
+          -57617.9
+        ],
+        [
+          67539.6,
+          -60811.6
+        ],
+        [
+          67144.0,
+          -62578.3
+        ],
+        [
+          66163.0,
+          -66850.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          75020.3,
+          -27376.8
+        ],
+        [
+          74854.4,
+          -26619.8
+        ],
+        [
+          75651.0,
+          -21929.9
+        ],
+        [
+          75569.0,
+          -20309.1
+        ]
+      ]
+    },
+    {
+      "name": "Hazratbal Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          100867.7,
+          332464.6
+        ],
+        [
+          101558.4,
+          332571.4
+        ],
+        [
+          101894.9,
+          332653.8
+        ],
+        [
+          102608.6,
+          332759.6
+        ],
+        [
+          104429.7,
+          333133.6
+        ],
+        [
+          105257.7,
+          333427.5
+        ],
+        [
+          105930.8,
+          333685.7
+        ],
+        [
+          106510.8,
+          333984.1
+        ],
+        [
+          107013.3,
+          334358.1
+        ],
+        [
+          107853.3,
+          335155.2
+        ],
+        [
+          109188.5,
+          336853.9
+        ],
+        [
+          110209.2,
+          338367.8
+        ],
+        [
+          110785.5,
+          339259.5
+        ],
+        [
+          112314.3,
+          341623.9
+        ],
+        [
+          116624.0,
+          348448.9
+        ],
+        [
+          122521.6,
+          358455.4
+        ],
+        [
+          127436.2,
+          366236.7
+        ],
+        [
+          129219.5,
+          369100.9
+        ],
+        [
+          131866.7,
+          373353.3
+        ],
+        [
+          137896.1,
+          382732.0
+        ],
+        [
+          139314.3,
+          384879.3
+        ],
+        [
+          141433.2,
+          388088.7
+        ],
+        [
+          143152.8,
+          390742.5
+        ],
+        [
+          144956.4,
+          393285.1
+        ],
+        [
+          145643.3,
+          394287.0
+        ],
+        [
+          147470.0,
+          396950.8
+        ],
+        [
+          147827.7,
+          397471.8
+        ],
+        [
+          151191.4,
+          402388.8
+        ],
+        [
+          151989.9,
+          403551.0
+        ],
+        [
+          152896.3,
+          404870.1
+        ],
+        [
+          154960.8,
+          407696.5
+        ],
+        [
+          156050.7,
+          409288.4
+        ],
+        [
+          156607.6,
+          410830.1
+        ],
+        [
+          156734.0,
+          411366.7
+        ],
+        [
+          156884.3,
+          412005.7
+        ],
+        [
+          157007.8,
+          414025.0
+        ],
+        [
+          156898.1,
+          416280.3
+        ],
+        [
+          156707.2,
+          419095.6
+        ],
+        [
+          156513.6,
+          420428.1
+        ],
+        [
+          156343.9,
+          421056.0
+        ],
+        [
+          155989.9,
+          421873.0
+        ],
+        [
+          155403.4,
+          423018.5
+        ],
+        [
+          154757.1,
+          424002.6
+        ],
+        [
+          154324.6,
+          424661.6
+        ],
+        [
+          153522.4,
+          425939.5
+        ],
+        [
+          152919.4,
+          427060.5
+        ],
+        [
+          152745.1,
+          427474.6
+        ],
+        [
+          150652.0,
+          432429.5
+        ]
+      ]
+    },
+    {
+      "name": "Saida Kadal",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          89585.3,
+          330801.5
+        ],
+        [
+          100867.7,
+          332464.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          81611.3,
+          58534.0
+        ],
+        [
+          81851.0,
+          57974.1
+        ],
+        [
+          82034.5,
+          57419.7
+        ],
+        [
+          82197.7,
+          56725.1
+        ],
+        [
+          82311.1,
+          55590.7
+        ],
+        [
+          82520.4,
+          53864.2
+        ],
+        [
+          82828.4,
+          51744.6
+        ],
+        [
+          83021.1,
+          50281.9
+        ],
+        [
+          84019.7,
+          40561.5
+        ],
+        [
+          84905.8,
+          35209.2
+        ],
+        [
+          85288.5,
+          32650.0
+        ],
+        [
+          85766.1,
+          29287.0
+        ],
+        [
+          85706.2,
+          27735.3
+        ],
+        [
+          86072.2,
+          24227.6
+        ],
+        [
+          86055.6,
+          21700.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          406712.0,
+          73535.4
+        ],
+        [
+          404019.6,
+          79984.2
+        ],
+        [
+          393013.8,
+          106343.5
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          126262.4,
+          -16396.2
+        ],
+        [
+          113388.5,
+          -14843.3
+        ],
+        [
+          111724.2,
+          -14750.9
+        ],
+        [
+          110331.8,
+          -14782.1
+        ],
+        [
+          109639.4,
+          -14874.5
+        ],
+        [
+          106745.9,
+          -15261.9
+        ],
+        [
+          100168.8,
+          -16408.5
+        ],
+        [
+          99539.0,
+          -16504.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -72106.6,
+          248028.7
+        ],
+        [
+          -69952.7,
+          243283.2
+        ],
+        [
+          -69139.4,
+          241414.1
+        ],
+        [
+          -65741.6,
+          233607.3
+        ],
+        [
+          -64858.2,
+          231657.0
+        ],
+        [
+          -64423.0,
+          230502.6
+        ],
+        [
+          -63951.8,
+          229449.5
+        ],
+        [
+          -63225.3,
+          227930.0
+        ],
+        [
+          -62632.4,
+          226915.9
+        ],
+        [
+          -62125.2,
+          226186.7
+        ],
+        [
+          -61384.8,
+          225449.8
+        ],
+        [
+          -59380.2,
+          223603.0
+        ],
+        [
+          -55299.2,
+          220586.3
+        ],
+        [
+          -51589.7,
+          217705.3
+        ],
+        [
+          -49032.8,
+          215564.6
+        ],
+        [
+          -47713.3,
+          214502.6
+        ],
+        [
+          -46965.5,
+          213880.4
+        ],
+        [
+          -44479.6,
+          212082.6
+        ],
+        [
+          -42079.5,
+          210634.3
+        ],
+        [
+          -40200.3,
+          209558.9
+        ],
+        [
+          -38296.2,
+          208433.5
+        ],
+        [
+          -35885.0,
+          206833.8
+        ],
+        [
+          -35153.8,
+          206348.5
+        ],
+        [
+          -33584.5,
+          205181.9
+        ],
+        [
+          -32496.4,
+          204390.4
+        ],
+        [
+          -31519.0,
+          203600.0
+        ],
+        [
+          -30455.9,
+          202548.0
+        ],
+        [
+          -29713.6,
+          201559.5
+        ],
+        [
+          -28823.8,
+          200372.9
+        ],
+        [
+          -27700.8,
+          199000.3
+        ],
+        [
+          -26972.3,
+          198284.5
+        ],
+        [
+          -26140.6,
+          197467.4
+        ],
+        [
+          -24779.6,
+          196354.2
+        ],
+        [
+          -23828.1,
+          195606.2
+        ],
+        [
+          -23055.4,
+          195186.5
+        ],
+        [
+          -22238.4,
+          194852.5
+        ],
+        [
+          -21131.9,
+          194555.3
+        ],
+        [
+          -18393.4,
+          194012.1
+        ],
+        [
+          -17057.3,
+          193746.0
+        ],
+        [
+          -16062.4,
+          193498.9
+        ],
+        [
+          -15011.3,
+          193102.6
+        ],
+        [
+          -14070.8,
+          192688.5
+        ],
+        [
+          -13409.6,
+          192392.4
+        ],
+        [
+          -12735.6,
+          191959.3
+        ],
+        [
+          -12069.9,
+          191507.4
+        ],
+        [
+          -11626.3,
+          191248.0
+        ],
+        [
+          -11124.7,
+          190940.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -100982.1,
+          292533.2
+        ],
+        [
+          -99469.0,
+          287992.4
+        ],
+        [
+          -98280.4,
+          284190.9
+        ],
+        [
+          -97824.9,
+          282776.0
+        ],
+        [
+          -97312.2,
+          281596.0
+        ],
+        [
+          -96798.7,
+          280632.0
+        ],
+        [
+          -96131.1,
+          279630.1
+        ],
+        [
+          -95303.1,
+          278431.2
+        ],
+        [
+          -94654.8,
+          277572.9
+        ],
+        [
+          -93175.8,
+          275303.1
+        ],
+        [
+          -91827.8,
+          273090.1
+        ],
+        [
+          -91228.4,
+          272027.0
+        ],
+        [
+          -90925.1,
+          271125.3
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          126262.4,
+          -16396.2
+        ],
+        [
+          131328.2,
+          -15412.2
+        ],
+        [
+          137867.5,
+          -14140.9
+        ],
+        [
+          138800.7,
+          -13874.9
+        ],
+        [
+          141974.4,
+          -12967.6
+        ]
+      ]
+    },
+    {
+      "name": "Hari Singh High Street",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -144021.4,
+          -41784.9
+        ],
+        [
+          -143620.3,
+          -42821.3
+        ],
+        [
+          -142498.2,
+          -46442.5
+        ],
+        [
+          -141179.6,
+          -51432.9
+        ],
+        [
+          -140869.8,
+          -52435.9
+        ],
+        [
+          -140732.4,
+          -52842.2
+        ],
+        [
+          -140541.5,
+          -53211.8
+        ],
+        [
+          -140201.3,
+          -53719.4
+        ],
+        [
+          -139269.1,
+          -54708.0
+        ],
+        [
+          -138170.9,
+          -55253.4
+        ],
+        [
+          -136659.6,
+          -55839.0
+        ],
+        [
+          -134396.9,
+          -56265.3
+        ],
+        [
+          -132959.4,
+          -56404.5
+        ],
+        [
+          -131324.5,
+          -56424.5
+        ],
+        [
+          -129587.4,
+          -56529.2
+        ]
+      ]
+    },
+    {
+      "name": "Hazratbal Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -11124.7,
+          190940.8
+        ],
+        [
+          -9806.2,
+          191839.1
+        ],
+        [
+          -8825.1,
+          194334.9
+        ],
+        [
+          -6689.6,
+          199811.8
+        ],
+        [
+          -4271.9,
+          206014.5
+        ],
+        [
+          -3305.6,
+          208411.2
+        ],
+        [
+          -2950.6,
+          209272.9
+        ],
+        [
+          -1194.1,
+          213496.3
+        ],
+        [
+          1315.8,
+          219595.5
+        ],
+        [
+          2828.0,
+          223591.9
+        ],
+        [
+          3036.4,
+          224322.1
+        ],
+        [
+          6239.6,
+          231718.2
+        ],
+        [
+          8129.9,
+          235748.0
+        ],
+        [
+          9122.0,
+          238100.1
+        ],
+        [
+          9881.8,
+          239900.2
+        ],
+        [
+          13044.5,
+          245933.7
+        ],
+        [
+          14111.3,
+          247914.1
+        ],
+        [
+          15580.2,
+          250286.3
+        ],
+        [
+          16732.8,
+          251310.4
+        ],
+        [
+          20456.1,
+          254124.6
+        ],
+        [
+          21490.6,
+          254906.0
+        ],
+        [
+          22606.3,
+          256208.5
+        ],
+        [
+          23482.3,
+          257600.0
+        ],
+        [
+          24017.1,
+          259069.4
+        ],
+        [
+          22951.2,
+          262429.0
+        ],
+        [
+          21794.9,
+          265436.9
+        ],
+        [
+          21134.7,
+          267405.0
+        ],
+        [
+          20937.4,
+          268475.9
+        ],
+        [
+          19830.9,
+          271615.1
+        ],
+        [
+          18079.0,
+          277626.4
+        ],
+        [
+          17741.5,
+          278970.0
+        ],
+        [
+          16742.0,
+          284361.2
+        ],
+        [
+          16437.7,
+          294112.8
+        ],
+        [
+          16328.0,
+          295623.4
+        ],
+        [
+          16170.3,
+          296216.7
+        ],
+        [
+          15257.5,
+          300279.9
+        ],
+        [
+          15045.4,
+          302195.7
+        ],
+        [
+          14916.3,
+          303363.4
+        ],
+        [
+          15045.4,
+          305278.1
+        ],
+        [
+          15382.9,
+          306253.3
+        ],
+        [
+          15672.4,
+          307092.6
+        ],
+        [
+          16668.2,
+          308907.1
+        ],
+        [
+          18540.0,
+          311389.6
+        ],
+        [
+          19877.0,
+          312825.6
+        ],
+        [
+          23150.4,
+          315374.8
+        ],
+        [
+          24976.0,
+          316565.9
+        ],
+        [
+          27078.4,
+          317623.5
+        ],
+        [
+          35773.5,
+          321230.2
+        ],
+        [
+          40296.2,
+          322974.6
+        ],
+        [
+          44374.5,
+          324548.6
+        ],
+        [
+          45814.8,
+          325104.1
+        ],
+        [
+          55195.9,
+          328717.6
+        ],
+        [
+          60023.8,
+          330124.6
+        ],
+        [
+          63352.5,
+          331059.7
+        ],
+        [
+          64486.6,
+          331256.7
+        ],
+        [
+          67649.3,
+          331805.6
+        ],
+        [
+          71632.7,
+          332273.1
+        ],
+        [
+          74500.3,
+          332362.2
+        ],
+        [
+          78604.4,
+          331557.3
+        ],
+        [
+          79212.1,
+          331438.2
+        ],
+        [
+          81019.3,
+          330926.1
+        ],
+        [
+          84212.4,
+          330298.3
+        ],
+        [
+          85503.3,
+          330187.0
+        ],
+        [
+          86731.5,
+          330365.1
+        ],
+        [
+          88319.3,
+          330595.5
+        ],
+        [
+          89585.3,
+          330801.5
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          63899.3,
+          -73036.7
+        ],
+        [
+          54873.2,
+          -71879.0
+        ],
+        [
+          50194.6,
+          -70620.0
+        ],
+        [
+          49502.1,
+          -70100.1
+        ],
+        [
+          49286.4,
+          -69611.4
+        ],
+        [
+          49118.5,
+          -68900.1
+        ],
+        [
+          49230.1,
+          -68022.9
+        ],
+        [
+          49922.6,
+          -64608.7
+        ],
+        [
+          50144.8,
+          -61195.7
+        ],
+        [
+          50119.9,
+          -59711.8
+        ],
+        [
+          49625.7,
+          -58920.3
+        ],
+        [
+          48314.5,
+          -57857.2
+        ],
+        [
+          46855.8,
+          -57362.9
+        ],
+        [
+          37876.7,
+          -55205.6
+        ],
+        [
+          21134.7,
+          -51104.6
+        ],
+        [
+          12738.4,
+          -49491.5
+        ],
+        [
+          9652.2,
+          -48780.2
+        ],
+        [
+          8675.7,
+          -48667.8
+        ],
+        [
+          2610.4,
+          -47543.4
+        ],
+        [
+          -67.3,
+          -47090.4
+        ],
+        [
+          -2805.9,
+          -46999.1
+        ],
+        [
+          -5901.2,
+          -47203.9
+        ],
+        [
+          -10126.1,
+          -47815.1
+        ],
+        [
+          -16838.8,
+          -49144.2
+        ],
+        [
+          -22445.0,
+          -50323.1
+        ],
+        [
+          -26535.3,
+          -51638.9
+        ],
+        [
+          -32140.5,
+          -54199.2
+        ],
+        [
+          -33258.1,
+          -54551.0
+        ],
+        [
+          -35340.1,
+          -54592.2
+        ],
+        [
+          -37233.1,
+          -54932.8
+        ],
+        [
+          -38523.1,
+          -55559.6
+        ],
+        [
+          -39804.7,
+          -56298.7
+        ],
+        [
+          -42796.8,
+          -58512.9
+        ],
+        [
+          -46197.4,
+          -60911.8
+        ],
+        [
+          -51249.4,
+          -65126.4
+        ],
+        [
+          -56260.9,
+          -69800.7
+        ],
+        [
+          -58715.4,
+          -71692.0
+        ],
+        [
+          -70327.9,
+          -78721.8
+        ],
+        [
+          -70774.2,
+          -78971.2
+        ],
+        [
+          -74454.2,
+          -81161.9
+        ],
+        [
+          -82231.8,
+          -85342.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          77413.1,
+          -20781.1
+        ],
+        [
+          76657.0,
+          -22266.1
+        ],
+        [
+          75473.1,
+          -26465.1
+        ],
+        [
+          75020.3,
+          -27376.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          76871.9,
+          -16768.1
+        ],
+        [
+          76836.8,
+          -14499.4
+        ],
+        [
+          76284.5,
+          -11188.7
+        ],
+        [
+          74315.0,
+          -4575.2
+        ],
+        [
+          71711.0,
+          3883.9
+        ],
+        [
+          71649.3,
+          4072.1
+        ],
+        [
+          69304.4,
+          13765.8
+        ],
+        [
+          68556.6,
+          16060.1
+        ],
+        [
+          68161.1,
+          17110.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -91332.6,
+          -38232.7
+        ],
+        [
+          -91496.8,
+          -37727.3
+        ],
+        [
+          -92492.6,
+          -34520.2
+        ],
+        [
+          -93551.1,
+          -31109.3
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -92772.0,
+          -30837.7
+        ],
+        [
+          -92463.1,
+          -31873.0
+        ],
+        [
+          -90669.7,
+          -37887.6
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -42915.8,
+          -22154.8
+        ],
+        [
+          -41299.4,
+          -22045.7
+        ],
+        [
+          -36323.0,
+          -21911.0
+        ],
+        [
+          -32526.9,
+          -21862.0
+        ],
+        [
+          -32118.4,
+          -21847.6
+        ],
+        [
+          -27308.9,
+          -21676.1
+        ],
+        [
+          -19296.1,
+          -21021.6
+        ],
+        [
+          -16475.5,
+          -21442.4
+        ],
+        [
+          -11158.9,
+          -22580.0
+        ],
+        [
+          -8020.1,
+          -23202.3
+        ],
+        [
+          -2206.5,
+          -24354.5
+        ]
+      ]
+    },
+    {
+      "name": "Amira Kadal Bridge",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -129587.4,
+          -56529.2
+        ],
+        [
+          -117766.5,
+          -56072.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          11687.2,
+          161674.9
+        ],
+        [
+          12787.2,
+          160685.2
+        ],
+        [
+          13844.8,
+          159294.9
+        ],
+        [
+          14580.7,
+          158052.5
+        ],
+        [
+          15062.9,
+          157087.4
+        ],
+        [
+          16669.1,
+          153364.9
+        ],
+        [
+          18339.9,
+          149521.0
+        ],
+        [
+          19475.9,
+          146655.6
+        ],
+        [
+          20318.7,
+          144167.6
+        ],
+        [
+          20947.5,
+          141673.0
+        ],
+        [
+          21510.9,
+          139776.1
+        ],
+        [
+          21814.3,
+          138974.6
+        ],
+        [
+          22197.9,
+          138263.3
+        ],
+        [
+          22649.7,
+          137553.0
+        ],
+        [
+          23199.2,
+          136817.2
+        ],
+        [
+          23740.5,
+          136128.2
+        ],
+        [
+          24325.1,
+          135352.3
+        ],
+        [
+          24897.7,
+          134581.9
+        ]
+      ]
+    },
+    {
+      "name": "Gousia Bridge",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          24897.7,
+          134581.9
+        ],
+        [
+          26612.7,
+          131951.4
+        ],
+        [
+          27033.2,
+          131241.2
+        ],
+        [
+          27478.5,
+          130338.4
+        ],
+        [
+          27732.1,
+          129757.3
+        ],
+        [
+          27917.4,
+          129219.7
+        ],
+        [
+          27952.5,
+          129014.8
+        ]
+      ]
+    },
+    {
+      "name": "MA Road",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          86055.6,
+          21700.6
+        ],
+        [
+          86075.0,
+          21176.3
+        ],
+        [
+          86109.1,
+          20796.7
+        ]
+      ]
+    },
+    {
+      "name": "Dalgate Cantilever Bridge",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          78834.9,
+          61677.7
+        ],
+        [
+          80294.6,
+          60349.6
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Leh Highway",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          41216.4,
+          92212.6
+        ],
+        [
+          40110.9,
+          93569.6
+        ],
+        [
+          39040.3,
+          94883.2
+        ],
+        [
+          38249.2,
+          95909.5
+        ],
+        [
+          37012.7,
+          97257.6
+        ],
+        [
+          33735.7,
+          100645.1
+        ],
+        [
+          32350.7,
+          102017.6
+        ],
+        [
+          30952.9,
+          103426.9
+        ],
+        [
+          29716.4,
+          104556.8
+        ],
+        [
+          26254.0,
+          107507.9
+        ],
+        [
+          23793.0,
+          109646.4
+        ],
+        [
+          22618.3,
+          110771.8
+        ],
+        [
+          21567.2,
+          111909.5
+        ],
+        [
+          21036.0,
+          112688.7
+        ],
+        [
+          20739.1,
+          113553.7
+        ],
+        [
+          20602.7,
+          114592.3
+        ],
+        [
+          20664.5,
+          115531.8
+        ],
+        [
+          20986.3,
+          116373.4
+        ],
+        [
+          21555.2,
+          117300.7
+        ],
+        [
+          22698.5,
+          118877.0
+        ],
+        [
+          23595.7,
+          120008.0
+        ],
+        [
+          24869.1,
+          121674.4
+        ],
+        [
+          25425.1,
+          122852.2
+        ],
+        [
+          26278.9,
+          124434.0
+        ]
+      ]
+    },
+    {
+      "name": "Gupkar Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          367526.9,
+          63054.7
+        ],
+        [
+          362474.0,
+          60322.9
+        ],
+        [
+          354819.9,
+          56184.1
+        ],
+        [
+          345494.1,
+          50642.6
+        ],
+        [
+          333293.3,
+          39627.5
+        ],
+        [
+          316402.0,
+          26594.2
+        ],
+        [
+          308948.0,
+          20913.6
+        ],
+        [
+          302186.4,
+          16587.7
+        ],
+        [
+          295397.3,
+          16660.1
+        ],
+        [
+          289253.5,
+          15574.7
+        ],
+        [
+          281831.8,
+          13524.2
+        ],
+        [
+          266522.7,
+          7734.5
+        ],
+        [
+          249055.1,
+          1128.8
+        ],
+        [
+          239441.6,
+          -2096.1
+        ],
+        [
+          235538.5,
+          -2774.1
+        ],
+        [
+          219522.2,
+          -3300.6
+        ],
+        [
+          219044.5,
+          -3307.3
+        ],
+        [
+          208824.3,
+          -3445.3
+        ],
+        [
+          208489.6,
+          -3474.3
+        ],
+        [
+          201791.7,
+          -4059.8
+        ],
+        [
+          193533.7,
+          -5014.9
+        ],
+        [
+          188162.6,
+          -5598.3
+        ],
+        [
+          184457.8,
+          -6000.1
+        ],
+        [
+          171233.5,
+          -7337.1
+        ],
+        [
+          163493.6,
+          -8593.9
+        ],
+        [
+          161543.5,
+          -8992.4
+        ],
+        [
+          150546.0,
+          -10606.5
+        ],
+        [
+          146497.2,
+          -11680.8
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          52140.2,
+          -16195.9
+        ],
+        [
+          50699.0,
+          -16523.2
+        ],
+        [
+          49706.8,
+          -16825.9
+        ],
+        [
+          48770.9,
+          -17110.9
+        ],
+        [
+          35631.5,
+          -21203.0
+        ],
+        [
+          21183.6,
+          -25701.4
+        ],
+        [
+          16444.2,
+          -26519.6
+        ],
+        [
+          11563.6,
+          -26190.1
+        ],
+        [
+          2520.0,
+          -24984.5
+        ],
+        [
+          113.4,
+          -24663.9
+        ],
+        [
+          -1517.7,
+          -24445.8
+        ],
+        [
+          -2206.5,
+          -24354.5
+        ]
+      ]
+    },
+    {
+      "name": "Boulevard-Gupkar Road Link",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          367526.9,
+          63054.7
+        ],
+        [
+          363065.9,
+          79105.9
+        ],
+        [
+          360747.9,
+          87953.5
+        ],
+        [
+          360011.1,
+          90766.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          76757.5,
+          -20830.1
+        ],
+        [
+          76120.4,
+          -20666.5
+        ],
+        [
+          75569.0,
+          -20309.1
+        ],
+        [
+          75159.6,
+          -19794.8
+        ],
+        [
+          74930.0,
+          -19142.5
+        ],
+        [
+          74931.8,
+          -18451.2
+        ],
+        [
+          75165.1,
+          -17800.0
+        ],
+        [
+          75603.1,
+          -17264.5
+        ],
+        [
+          76195.1,
+          -16907.2
+        ],
+        [
+          76871.9,
+          -16768.1
+        ],
+        [
+          77556.9,
+          -16863.8
+        ],
+        [
+          78142.5,
+          -17163.2
+        ],
+        [
+          78602.6,
+          -17633.0
+        ],
+        [
+          78888.4,
+          -18225.2
+        ],
+        [
+          78970.5,
+          -18877.6
+        ],
+        [
+          78840.5,
+          -19522.1
+        ],
+        [
+          78511.3,
+          -20090.9
+        ],
+        [
+          78018.9,
+          -20526.2
+        ],
+        [
+          77413.1,
+          -20781.1
+        ],
+        [
+          76757.5,
+          -20830.1
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          95907.0,
+          -17194.4
+        ],
+        [
+          95325.2,
+          -17753.2
+        ],
+        [
+          94844.8,
+          -18010.4
+        ],
+        [
+          93574.2,
+          -18358.8
+        ],
+        [
+          87069.0,
+          -18976.6
+        ],
+        [
+          82543.5,
+          -19372.9
+        ],
+        [
+          78840.5,
+          -19522.1
+        ]
+      ]
+    },
+    {
+      "name": "Aziz Bridge",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          99539.0,
+          -16504.2
+        ],
+        [
+          96973.8,
+          -16960.6
+        ]
+      ]
+    },
+    {
+      "name": "MA Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          80326.8,
+          20349.2
+        ],
+        [
+          84404.2,
+          21481.3
+        ]
+      ]
+    },
+    {
+      "name": "MA Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          84404.2,
+          21481.3
+        ],
+        [
+          85279.3,
+          21611.6
+        ]
+      ]
+    },
+    {
+      "name": "MA Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          84561.0,
+          20411.5
+        ],
+        [
+          80451.3,
+          19270.5
+        ]
+      ]
+    },
+    {
+      "name": "Maulana Azad (MA) Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          80451.3,
+          19270.5
+        ],
+        [
+          79639.9,
+          19090.2
+        ],
+        [
+          69941.6,
+          16418.5
+        ],
+        [
+          68556.6,
+          16060.1
+        ],
+        [
+          67379.2,
+          15666.0
+        ],
+        [
+          66055.1,
+          15292.0
+        ],
+        [
+          29716.4,
+          5033.9
+        ],
+        [
+          22790.7,
+          3079.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -83010.1,
+          262388.9
+        ],
+        [
+          -85597.4,
+          261282.4
+        ],
+        [
+          -85921.0,
+          261233.4
+        ],
+        [
+          -86236.4,
+          261313.6
+        ],
+        [
+          -86496.4,
+          261512.9
+        ],
+        [
+          -86657.8,
+          261795.6
+        ],
+        [
+          -86694.6,
+          262120.7
+        ],
+        [
+          -86602.4,
+          262433.5
+        ],
+        [
+          -86395.0,
+          262685.1
+        ],
+        [
+          -83826.1,
+          263762.6
+        ],
+        [
+          -83534.7,
+          263802.7
+        ],
+        [
+          -83247.9,
+          263738.1
+        ],
+        [
+          -83001.8,
+          263575.6
+        ],
+        [
+          -82815.5,
+          263304.0
+        ],
+        [
+          -82751.0,
+          262981.2
+        ],
+        [
+          -82819.2,
+          262658.3
+        ],
+        [
+          -83010.1,
+          262388.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -90211.4,
+          -39269.1
+        ],
+        [
+          -90422.6,
+          -39387.1
+        ],
+        [
+          -90658.6,
+          -39433.8
+        ],
+        [
+          -90898.3,
+          -39404.9
+        ],
+        [
+          -91117.8,
+          -39303.6
+        ],
+        [
+          -91294.8,
+          -39139.9
+        ],
+        [
+          -91412.9,
+          -38928.4
+        ],
+        [
+          -91460.8,
+          -38692.4
+        ],
+        [
+          -91432.2,
+          -38452.0
+        ],
+        [
+          -91332.6,
+          -38232.7
+        ],
+        [
+          -91154.7,
+          -38044.5
+        ],
+        [
+          -90926.0,
+          -37924.3
+        ],
+        [
+          -90669.7,
+          -37887.6
+        ],
+        [
+          -90441.9,
+          -37927.7
+        ],
+        [
+          -90236.3,
+          -38032.3
+        ],
+        [
+          -90070.3,
+          -38194.8
+        ],
+        [
+          -89960.6,
+          -38397.4
+        ],
+        [
+          -89914.5,
+          -38634.5
+        ],
+        [
+          -89944.9,
+          -38873.9
+        ],
+        [
+          -90046.4,
+          -39093.2
+        ],
+        [
+          -90211.4,
+          -39269.1
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -117766.5,
+          -56072.7
+        ],
+        [
+          -116460.8,
+          -55970.3
+        ],
+        [
+          -111273.3,
+          -54015.6
+        ],
+        [
+          -109549.9,
+          -52897.9
+        ],
+        [
+          -107936.3,
+          -51850.4
+        ],
+        [
+          -107612.7,
+          -51641.1
+        ],
+        [
+          -107386.8,
+          -51435.2
+        ],
+        [
+          -105337.0,
+          -49562.8
+        ],
+        [
+          -102432.5,
+          -46507.1
+        ],
+        [
+          -101066.9,
+          -45568.6
+        ],
+        [
+          -100786.6,
+          -45376.1
+        ],
+        [
+          -91766.0,
+          -39852.4
+        ],
+        [
+          -91117.8,
+          -39303.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -151603.6,
+          -34728.3
+        ],
+        [
+          -150291.5,
+          -34899.8
+        ],
+        [
+          -149910.7,
+          -34874.2
+        ],
+        [
+          -148968.3,
+          -34809.6
+        ],
+        [
+          -145576.0,
+          -34578.1
+        ],
+        [
+          -144671.5,
+          -34526.9
+        ],
+        [
+          -144590.3,
+          -34522.4
+        ],
+        [
+          -138537.9,
+          -34182.9
+        ],
+        [
+          -134032.7,
+          -34243.0
+        ],
+        [
+          -133135.5,
+          -34756.2
+        ]
+      ]
+    },
+    {
+      "name": "Budshah Flyover",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -134416.2,
+          -35531.0
+        ],
+        [
+          -147810.2,
+          -36004.1
+        ]
+      ]
+    },
+    {
+      "name": "Budshah Flyover",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -155901.3,
+          -34378.8
+        ],
+        [
+          -154330.1,
+          -34975.5
+        ],
+        [
+          -152808.7,
+          -35351.7
+        ],
+        [
+          -150901.9,
+          -35635.6
+        ],
+        [
+          -142615.3,
+          -35163.6
+        ],
+        [
+          -134389.5,
+          -34782.9
+        ]
+      ]
+    },
+    {
+      "name": "Dalgate Cantilever Bridge",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          79461.9,
+          59031.6
+        ],
+        [
+          77601.2,
+          60689.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          80633.9,
+          57829.4
+        ],
+        [
+          80037.3,
+          58488.4
+        ],
+        [
+          79461.9,
+          59031.6
+        ]
+      ]
+    },
+    {
+      "name": "Dalgate Cantilever Bridge",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          77601.2,
+          60689.2
+        ],
+        [
+          72332.5,
+          65251.0
+        ],
+        [
+          66854.5,
+          70184.7
+        ],
+        [
+          53994.4,
+          81325.6
+        ],
+        [
+          42184.6,
+          90290.1
+        ],
+        [
+          41216.4,
+          92212.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          41216.4,
+          92212.6
+        ],
+        [
+          43253.3,
+          91249.7
+        ],
+        [
+          46561.6,
+          88707.2
+        ],
+        [
+          49279.0,
+          86612.1
+        ],
+        [
+          51941.0,
+          84561.6
+        ],
+        [
+          54970.9,
+          82222.8
+        ],
+        [
+          60474.7,
+          77782.3
+        ],
+        [
+          67831.0,
+          71195.5
+        ],
+        [
+          73283.2,
+          66158.3
+        ],
+        [
+          78834.9,
+          61677.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -68981.7,
+          201487.2
+        ],
+        [
+          -68884.0,
+          201214.4
+        ],
+        [
+          -68883.1,
+          200926.1
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -61185.6,
+          187000.0
+        ],
+        [
+          -60986.5,
+          186201.9
+        ]
+      ]
+    },
+    {
+      "name": "Nalahmar Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -124675.5,
+          235134.6
+        ],
+        [
+          -124628.5,
+          236467.1
+        ],
+        [
+          -124502.2,
+          242739.9
+        ],
+        [
+          -124865.5,
+          248646.6
+        ],
+        [
+          -124952.1,
+          250506.7
+        ],
+        [
+          -125224.2,
+          252837.7
+        ],
+        [
+          -125747.9,
+          254621.1
+        ],
+        [
+          -126719.7,
+          256261.9
+        ],
+        [
+          -128864.5,
+          259949.9
+        ],
+        [
+          -131869.5,
+          265116.3
+        ],
+        [
+          -133112.4,
+          267270.3
+        ],
+        [
+          -134514.9,
+          269629.2
+        ],
+        [
+          -136193.1,
+          271806.6
+        ],
+        [
+          -138436.5,
+          273939.5
+        ],
+        [
+          -139217.4,
+          274479.4
+        ],
+        [
+          -141706.1,
+          276083.5
+        ],
+        [
+          -143426.7,
+          276877.2
+        ],
+        [
+          -145165.7,
+          277116.5
+        ],
+        [
+          -146917.6,
+          277169.9
+        ],
+        [
+          -148795.9,
+          276734.7
+        ],
+        [
+          -150688.0,
+          275909.8
+        ],
+        [
+          -152507.2,
+          274796.6
+        ],
+        [
+          -154439.9,
+          273304.9
+        ],
+        [
+          -155006.9,
+          272830.7
+        ],
+        [
+          -156047.9,
+          271961.3
+        ],
+        [
+          -158289.5,
+          270889.3
+        ],
+        [
+          -160520.9,
+          270183.5
+        ],
+        [
+          -164595.5,
+          269118.2
+        ],
+        [
+          -166521.7,
+          268542.7
+        ],
+        [
+          -167641.1,
+          267937.1
+        ],
+        [
+          -168666.4,
+          267101.1
+        ],
+        [
+          -171574.6,
+          263901.8
+        ],
+        [
+          -175387.4,
+          260504.3
+        ],
+        [
+          -183807.7,
+          253362.0
+        ],
+        [
+          -186760.2,
+          249818.7
+        ],
+        [
+          -191489.5,
+          243887.6
+        ],
+        [
+          -199762.2,
+          237283.1
+        ],
+        [
+          -202744.2,
+          234561.3
+        ],
+        [
+          -205748.3,
+          232862.6
+        ],
+        [
+          -212064.5,
+          229087.7
+        ],
+        [
+          -219738.8,
+          226637.6
+        ],
+        [
+          -220883.1,
+          226272.4
+        ],
+        [
+          -222614.8,
+          225719.2
+        ],
+        [
+          -227108.9,
+          224705.1
+        ],
+        [
+          -231234.3,
+          224238.6
+        ],
+        [
+          -233807.7,
+          224693.9
+        ],
+        [
+          -239760.6,
+          226337.0
+        ],
+        [
+          -243607.5,
+          227503.6
+        ],
+        [
+          -255742.8,
+          230140.8
+        ],
+        [
+          -257849.7,
+          230390.2
+        ],
+        [
+          -263423.6,
+          230677.4
+        ],
+        [
+          -264156.7,
+          230716.3
+        ],
+        [
+          -274596.3,
+          230744.2
+        ],
+        [
+          -278921.7,
+          230756.4
+        ],
+        [
+          -282131.5,
+          231063.6
+        ],
+        [
+          -287055.3,
+          232083.3
+        ],
+        [
+          -291737.6,
+          233045.1
+        ],
+        [
+          -299484.8,
+          233374.6
+        ],
+        [
+          -305333.5,
+          233773.2
+        ],
+        [
+          -306174.4,
+          233894.5
+        ],
+        [
+          -310531.1,
+          234521.2
+        ],
+        [
+          -315147.9,
+          235464.1
+        ],
+        [
+          -318062.6,
+          235995.1
+        ],
+        [
+          -323470.5,
+          236155.4
+        ],
+        [
+          -328650.7,
+          237100.5
+        ],
+        [
+          -332155.5,
+          238354.0
+        ],
+        [
+          -334628.5,
+          239236.7
+        ],
+        [
+          -336788.9,
+          239558.4
+        ],
+        [
+          -338181.2,
+          239432.6
+        ],
+        [
+          -339166.0,
+          238848.2
+        ],
+        [
+          -340093.6,
+          237779.5
+        ],
+        [
+          -341003.6,
+          236571.7
+        ],
+        [
+          -344839.4,
+          231480.0
+        ],
+        [
+          -346493.6,
+          229283.6
+        ],
+        [
+          -348128.5,
+          227209.8
+        ],
+        [
+          -350211.4,
+          224568.1
+        ],
+        [
+          -350567.3,
+          224116.2
+        ],
+        [
+          -357706.9,
+          215168.3
+        ],
+        [
+          -358942.5,
+          213996.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -107587.8,
+          219336.1
+        ],
+        [
+          -108237.8,
+          219305.0
+        ],
+        [
+          -108792.0,
+          219408.5
+        ],
+        [
+          -109882.8,
+          219753.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -91354.8,
+          220604.1
+        ],
+        [
+          -92902.0,
+          221369.9
+        ],
+        [
+          -95436.8,
+          221820.8
+        ],
+        [
+          -97435.8,
+          221925.4
+        ],
+        [
+          -98621.6,
+          221799.6
+        ],
+        [
+          -99891.3,
+          221533.6
+        ],
+        [
+          -103362.9,
+          220517.2
+        ],
+        [
+          -106483.1,
+          219515.4
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -70557.5,
+          201248.9
+        ],
+        [
+          -71354.2,
+          201526.1
+        ],
+        [
+          -73981.2,
+          202357.7
+        ],
+        [
+          -76045.7,
+          203452.0
+        ],
+        [
+          -82171.9,
+          208404.6
+        ],
+        [
+          -84624.6,
+          210921.5
+        ],
+        [
+          -85791.0,
+          212268.5
+        ],
+        [
+          -87842.6,
+          215235.1
+        ],
+        [
+          -88949.1,
+          217395.8
+        ],
+        [
+          -89575.2,
+          218314.2
+        ],
+        [
+          -90344.2,
+          219562.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -107408.9,
+          219989.6
+        ],
+        [
+          -106629.7,
+          220153.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -72106.6,
+          248028.7
+        ],
+        [
+          -73353.2,
+          248959.4
+        ],
+        [
+          -74503.1,
+          250059.2
+        ],
+        [
+          -75924.9,
+          251642.2
+        ],
+        [
+          -76989.0,
+          253039.2
+        ],
+        [
+          -78262.3,
+          254904.9
+        ],
+        [
+          -79375.3,
+          256735.0
+        ],
+        [
+          -81768.0,
+          260950.7
+        ],
+        [
+          -82318.5,
+          261711.0
+        ],
+        [
+          -83010.1,
+          262388.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -82815.5,
+          263304.0
+        ],
+        [
+          -81938.6,
+          262783.0
+        ],
+        [
+          -81403.8,
+          262248.7
+        ],
+        [
+          -80908.7,
+          261457.2
+        ],
+        [
+          -80339.7,
+          260418.6
+        ],
+        [
+          -78672.6,
+          257112.4
+        ],
+        [
+          -77100.5,
+          254756.9
+        ],
+        [
+          -76358.3,
+          253644.8
+        ],
+        [
+          -75393.8,
+          252296.7
+        ],
+        [
+          -73847.5,
+          250541.2
+        ],
+        [
+          -72944.8,
+          249465.9
+        ],
+        [
+          -72920.8,
+          249414.7
+        ],
+        [
+          -72106.6,
+          248028.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -133302.4,
+          -35541.0
+        ],
+        [
+          -133990.2,
+          -35950.6
+        ],
+        [
+          -144400.4,
+          -36483.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -131906.4,
+          -35654.5
+        ],
+        [
+          -133302.4,
+          -35541.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -133135.5,
+          -34756.2
+        ],
+        [
+          -131828.9,
+          -34671.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -91354.8,
+          220604.1
+        ],
+        [
+          -91189.7,
+          220785.5
+        ],
+        [
+          -90974.9,
+          220903.5
+        ],
+        [
+          -90737.0,
+          220944.7
+        ],
+        [
+          -90497.2,
+          220908.0
+        ],
+        [
+          -90282.4,
+          220796.6
+        ],
+        [
+          -90114.6,
+          220621.9
+        ],
+        [
+          -90012.2,
+          220402.6
+        ],
+        [
+          -89984.6,
+          220163.2
+        ],
+        [
+          -90036.2,
+          219926.1
+        ],
+        [
+          -90159.8,
+          219719.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -90036.2,
+          219926.1
+        ],
+        [
+          -85482.1,
+          212831.7
+        ],
+        [
+          -80289.0,
+          207911.4
+        ],
+        [
+          -75590.2,
+          204251.2
+        ],
+        [
+          -73687.0,
+          203216.0
+        ],
+        [
+          -71867.8,
+          202595.9
+        ],
+        [
+          -70016.3,
+          201869.0
+        ]
+      ]
+    },
+    {
+      "name": "Baba Dawood Khaki Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -25905.5,
+          143327.2
+        ],
+        [
+          -15642.9,
+          124943.9
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -12530.0,
+          117684.7
+        ],
+        [
+          -12017.3,
+          116982.3
+        ],
+        [
+          -11654.9,
+          116146.3
+        ],
+        [
+          -10914.5,
+          113395.6
+        ],
+        [
+          -9631.9,
+          107965.4
+        ],
+        [
+          -8492.2,
+          102526.4
+        ],
+        [
+          -8342.9,
+          101640.3
+        ],
+        [
+          -8277.4,
+          100460.3
+        ],
+        [
+          -8278.3,
+          99114.4
+        ],
+        [
+          -8362.2,
+          97363.4
+        ],
+        [
+          -8760.6,
+          94356.6
+        ],
+        [
+          -9390.3,
+          88320.9
+        ],
+        [
+          -9715.8,
+          86130.1
+        ],
+        [
+          -9680.8,
+          84140.8
+        ],
+        [
+          -9493.6,
+          82553.4
+        ],
+        [
+          -9183.8,
+          80479.5
+        ],
+        [
+          -7527.8,
+          73467.5
+        ],
+        [
+          -6648.1,
+          69760.6
+        ],
+        [
+          -5724.2,
+          65509.3
+        ],
+        [
+          -3904.0,
+          56282.0
+        ],
+        [
+          -3742.7,
+          55145.4
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -89960.6,
+          -38397.4
+        ],
+        [
+          -83378.0,
+          -35328.4
+        ],
+        [
+          -82231.8,
+          -34733.9
+        ],
+        [
+          -75220.4,
+          -31912.0
+        ],
+        [
+          -68282.8,
+          -29734.5
+        ],
+        [
+          -54816.0,
+          -25742.6
+        ],
+        [
+          -45870.1,
+          -23078.8
+        ],
+        [
+          -42915.8,
+          -22154.8
+        ]
+      ]
+    },
+    {
+      "name": "Boulevard Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          80633.9,
+          57829.4
+        ],
+        [
+          81099.5,
+          59508.1
+        ],
+        [
+          82075.1,
+          61456.2
+        ],
+        [
+          82735.3,
+          62402.4
+        ],
+        [
+          83804.9,
+          63512.2
+        ],
+        [
+          87427.7,
+          67198.0
+        ],
+        [
+          90863.3,
+          70048.9
+        ],
+        [
+          93521.6,
+          71697.5
+        ],
+        [
+          99421.0,
+          74951.4
+        ],
+        [
+          104572.6,
+          77902.5
+        ],
+        [
+          114423.1,
+          83383.9
+        ],
+        [
+          119732.3,
+          86352.8
+        ],
+        [
+          125094.1,
+          89567.7
+        ],
+        [
+          125784.8,
+          89968.4
+        ],
+        [
+          128407.1,
+          91505.7
+        ],
+        [
+          130743.6,
+          92875.0
+        ],
+        [
+          132700.3,
+          94082.8
+        ],
+        [
+          133875.0,
+          94807.5
+        ],
+        [
+          134791.5,
+          95498.8
+        ],
+        [
+          141756.8,
+          100750.8
+        ],
+        [
+          145185.1,
+          103398.0
+        ],
+        [
+          152039.7,
+          109151.0
+        ],
+        [
+          156082.1,
+          112610.8
+        ],
+        [
+          162424.0,
+          117697.0
+        ],
+        [
+          168607.4,
+          122833.3
+        ],
+        [
+          177440.8,
+          130171.4
+        ],
+        [
+          180145.3,
+          132435.7
+        ],
+        [
+          190142.3,
+          140803.6
+        ],
+        [
+          192680.8,
+          142928.7
+        ],
+        [
+          196050.0,
+          145748.4
+        ],
+        [
+          200439.0,
+          149023.4
+        ],
+        [
+          205843.3,
+          152698.1
+        ],
+        [
+          209280.8,
+          154735.2
+        ],
+        [
+          211210.6,
+          155837.3
+        ],
+        [
+          217369.1,
+          159077.8
+        ],
+        [
+          221263.9,
+          160870.0
+        ],
+        [
+          223910.3,
+          161736.1
+        ],
+        [
+          227897.3,
+          162878.2
+        ],
+        [
+          230117.6,
+          163615.2
+        ],
+        [
+          231799.5,
+          163602.9
+        ],
+        [
+          233791.2,
+          162984.0
+        ],
+        [
+          237119.8,
+          160929.0
+        ],
+        [
+          239890.6,
+          159068.9
+        ],
+        [
+          248159.7,
+          152091.4
+        ],
+        [
+          252099.7,
+          148808.6
+        ],
+        [
+          253503.1,
+          147715.4
+        ],
+        [
+          266498.7,
+          137910.4
+        ],
+        [
+          271642.9,
+          134089.9
+        ],
+        [
+          274763.2,
+          131831.2
+        ],
+        [
+          277738.7,
+          128983.7
+        ],
+        [
+          314381.7,
+          86530.9
+        ],
+        [
+          316849.2,
+          84321.2
+        ],
+        [
+          319273.3,
+          83026.5
+        ],
+        [
+          322997.5,
+          81997.9
+        ],
+        [
+          327147.7,
+          82137.1
+        ],
+        [
+          360011.1,
+          90766.6
+        ],
+        [
+          386427.4,
+          98085.8
+        ],
+        [
+          388788.9,
+          99288.1
+        ],
+        [
+          390350.8,
+          100906.7
+        ],
+        [
+          393013.8,
+          106343.5
+        ],
+        [
+          408623.5,
+          132948.9
+        ],
+        [
+          414200.1,
+          139963.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -4104.1,
+          53372.1
+        ],
+        [
+          -4388.1,
+          53362.1
+        ],
+        [
+          -4662.9,
+          53434.5
+        ],
+        [
+          -4905.4,
+          53582.5
+        ],
+        [
+          -5067.7,
+          53756.2
+        ],
+        [
+          -5185.7,
+          53969.9
+        ],
+        [
+          -5247.5,
+          54207.0
+        ],
+        [
+          -5248.4,
+          54450.8
+        ],
+        [
+          -5182.9,
+          54699.1
+        ],
+        [
+          -5056.6,
+          54921.7
+        ],
+        [
+          -4846.4,
+          55125.4
+        ],
+        [
+          -4585.4,
+          55257.9
+        ],
+        [
+          -4297.8,
+          55306.9
+        ],
+        [
+          -4008.2,
+          55267.9
+        ],
+        [
+          -3742.7,
+          55145.4
+        ],
+        [
+          -3560.1,
+          54989.6
+        ],
+        [
+          -3420.9,
+          54792.6
+        ],
+        [
+          -3320.4,
+          54508.7
+        ],
+        [
+          -3312.1,
+          54208.1
+        ],
+        [
+          -3396.0,
+          53918.7
+        ],
+        [
+          -3563.8,
+          53668.2
+        ],
+        [
+          -3691.0,
+          53553.6
+        ],
+        [
+          -3834.9,
+          53463.4
+        ],
+        [
+          -4104.1,
+          53372.1
+        ]
+      ]
+    },
+    {
+      "name": "Fakhr-e-Kashmir bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -5550.8,
+          44557.9
+        ],
+        [
+          -5006.8,
+          50035.9
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -5006.8,
+          50035.9
+        ],
+        [
+          -4905.4,
+          53582.5
+        ]
+      ]
+    },
+    {
+      "name": "Fakhr-e-Kashmir bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -4054.3,
+          49949.1
+        ],
+        [
+          -4534.7,
+          44523.3
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          8105.0,
+          -1036.4
+        ],
+        [
+          7816.4,
+          57.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          8614.0,
+          286.1
+        ],
+        [
+          8903.5,
+          -841.6
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          7816.4,
+          57.9
+        ],
+        [
+          7471.5,
+          1224.5
+        ],
+        [
+          3804.5,
+          13601.0
+        ],
+        [
+          1398.8,
+          21768.5
+        ],
+        [
+          -4588.2,
+          39736.6
+        ],
+        [
+          -5279.8,
+          41946.3
+        ],
+        [
+          -5452.2,
+          43297.7
+        ],
+        [
+          -5550.8,
+          44557.9
+        ]
+      ]
+    },
+    {
+      "name": "Baba Dawood Khaki Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -16453.4,
+          124426.2
+        ],
+        [
+          -26735.3,
+          142938.7
+        ]
+      ]
+    },
+    {
+      "name": "Baba Dawood Khaki Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -15642.9,
+          124943.9
+        ],
+        [
+          -15224.3,
+          124175.8
+        ],
+        [
+          -14990.1,
+          123533.5
+        ],
+        [
+          -14921.8,
+          122758.7
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -14921.8,
+          122758.7
+        ],
+        [
+          -13527.7,
+          120183.9
+        ],
+        [
+          -12988.2,
+          119187.6
+        ],
+        [
+          -12530.0,
+          117684.7
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -68883.1,
+          200926.1
+        ],
+        [
+          -67151.4,
+          198522.7
+        ],
+        [
+          -65550.7,
+          196503.4
+        ],
+        [
+          -64240.4,
+          194422.8
+        ],
+        [
+          -63275.0,
+          192682.9
+        ],
+        [
+          -62260.8,
+          190292.9
+        ],
+        [
+          -61815.4,
+          188813.4
+        ],
+        [
+          -61185.6,
+          187000.0
+        ]
+      ]
+    },
+    {
+      "name": "Baba Dawood Khaki Bridge",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -14921.8,
+          122758.7
+        ],
+        [
+          -15530.4,
+          123208.4
+        ],
+        [
+          -15961.9,
+          123650.4
+        ],
+        [
+          -16453.4,
+          124426.2
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -38613.4,
+          156125.6
+        ],
+        [
+          -40488.9,
+          158523.4
+        ],
+        [
+          -41811.2,
+          160382.4
+        ],
+        [
+          -50622.4,
+          173049.5
+        ],
+        [
+          -54404.8,
+          177783.9
+        ],
+        [
+          -55866.2,
+          179154.2
+        ],
+        [
+          -57206.0,
+          179956.9
+        ],
+        [
+          -58860.2,
+          180838.5
+        ],
+        [
+          -59874.5,
+          181579.9
+        ],
+        [
+          -60393.6,
+          182186.6
+        ],
+        [
+          -60937.6,
+          183014.8
+        ],
+        [
+          -61300.0,
+          183924.3
+        ],
+        [
+          -61799.7,
+          185766.6
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -61988.8,
+          186463.5
+        ],
+        [
+          -62684.9,
+          188823.5
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -5056.6,
+          54921.7
+        ],
+        [
+          -5180.2,
+          56057.2
+        ],
+        [
+          -6565.1,
+          65394.6
+        ],
+        [
+          -6670.2,
+          66103.7
+        ],
+        [
+          -7383.0,
+          69657.1
+        ],
+        [
+          -8258.0,
+          73347.3
+        ],
+        [
+          -9614.4,
+          78070.6
+        ],
+        [
+          -10183.3,
+          80636.5
+        ],
+        [
+          -10336.4,
+          81702.9
+        ],
+        [
+          -10548.5,
+          83067.7
+        ],
+        [
+          -10649.9,
+          85080.4
+        ],
+        [
+          -10461.8,
+          87445.9
+        ],
+        [
+          -9627.3,
+          94451.2
+        ],
+        [
+          -9513.0,
+          95493.2
+        ],
+        [
+          -9295.4,
+          97471.3
+        ],
+        [
+          -9206.8,
+          99534.1
+        ],
+        [
+          -9287.1,
+          101330.8
+        ],
+        [
+          -9458.6,
+          102920.4
+        ],
+        [
+          -9786.8,
+          104722.7
+        ],
+        [
+          -11668.8,
+          112942.5
+        ],
+        [
+          -12533.7,
+          115823.5
+        ],
+        [
+          -12664.6,
+          116529.2
+        ],
+        [
+          -12530.0,
+          117684.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -102476.7,
+          381438.5
+        ],
+        [
+          -102584.6,
+          380579.1
+        ],
+        [
+          -103312.1,
+          372269.1
+        ],
+        [
+          -103609.0,
+          368744.7
+        ],
+        [
+          -104190.9,
+          364957.6
+        ],
+        [
+          -104876.0,
+          356815.7
+        ],
+        [
+          -105093.6,
+          352914.0
+        ],
+        [
+          -105139.7,
+          345796.2
+        ],
+        [
+          -105158.1,
+          343466.3
+        ],
+        [
+          -105331.5,
+          341291.1
+        ],
+        [
+          -105677.2,
+          338373.4
+        ],
+        [
+          -106091.2,
+          335062.8
+        ],
+        [
+          -106469.3,
+          330128.0
+        ],
+        [
+          -106592.9,
+          328224.4
+        ],
+        [
+          -106617.7,
+          326123.8
+        ],
+        [
+          -106579.9,
+          324540.8
+        ],
+        [
+          -106506.2,
+          321598.7
+        ],
+        [
+          -106357.7,
+          317939.6
+        ],
+        [
+          -106271.1,
+          315640.9
+        ],
+        [
+          -106209.3,
+          313391.1
+        ],
+        [
+          -106073.7,
+          311696.8
+        ],
+        [
+          -105949.3,
+          310645.9
+        ],
+        [
+          -105665.3,
+          309175.4
+        ],
+        [
+          -105076.1,
+          306842.2
+        ],
+        [
+          -104427.8,
+          303773.1
+        ],
+        [
+          -103030.0,
+          298122.5
+        ],
+        [
+          -102202.9,
+          295590.0
+        ],
+        [
+          -100982.1,
+          292533.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -101702.2,
+          292312.7
+        ],
+        [
+          -102734.0,
+          295256.0
+        ],
+        [
+          -103643.2,
+          297916.6
+        ],
+        [
+          -105099.1,
+          303704.1
+        ],
+        [
+          -105821.1,
+          306760.9
+        ],
+        [
+          -106349.4,
+          309083.0
+        ],
+        [
+          -106654.6,
+          310770.6
+        ],
+        [
+          -106822.4,
+          311880.5
+        ],
+        [
+          -106951.5,
+          313008.1
+        ],
+        [
+          -107035.4,
+          314076.8
+        ],
+        [
+          -107090.8,
+          315723.2
+        ],
+        [
+          -107235.5,
+          320894.0
+        ],
+        [
+          -107390.4,
+          325694.1
+        ],
+        [
+          -107372.0,
+          328199.9
+        ],
+        [
+          -107236.5,
+          330451.9
+        ],
+        [
+          -106855.6,
+          334447.2
+        ],
+        [
+          -106704.4,
+          336494.3
+        ],
+        [
+          -106481.3,
+          338336.7
+        ],
+        [
+          -106012.0,
+          342057.0
+        ],
+        [
+          -105900.4,
+          343986.1
+        ],
+        [
+          -105825.7,
+          345728.3
+        ],
+        [
+          -105850.6,
+          349672.3
+        ],
+        [
+          -105882.9,
+          352932.9
+        ],
+        [
+          -105664.3,
+          357075.1
+        ],
+        [
+          -105105.6,
+          363207.7
+        ],
+        [
+          -104851.1,
+          365041.1
+        ],
+        [
+          -104281.2,
+          368822.6
+        ],
+        [
+          -103958.5,
+          372374.8
+        ],
+        [
+          -103206.1,
+          380526.8
+        ],
+        [
+          -103020.8,
+          381760.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -90925.1,
+          271125.3
+        ],
+        [
+          -91974.4,
+          272122.7
+        ],
+        [
+          -95327.0,
+          277173.3
+        ],
+        [
+          -95587.1,
+          277550.7
+        ],
+        [
+          -96951.7,
+          279597.8
+        ],
+        [
+          -97342.7,
+          280298.0
+        ],
+        [
+          -97837.8,
+          281262.1
+        ],
+        [
+          -98935.1,
+          283895.9
+        ],
+        [
+          -100238.9,
+          287807.6
+        ],
+        [
+          -101702.2,
+          292312.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -86694.6,
+          262120.7
+        ],
+        [
+          -87611.2,
+          262990.1
+        ],
+        [
+          -88452.1,
+          264066.5
+        ],
+        [
+          -89268.1,
+          265401.3
+        ],
+        [
+          -89762.4,
+          266674.7
+        ],
+        [
+          -90072.2,
+          267985.0
+        ],
+        [
+          -90282.4,
+          269208.4
+        ],
+        [
+          -90554.4,
+          270198.0
+        ],
+        [
+          -90925.1,
+          271125.3
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -88106.3,
+          -87825.5
+        ],
+        [
+          -87469.2,
+          -88462.3
+        ],
+        [
+          -86119.3,
+          -90508.3
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          89554.9,
+          15820.7
+        ],
+        [
+          91051.4,
+          14175.4
+        ],
+        [
+          93030.2,
+          12456.7
+        ],
+        [
+          94724.0,
+          11022.9
+        ],
+        [
+          96269.4,
+          10021.0
+        ],
+        [
+          98371.7,
+          8883.3
+        ],
+        [
+          101303.0,
+          7733.4
+        ],
+        [
+          105099.1,
+          6546.7
+        ],
+        [
+          109427.3,
+          5111.8
+        ],
+        [
+          113223.4,
+          3841.6
+        ],
+        [
+          115264.0,
+          3158.1
+        ],
+        [
+          117638.3,
+          2366.7
+        ],
+        [
+          120333.5,
+          1229.0
+        ],
+        [
+          123820.8,
+          -428.6
+        ],
+        [
+          127901.8,
+          -2184.1
+        ],
+        [
+          129362.4,
+          -3116.9
+        ],
+        [
+          130226.4,
+          -3668.0
+        ],
+        [
+          131666.6,
+          -4530.7
+        ],
+        [
+          134431.0,
+          -6907.4
+        ],
+        [
+          138868.0,
+          -10329.3
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          216553.1,
+          -72746.2
+        ],
+        [
+          217292.6,
+          -73219.3
+        ],
+        [
+          221759.1,
+          -78051.7
+        ],
+        [
+          226482.8,
+          -83332.7
+        ],
+        [
+          231416.8,
+          -88836.3
+        ],
+        [
+          235405.7,
+          -93404.8
+        ],
+        [
+          240382.1,
+          -99200.1
+        ],
+        [
+          246564.6,
+          -106323.5
+        ],
+        [
+          253740.1,
+          -114450.9
+        ],
+        [
+          260377.1,
+          -121881.5
+        ],
+        [
+          265744.5,
+          -128002.9
+        ],
+        [
+          269243.7,
+          -132010.4
+        ],
+        [
+          271834.7,
+          -134781.2
+        ],
+        [
+          274944.9,
+          -137848.0
+        ],
+        [
+          278567.7,
+          -141026.2
+        ],
+        [
+          282413.6,
+          -143969.5
+        ],
+        [
+          287953.4,
+          -148187.4
+        ],
+        [
+          291996.7,
+          -151304.3
+        ],
+        [
+          296585.8,
+          -154868.8
+        ],
+        [
+          299082.8,
+          -156808.0
+        ],
+        [
+          300464.9,
+          -157979.1
+        ],
+        [
+          304090.5,
+          -161050.4
+        ],
+        [
+          309421.0,
+          -165428.6
+        ],
+        [
+          314861.2,
+          -170004.9
+        ],
+        [
+          319436.5,
+          -173913.3
+        ],
+        [
+          323371.9,
+          -177035.8
+        ],
+        [
+          331024.1,
+          -183720.6
+        ],
+        [
+          337355.0,
+          -189286.5
+        ],
+        [
+          337805.0,
+          -189666.1
+        ],
+        [
+          342090.8,
+          -193281.8
+        ],
+        [
+          346431.8,
+          -196781.7
+        ],
+        [
+          354506.4,
+          -202867.5
+        ],
+        [
+          358884.4,
+          -206442.0
+        ],
+        [
+          363892.1,
+          -210820.2
+        ],
+        [
+          365858.9,
+          -212526.7
+        ],
+        [
+          368245.2,
+          -215050.3
+        ],
+        [
+          369660.6,
+          -216807.0
+        ],
+        [
+          370439.7,
+          -217876.7
+        ],
+        [
+          371212.4,
+          -219033.3
+        ],
+        [
+          371571.1,
+          -220146.5
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -5563.8,
+          183255.3
+        ],
+        [
+          -6738.5,
+          184424.1
+        ],
+        [
+          -7766.6,
+          185556.2
+        ],
+        [
+          -9486.2,
+          187779.3
+        ],
+        [
+          -11124.7,
+          190940.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          -5563.8,
+          183255.3
+        ],
+        [
+          -4648.1,
+          182853.4
+        ],
+        [
+          -3155.3,
+          181280.5
+        ],
+        [
+          -2163.2,
+          180084.9
+        ],
+        [
+          -1136.0,
+          178550.9
+        ],
+        [
+          1324.1,
+          174891.8
+        ],
+        [
+          4947.8,
+          170032.7
+        ],
+        [
+          7130.3,
+          167050.5
+        ],
+        [
+          7432.8,
+          166348.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          7432.8,
+          166348.1
+        ],
+        [
+          6616.8,
+          166718.7
+        ],
+        [
+          5986.1,
+          167597.1
+        ],
+        [
+          2957.1,
+          171528.9
+        ],
+        [
+          471.2,
+          174916.3
+        ],
+        [
+          -1804.5,
+          178230.3
+        ],
+        [
+          -2756.1,
+          179700.8
+        ],
+        [
+          -3708.6,
+          180875.2
+        ],
+        [
+          -5315.7,
+          182569.5
+        ],
+        [
+          -5563.8,
+          183255.3
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Athwajan Road",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          159239.2,
+          -26556.4
+        ],
+        [
+          161487.2,
+          -28227.3
+        ],
+        [
+          170205.4,
+          -35424.1
+        ],
+        [
+          172178.6,
+          -37017.1
+        ],
+        [
+          178082.6,
+          -41693.6
+        ],
+        [
+          178371.2,
+          -42027.6
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Athwajan Road",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          185461.0,
+          -46103.0
+        ],
+        [
+          188259.5,
+          -47667.0
+        ],
+        [
+          189378.8,
+          -48263.7
+        ],
+        [
+          191437.8,
+          -49361.3
+        ],
+        [
+          193403.7,
+          -50573.6
+        ],
+        [
+          198255.6,
+          -53820.7
+        ],
+        [
+          200761.8,
+          -55816.7
+        ],
+        [
+          203989.0,
+          -58203.4
+        ],
+        [
+          206165.1,
+          -59736.3
+        ],
+        [
+          207302.9,
+          -60701.4
+        ],
+        [
+          208302.4,
+          -61675.5
+        ],
+        [
+          208876.9,
+          -62429.1
+        ],
+        [
+          209788.8,
+          -63805.0
+        ],
+        [
+          210897.1,
+          -65556.0
+        ],
+        [
+          211711.3,
+          -66841.8
+        ],
+        [
+          212378.9,
+          -67781.3
+        ],
+        [
+          213152.5,
+          -68811.0
+        ],
+        [
+          213510.3,
+          -69209.6
+        ],
+        [
+          216553.1,
+          -72746.2
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Athwajan Road",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          185461.0,
+          -46103.0
+        ],
+        [
+          178125.0,
+          -42508.5
+        ],
+        [
+          177496.2,
+          -42224.6
+        ],
+        [
+          175251.8,
+          -40441.3
+        ],
+        [
+          171800.5,
+          -37699.5
+        ],
+        [
+          161265.0,
+          -29365.0
+        ],
+        [
+          153071.5,
+          -22616.8
+        ],
+        [
+          151545.5,
+          -21360.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          86109.1,
+          20796.7
+        ],
+        [
+          86395.9,
+          20124.3
+        ],
+        [
+          86927.0,
+          19282.8
+        ],
+        [
+          87641.6,
+          18312.1
+        ],
+        [
+          88825.5,
+          17001.8
+        ],
+        [
+          89554.9,
+          15820.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          89554.9,
+          15820.7
+        ],
+        [
+          88058.4,
+          16673.4
+        ],
+        [
+          87535.6,
+          17339.1
+        ],
+        [
+          86147.8,
+          19054.6
+        ],
+        [
+          85708.9,
+          19703.5
+        ],
+        [
+          85511.6,
+          20117.7
+        ],
+        [
+          85350.3,
+          20629.7
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Leh Highway",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          27952.5,
+          129014.8
+        ],
+        [
+          28006.9,
+          128165.5
+        ],
+        [
+          27960.8,
+          127834.9
+        ],
+        [
+          27793.9,
+          127104.6
+        ],
+        [
+          27465.6,
+          126227.4
+        ],
+        [
+          26971.4,
+          125250.0
+        ],
+        [
+          26278.9,
+          124434.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          11687.2,
+          161674.9
+        ],
+        [
+          10747.6,
+          162602.2
+        ],
+        [
+          9658.7,
+          163813.3
+        ],
+        [
+          7432.8,
+          166348.1
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Leh Highway",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          24304.8,
+          134281.4
+        ],
+        [
+          24028.2,
+          134597.5
+        ],
+        [
+          23100.6,
+          135771.9
+        ],
+        [
+          22371.2,
+          136699.2
+        ],
+        [
+          21852.1,
+          137528.6
+        ],
+        [
+          21443.6,
+          138269.9
+        ],
+        [
+          21116.3,
+          139049.2
+        ],
+        [
+          20812.9,
+          139865.1
+        ],
+        [
+          19094.2,
+          145589.2
+        ],
+        [
+          18043.0,
+          148309.8
+        ],
+        [
+          16893.2,
+          151053.9
+        ],
+        [
+          16014.5,
+          153107.7
+        ],
+        [
+          15074.9,
+          155220.6
+        ],
+        [
+          14271.8,
+          157026.2
+        ],
+        [
+          13751.7,
+          157977.9
+        ],
+        [
+          13097.0,
+          159140.1
+        ],
+        [
+          12132.6,
+          160524.9
+        ],
+        [
+          11687.2,
+          161674.9
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Leh Highway",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          27395.5,
+          128823.4
+        ],
+        [
+          24304.8,
+          134281.4
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Leh Highway",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          26278.9,
+          124434.0
+        ],
+        [
+          26674.5,
+          125634.1
+        ],
+        [
+          27268.3,
+          127092.3
+        ],
+        [
+          27460.1,
+          127810.4
+        ],
+        [
+          27515.4,
+          128168.8
+        ],
+        [
+          27490.5,
+          128570.7
+        ],
+        [
+          27395.5,
+          128823.4
+        ]
+      ]
+    },
+    {
+      "name": "TRC Flyover",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          72694.0,
+          3095.8
+        ],
+        [
+          72929.1,
+          2298.7
+        ]
+      ]
+    },
+    {
+      "name": "TRC Flyover",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          72917.1,
+          4269.1
+        ],
+        [
+          72694.0,
+          3095.8
+        ]
+      ]
+    },
+    {
+      "name": "TRC Flyover",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          72694.0,
+          3095.8
+        ],
+        [
+          71711.0,
+          3883.9
+        ]
+      ]
+    },
+    {
+      "name": "TRC Flyover",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          72929.1,
+          2298.7
+        ],
+        [
+          73491.6,
+          592.2
+        ],
+        [
+          74827.6,
+          -3420.8
+        ],
+        [
+          75717.4,
+          -6623.5
+        ],
+        [
+          76286.3,
+          -8664.0
+        ],
+        [
+          77510.8,
+          -13053.3
+        ],
+        [
+          78870.9,
+          -16417.4
+        ],
+        [
+          79167.8,
+          -16887.2
+        ],
+        [
+          79736.7,
+          -17492.7
+        ],
+        [
+          80379.4,
+          -17901.3
+        ],
+        [
+          81603.9,
+          -18565.9
+        ]
+      ]
+    },
+    {
+      "name": "TRC Flyover",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          94550.7,
+          -17358.0
+        ],
+        [
+          95907.0,
+          -17194.4
+        ]
+      ]
+    },
+    {
+      "name": "TRC Flyover",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          52140.2,
+          -16195.9
+        ],
+        [
+          53418.1,
+          -16225.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          96973.8,
+          -16960.6
+        ],
+        [
+          95907.0,
+          -17194.4
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          78602.6,
+          -17633.0
+        ],
+        [
+          93425.7,
+          -16812.6
+        ],
+        [
+          94377.3,
+          -16832.6
+        ],
+        [
+          95112.2,
+          -16936.1
+        ],
+        [
+          95907.0,
+          -17194.4
+        ]
+      ]
+    },
+    {
+      "name": "TRC Flyover",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          53418.1,
+          -16225.9
+        ],
+        [
+          55175.6,
+          -16241.5
+        ],
+        [
+          60235.9,
+          -16998.5
+        ],
+        [
+          66888.6,
+          -18037.1
+        ],
+        [
+          71809.7,
+          -18853.1
+        ],
+        [
+          76731.7,
+          -19002.2
+        ],
+        [
+          80491.0,
+          -18656.0
+        ],
+        [
+          81603.9,
+          -18565.9
+        ],
+        [
+          87242.3,
+          -18111.7
+        ],
+        [
+          94550.7,
+          -17358.0
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          52140.2,
+          -16195.9
+        ],
+        [
+          52818.8,
+          -15732.8
+        ],
+        [
+          54436.1,
+          -15440.0
+        ],
+        [
+          55931.7,
+          -15490.1
+        ],
+        [
+          59839.4,
+          -15984.4
+        ],
+        [
+          72341.7,
+          -18209.6
+        ],
+        [
+          74931.8,
+          -18451.2
+        ]
+      ]
+    },
+    {
+      "name": "Residency Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          75159.6,
+          -19794.8
+        ],
+        [
+          61224.4,
+          -17864.6
+        ],
+        [
+          54324.5,
+          -16923.9
+        ],
+        [
+          52489.6,
+          -16633.4
+        ],
+        [
+          52140.2,
+          -16195.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          66163.0,
+          -66850.7
+        ],
+        [
+          66081.8,
+          -67668.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          64952.3,
+          -73528.8
+        ],
+        [
+          65027.9,
+          -72932.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          66081.8,
+          -67668.9
+        ],
+        [
+          66344.6,
+          -68579.5
+        ],
+        [
+          66005.3,
+          -71207.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          75020.3,
+          -27376.8
+        ],
+        [
+          74989.9,
+          -27514.8
+        ],
+        [
+          74566.7,
+          -29031.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -82231.8,
+          -85342.0
+        ],
+        [
+          -82924.3,
+          -85898.6
+        ],
+        [
+          -85703.4,
+          -87129.8
+        ],
+        [
+          -87469.2,
+          -88462.3
+        ],
+        [
+          -89800.2,
+          -90221.1
+        ],
+        [
+          -90712.1,
+          -90735.4
+        ],
+        [
+          -91932.9,
+          -91423.4
+        ],
+        [
+          -94086.9,
+          -91962.1
+        ],
+        [
+          -95373.1,
+          -91964.4
+        ],
+        [
+          -98002.0,
+          -91434.5
+        ],
+        [
+          -98602.2,
+          -91358.8
+        ],
+        [
+          -98974.7,
+          -91312.0
+        ],
+        [
+          -99902.3,
+          -91358.8
+        ],
+        [
+          -101123.1,
+          -91637.1
+        ],
+        [
+          -102371.6,
+          -92086.8
+        ],
+        [
+          -105511.3,
+          -93357.0
+        ],
+        [
+          -108798.4,
+          -94353.3
+        ],
+        [
+          -109362.7,
+          -94759.6
+        ],
+        [
+          -109476.2,
+          -95287.3
+        ],
+        [
+          -109547.2,
+          -95620.1
+        ],
+        [
+          -109349.8,
+          -96411.6
+        ],
+        [
+          -107372.0,
+          -100585.0
+        ],
+        [
+          -107050.2,
+          -101425.4
+        ],
+        [
+          -106860.3,
+          -102427.3
+        ],
+        [
+          -106951.5,
+          -102947.2
+        ],
+        [
+          -107191.3,
+          -103330.1
+        ],
+        [
+          -107817.4,
+          -103799.9
+        ],
+        [
+          -108900.8,
+          -104227.3
+        ],
+        [
+          -111639.3,
+          -105172.4
+        ],
+        [
+          -116374.1,
+          -106799.9
+        ],
+        [
+          -116682.1,
+          -106913.5
+        ],
+        [
+          -116937.5,
+          -106982.5
+        ],
+        [
+          -136873.6,
+          -112987.1
+        ],
+        [
+          -137882.3,
+          -113278.7
+        ],
+        [
+          -141810.3,
+          -114413.1
+        ],
+        [
+          -154910.1,
+          -118275.8
+        ],
+        [
+          -157561.1,
+          -118801.3
+        ],
+        [
+          -159207.9,
+          -118974.9
+        ],
+        [
+          -159710.4,
+          -119028.4
+        ],
+        [
+          -160904.5,
+          -118980.5
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -160473.9,
+          -117404.2
+        ],
+        [
+          -158452.7,
+          -117741.5
+        ],
+        [
+          -156987.5,
+          -117691.4
+        ],
+        [
+          -155796.2,
+          -117565.6
+        ],
+        [
+          -140028.9,
+          -112821.2
+        ],
+        [
+          -138188.4,
+          -112304.7
+        ],
+        [
+          -137184.3,
+          -112023.0
+        ],
+        [
+          -122476.4,
+          -107766.2
+        ],
+        [
+          -117210.5,
+          -106235.5
+        ],
+        [
+          -116657.2,
+          -106054.1
+        ],
+        [
+          -108398.3,
+          -102950.5
+        ],
+        [
+          -108051.6,
+          -102381.6
+        ],
+        [
+          -108126.3,
+          -101640.3
+        ],
+        [
+          -108546.7,
+          -100725.2
+        ],
+        [
+          -108768.9,
+          -100229.8
+        ],
+        [
+          -110227.6,
+          -96791.2
+        ],
+        [
+          -110512.6,
+          -95654.6
+        ],
+        [
+          -110450.8,
+          -94788.5
+        ],
+        [
+          -109956.6,
+          -94132.9
+        ],
+        [
+          -109236.4,
+          -93639.7
+        ],
+        [
+          -105801.7,
+          -92571.1
+        ],
+        [
+          -102746.9,
+          -91297.6
+        ],
+        [
+          -101398.8,
+          -90756.6
+        ],
+        [
+          -100237.0,
+          -90407.0
+        ],
+        [
+          -98987.6,
+          -90236.7
+        ],
+        [
+          -98488.8,
+          -90340.2
+        ],
+        [
+          -97552.9,
+          -90533.9
+        ],
+        [
+          -95303.1,
+          -90954.7
+        ],
+        [
+          -94202.1,
+          -91004.8
+        ],
+        [
+          -92124.7,
+          -90497.2
+        ],
+        [
+          -90467.7,
+          -89568.8
+        ],
+        [
+          -88106.3,
+          -87825.5
+        ],
+        [
+          -85892.4,
+          -86674.5
+        ],
+        [
+          -82973.2,
+          -85426.6
+        ],
+        [
+          -82231.8,
+          -85342.0
+        ]
+      ]
+    },
+    {
+      "name": "Nalahmar Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -123922.2,
+          235215.9
+        ],
+        [
+          -123956.3,
+          233536.0
+        ],
+        [
+          -123797.7,
+          232727.9
+        ],
+        [
+          -123579.2,
+          232137.9
+        ],
+        [
+          -123323.8,
+          231670.3
+        ],
+        [
+          -122934.7,
+          231080.3
+        ],
+        [
+          -122259.7,
+          230186.4
+        ],
+        [
+          -121755.3,
+          229657.7
+        ],
+        [
+          -119796.9,
+          227980.1
+        ],
+        [
+          -116976.3,
+          225658.0
+        ],
+        [
+          -114848.1,
+          224003.8
+        ],
+        [
+          -113953.7,
+          223195.6
+        ],
+        [
+          -113242.8,
+          222551.0
+        ],
+        [
+          -112093.0,
+          221706.1
+        ]
+      ]
+    },
+    {
+      "name": "Gupkar Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          406712.0,
+          73535.4
+        ],
+        [
+          383006.6,
+          65006.1
+        ],
+        [
+          372053.3,
+          63783.8
+        ],
+        [
+          367526.9,
+          63054.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          85632.4,
+          -75446.8
+        ],
+        [
+          85179.7,
+          -75742.9
+        ],
+        [
+          85010.9,
+          -75780.7
+        ],
+        [
+          84828.4,
+          -75777.4
+        ],
+        [
+          84301.9,
+          -75741.8
+        ],
+        [
+          74531.6,
+          -74726.5
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          65763.7,
+          -73081.2
+        ],
+        [
+          68338.1,
+          -73366.2
+        ],
+        [
+          72260.6,
+          -73728.0
+        ],
+        [
+          72465.3,
+          -73746.9
+        ],
+        [
+          74582.4,
+          -73940.6
+        ],
+        [
+          84895.7,
+          -74883.5
+        ],
+        [
+          85155.7,
+          -74979.2
+        ],
+        [
+          85332.7,
+          -75108.4
+        ],
+        [
+          85632.4,
+          -75446.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          65682.6,
+          -73641.2
+        ],
+        [
+          64952.3,
+          -73528.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          63899.3,
+          -73036.7
+        ],
+        [
+          64526.3,
+          -72867.5
+        ],
+        [
+          65027.9,
+          -72932.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -75422.4,
+          -110715.0
+        ],
+        [
+          -79400.2,
+          -103169.8
+        ],
+        [
+          -81460.1,
+          -98778.2
+        ],
+        [
+          -83265.5,
+          -95033.4
+        ],
+        [
+          -86119.3,
+          -90508.3
+        ]
+      ]
+    },
+    {
+      "name": "Budshah Flyover",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -134389.5,
+          -34782.9
+        ],
+        [
+          -133135.5,
+          -34756.2
+        ]
+      ]
+    },
+    {
+      "name": "Budshah Flyover",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -133302.4,
+          -35541.0
+        ],
+        [
+          -134416.2,
+          -35531.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          141974.4,
+          -12967.6
+        ],
+        [
+          144249.2,
+          -14796.6
+        ],
+        [
+          144942.6,
+          -15344.3
+        ],
+        [
+          151845.2,
+          -20792.3
+        ],
+        [
+          152707.3,
+          -21472.4
+        ],
+        [
+          153279.0,
+          -21934.4
+        ],
+        [
+          153412.7,
+          -22042.4
+        ],
+        [
+          155784.2,
+          -23961.5
+        ],
+        [
+          156459.2,
+          -24511.4
+        ],
+        [
+          159239.2,
+          -26556.4
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -90159.8,
+          219719.1
+        ],
+        [
+          -90344.2,
+          219562.1
+        ],
+        [
+          -90536.9,
+          219480.8
+        ],
+        [
+          -90744.4,
+          219455.2
+        ],
+        [
+          -90950.0,
+          219489.8
+        ],
+        [
+          -91154.7,
+          219588.8
+        ],
+        [
+          -91319.7,
+          219746.9
+        ],
+        [
+          -91428.5,
+          219946.2
+        ],
+        [
+          -91472.8,
+          220169.9
+        ],
+        [
+          -91447.9,
+          220395.9
+        ],
+        [
+          -91354.8,
+          220604.1
+        ]
+      ]
+    },
+    {
+      "name": "Poloview Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          113.4,
+          -24663.9
+        ],
+        [
+          -2325.5,
+          -3859.4
+        ]
+      ]
+    },
+    {
+      "name": "Gupkar Road",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          141974.4,
+          -12967.6
+        ],
+        [
+          145337.2,
+          -11989.1
+        ],
+        [
+          146497.2,
+          -11680.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          151845.2,
+          -20792.3
+        ],
+        [
+          151545.5,
+          -21360.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          153071.5,
+          -22616.8
+        ],
+        [
+          153412.7,
+          -22042.4
+        ]
+      ]
+    },
+    {
+      "name": "Srinagar-Athwajan Road",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          178371.2,
+          -42027.6
+        ],
+        [
+          185461.0,
+          -46103.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          65763.7,
+          -73081.2
+        ],
+        [
+          65682.6,
+          -73641.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          65027.9,
+          -72932.1
+        ],
+        [
+          65763.7,
+          -73081.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          65027.9,
+          -72932.1
+        ],
+        [
+          65302.7,
+          -70773.6
+        ],
+        [
+          65701.0,
+          -68488.2
+        ],
+        [
+          66081.8,
+          -67668.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          66005.3,
+          -71207.7
+        ],
+        [
+          65763.7,
+          -73081.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          64952.3,
+          -73528.8
+        ],
+        [
+          63899.3,
+          -73036.7
+        ]
+      ]
+    },
+    {
+      "name": "MA Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          85350.3,
+          20629.7
+        ],
+        [
+          84946.4,
+          20531.8
+        ],
+        [
+          84561.0,
+          20411.5
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          85350.3,
+          20629.7
+        ],
+        [
+          85293.1,
+          21156.3
+        ],
+        [
+          85279.3,
+          21611.6
+        ]
+      ]
+    },
+    {
+      "name": "MA Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          85279.3,
+          21611.6
+        ],
+        [
+          86055.6,
+          21700.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          85279.3,
+          21611.6
+        ],
+        [
+          85386.2,
+          24272.1
+        ],
+        [
+          85214.7,
+          26789.0
+        ],
+        [
+          84991.6,
+          29224.7
+        ],
+        [
+          84596.0,
+          32489.7
+        ],
+        [
+          83978.2,
+          36581.8
+        ],
+        [
+          83359.5,
+          40464.6
+        ],
+        [
+          83186.2,
+          42072.1
+        ],
+        [
+          83038.6,
+          43642.8
+        ],
+        [
+          82753.7,
+          46721.9
+        ],
+        [
+          82098.1,
+          51655.6
+        ],
+        [
+          81615.9,
+          55018.5
+        ],
+        [
+          81356.8,
+          56453.5
+        ],
+        [
+          81189.9,
+          57010.1
+        ],
+        [
+          80991.6,
+          57393.0
+        ],
+        [
+          80633.9,
+          57829.4
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -62684.9,
+          188823.5
+        ],
+        [
+          -62842.6,
+          189356.7
+        ],
+        [
+          -63324.8,
+          190753.7
+        ],
+        [
+          -64029.3,
+          192225.4
+        ],
+        [
+          -65027.0,
+          193921.9
+        ],
+        [
+          -66403.6,
+          196119.3
+        ],
+        [
+          -67922.3,
+          197951.7
+        ],
+        [
+          -69642.8,
+          200219.2
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -61799.7,
+          185766.6
+        ],
+        [
+          -61988.8,
+          186463.5
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -60986.5,
+          186201.9
+        ],
+        [
+          -60492.2,
+          184226.0
+        ],
+        [
+          -60096.7,
+          183237.4
+        ],
+        [
+          -59627.3,
+          182581.8
+        ],
+        [
+          -58946.9,
+          181951.7
+        ],
+        [
+          -58192.6,
+          181444.1
+        ],
+        [
+          -56805.8,
+          180766.2
+        ],
+        [
+          -55321.3,
+          179876.7
+        ],
+        [
+          -54456.4,
+          179251.1
+        ],
+        [
+          -53864.4,
+          178576.5
+        ],
+        [
+          -52516.4,
+          176857.7
+        ],
+        [
+          -49956.7,
+          173554.9
+        ],
+        [
+          -47495.7,
+          170205.3
+        ],
+        [
+          -41158.3,
+          160826.6
+        ],
+        [
+          -39864.7,
+          159005.4
+        ],
+        [
+          -38022.4,
+          156598.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -70505.0,
+          200725.7
+        ],
+        [
+          -70572.3,
+          200982.9
+        ],
+        [
+          -70557.5,
+          201248.9
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -69642.8,
+          200219.2
+        ],
+        [
+          -69908.4,
+          200235.9
+        ],
+        [
+          -70155.5,
+          200332.8
+        ],
+        [
+          -70361.1,
+          200502.0
+        ],
+        [
+          -70505.0,
+          200725.7
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -68883.1,
+          200926.1
+        ],
+        [
+          -68979.0,
+          200653.4
+        ],
+        [
+          -69160.6,
+          200428.5
+        ],
+        [
+          -69384.7,
+          200286.0
+        ],
+        [
+          -69642.8,
+          200219.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -70016.3,
+          201869.0
+        ],
+        [
+          -69782.1,
+          201918.0
+        ],
+        [
+          -69543.3,
+          201901.3
+        ],
+        [
+          -69319.2,
+          201817.8
+        ],
+        [
+          -69127.4,
+          201676.4
+        ],
+        [
+          -68981.7,
+          201487.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -70557.5,
+          201248.9
+        ],
+        [
+          -70450.6,
+          201512.8
+        ],
+        [
+          -70263.4,
+          201727.6
+        ],
+        [
+          -70016.3,
+          201869.0
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -109882.8,
+          219753.6
+        ],
+        [
+          -110993.0,
+          220283.5
+        ],
+        [
+          -111892.9,
+          220794.4
+        ],
+        [
+          -114202.7,
+          222436.4
+        ],
+        [
+          -116637.9,
+          224575.9
+        ],
+        [
+          -120964.2,
+          228038.0
+        ],
+        [
+          -122642.4,
+          229716.7
+        ],
+        [
+          -123552.4,
+          231016.9
+        ],
+        [
+          -124238.5,
+          232162.4
+        ],
+        [
+          -124581.5,
+          233250.0
+        ],
+        [
+          -124711.5,
+          234207.3
+        ],
+        [
+          -124675.5,
+          235134.6
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -106483.1,
+          219515.4
+        ],
+        [
+          -107587.8,
+          219336.1
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -106629.7,
+          220153.2
+        ],
+        [
+          -103572.2,
+          221132.8
+        ],
+        [
+          -99056.8,
+          222523.2
+        ],
+        [
+          -97489.3,
+          222580.0
+        ],
+        [
+          -95361.1,
+          222467.5
+        ],
+        [
+          -92659.5,
+          221987.8
+        ],
+        [
+          -90974.9,
+          220903.5
+        ]
+      ]
+    },
+    {
+      "name": "Nalahmar Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -109699.3,
+          220291.3
+        ],
+        [
+          -108731.1,
+          220004.0
+        ],
+        [
+          -108098.6,
+          219931.7
+        ],
+        [
+          -107408.9,
+          219989.6
+        ]
+      ]
+    },
+    {
+      "name": "Maulana Azad (MA) Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -85511.6,
+          -28307.4
+        ],
+        [
+          -86025.2,
+          -28486.7
+        ],
+        [
+          -86768.4,
+          -28746.0
+        ],
+        [
+          -87413.8,
+          -28970.9
+        ],
+        [
+          -91855.4,
+          -30518.2
+        ],
+        [
+          -92772.0,
+          -30837.7
+        ],
+        [
+          -93551.1,
+          -31109.3
+        ],
+        [
+          -101787.0,
+          -33423.7
+        ],
+        [
+          -102394.7,
+          -33610.7
+        ],
+        [
+          -103157.2,
+          -33844.5
+        ],
+        [
+          -104045.2,
+          -34084.9
+        ],
+        [
+          -107936.3,
+          -34985.5
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          133801.2,
+          -97022.7
+        ],
+        [
+          133162.2,
+          -89146.9
+        ],
+        [
+          132952.9,
+          -86573.2
+        ],
+        [
+          132404.3,
+          -78286.5
+        ],
+        [
+          132213.4,
+          -77280.2
+        ],
+        [
+          131808.6,
+          -76338.5
+        ],
+        [
+          131235.1,
+          -75836.4
+        ],
+        [
+          131134.6,
+          -75748.5
+        ],
+        [
+          130265.1,
+          -75295.4
+        ],
+        [
+          129214.9,
+          -75100.6
+        ]
+      ]
+    },
+    {
+      "name": "Nalahmar Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -112093.0,
+          221706.1
+        ],
+        [
+          -110834.4,
+          220806.7
+        ],
+        [
+          -109699.3,
+          220291.3
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -9202.2,
+          53549.1
+        ],
+        [
+          -8310.6,
+          53839.7
+        ],
+        [
+          -7256.7,
+          54140.2
+        ],
+        [
+          -6541.1,
+          54234.9
+        ],
+        [
+          -5637.5,
+          54366.2
+        ],
+        [
+          -5248.4,
+          54450.8
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          -5067.7,
+          53756.2
+        ],
+        [
+          -5659.7,
+          53646.0
+        ],
+        [
+          -6259.0,
+          53589.2
+        ],
+        [
+          -6673.0,
+          53538.0
+        ],
+        [
+          -7519.5,
+          53538.0
+        ],
+        [
+          -8159.4,
+          53519.1
+        ],
+        [
+          -9202.2,
+          53549.1
+        ]
+      ]
+    },
+    {
+      "name": "Maulana Azad (MA) Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          22790.7,
+          3079.1
+        ],
+        [
+          8903.5,
+          -841.6
+        ],
+        [
+          8105.0,
+          -1036.4
+        ],
+        [
+          -2325.5,
+          -3859.4
+        ],
+        [
+          -4005.5,
+          -4313.6
+        ],
+        [
+          -4700.7,
+          -4515.1
+        ],
+        [
+          -40227.0,
+          -14826.6
+        ],
+        [
+          -42018.6,
+          -15346.5
+        ],
+        [
+          -42875.2,
+          -15583.6
+        ],
+        [
+          -44082.2,
+          -15979.9
+        ],
+        [
+          -84450.3,
+          -27971.2
+        ]
+      ]
+    },
+    {
+      "name": "Maulana Azad (MA) Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          22443.1,
+          4262.4
+        ],
+        [
+          67092.4,
+          16695.7
+        ],
+        [
+          68161.1,
+          17110.9
+        ],
+        [
+          69656.7,
+          17395.9
+        ],
+        [
+          79426.9,
+          20098.7
+        ],
+        [
+          79858.4,
+          20223.4
+        ],
+        [
+          80326.8,
+          20349.2
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "trunk",
+      "pts_cm": [
+        [
+          138868.0,
+          -10329.3
+        ],
+        [
+          139401.9,
+          -10741.2
+        ],
+        [
+          141974.4,
+          -12967.6
+        ]
+      ]
+    },
+    {
+      "name": "Maulana Azad (MA) Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -84450.3,
+          -27971.2
+        ],
+        [
+          -85511.6,
+          -28307.4
+        ]
+      ]
+    },
+    {
+      "name": "",
+      "highway": "secondary",
+      "pts_cm": [
+        [
+          74531.6,
+          -74726.5
+        ],
+        [
+          70188.7,
+          -74263.5
+        ],
+        [
+          65682.6,
+          -73641.2
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -36987.8,
+          155513.3
+        ],
+        [
+          -28833.1,
+          146765.8
+        ],
+        [
+          -27901.8,
+          145819.6
+        ],
+        [
+          -26276.2,
+          143870.4
+        ],
+        [
+          -25905.5,
+          143327.2
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -38022.4,
+          156598.7
+        ],
+        [
+          -36987.8,
+          155513.3
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -26735.3,
+          142938.7
+        ],
+        [
+          -27043.3,
+          143351.7
+        ],
+        [
+          -28730.7,
+          145425.6
+        ],
+        [
+          -29681.4,
+          146430.8
+        ],
+        [
+          -37566.0,
+          154964.5
+        ]
+      ]
+    },
+    {
+      "name": "Munawar Link Road",
+      "highway": "primary",
+      "pts_cm": [
+        [
+          -37566.0,
+          154964.5
+        ],
+        [
+          -38613.4,
+          156125.6
+        ]
+      ]
+    }
+  ]
+}
