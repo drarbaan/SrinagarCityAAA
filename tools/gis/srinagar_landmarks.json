@@ -1,0 +1,24 @@
+{
+  "origin": {
+    "name": "Central Srinagar",
+    "lat": 34.0747444,
+    "lon": 74.8204443,
+    "altitude_m": 1585.0
+  },
+  "landmarks": [
+    {"id": "lal_chowk", "district": "LalChowk", "name": "Lal Chowk (Ghanta Ghar)", "lat": 34.0712565, "lon": 74.8104927, "altitude_m": 1585.0},
+    {"id": "residency_road", "district": "LalChowk", "name": "Residency Road", "lat": 34.0725496, "lon": 74.8231836, "altitude_m": 1585.0},
+    {"id": "polo_view", "district": "PoloView", "name": "Polo View Market", "lat": 34.0734516, "lon": 74.8201392, "altitude_m": 1585.0},
+    {"id": "zero_bridge", "district": "PoloView", "name": "Zero Bridge (Jhelum)", "lat": 34.0699024, "lon": 74.8300531, "altitude_m": 1584.0},
+    {"id": "dal_lake", "district": "DalLake", "name": "Dal Lake Core", "lat": 34.1137233, "lon": 74.8700063, "altitude_m": 1583.0},
+    {"id": "boulevard_road", "district": "DalLake", "name": "Boulevard Road", "lat": 34.1067677, "lon": 74.8760877, "altitude_m": 1585.0},
+    {"id": "shankaracharya", "district": "Shankaracharya", "name": "Shankaracharya Hill", "lat": 34.0789369, "lon": 74.8436119, "altitude_m": 1850.0},
+    {"id": "jamia_masjid", "district": "OldCity", "name": "Jamia Masjid (Nowhatta)", "lat": 34.0984682, "lon": 74.8090684, "altitude_m": 1586.0},
+    {"id": "hari_parbat", "district": "OldCity", "name": "Hari Parbat Fort", "lat": 34.1059639, "lon": 74.8163903, "altitude_m": 1680.0},
+    {"id": "hazratbal", "district": "Hazratbal", "name": "Hazratbal Shrine", "lat": 34.1287638, "lon": 74.8413795, "altitude_m": 1584.0},
+    {"id": "nishat_bagh", "district": "Hazratbal", "name": "Nishat Bagh", "lat": 34.1253466, "lon": 74.8815312, "altitude_m": 1605.0},
+    {"id": "shalimar_bagh", "district": "Hazratbal", "name": "Shalimar Bagh", "lat": 34.1497073, "lon": 74.873228, "altitude_m": 1615.0},
+    {"id": "parimpora", "district": "Parimpora", "name": "Parimpora Freight Hub", "lat": 34.0814091, "lon": 74.7131047, "altitude_m": 1582.0},
+    {"id": "srinagar_airport", "district": "Parimpora", "name": "Sheikh ul-Alam Intl Airport", "lat": 33.9933661, "lon": 74.7751625, "altitude_m": 1655.0}
+  ]
+}
