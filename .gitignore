@@ -25,3 +25,4 @@ __pycache__/
 .pytest_cache/
 data/raw_osm/
 exports/fbx/
+node_modules/
