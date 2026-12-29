@@ -22,7 +22,7 @@ export const MISSION_CATALOG = [
       { label: 'Houseboat Row Alpha', x: 124, z: -26, radius: 12 },
       { label: 'Mid-Lake Houseboat', x: 152, z: -55, radius: 12 },
       { label: 'Hazratbal Channel', x: 146, z: -120, radius: 13 },
-      { label: 'Return to Boulevard Ghat', x: 96, z: 25, radius: 12 }
+      { label: 'Return to Boulevard Ghat', x: 108, z: 25, radius: 12 }
     ]
   },
   {
@@ -79,9 +79,9 @@ export class MissionSystem {
     if (m.recommendedMode) {
       playerController.setMode(m.recommendedMode);
       if (m.id === 'boulevard_dispatch' || m.id === 'old_city_supply') {
-        playerController.teleportTo(-125, 35);
+        playerController.teleportTo(-112, 35);
       } else if (m.id === 'dal_rescue') {
-        playerController.teleportTo(96, 25);
+        playerController.teleportTo(108, 25);
       }
     }
     this._syncBeacon();

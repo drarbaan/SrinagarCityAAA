@@ -1,47 +1,51 @@
 import * as THREE from 'three';
 import { buildSrinagarWorld, SRINAGAR_DISTRICTS } from './world/srinagarWorld.js';
-import { KashmirAtmosphere, KASHMIR_SEASONS } from './atmosphere/kashmirWeather.js';
+import { KashmirAtmosphere } from './atmosphere/kashmirWeather.js';
 import { TrafficAndShikaras } from './entities/trafficAndBoats.js';
 import { PlayerController } from './entities/playerController.js';
 import { MissionSystem, MISSION_CATALOG } from './missions/missionSystem.js';
 
 function initApp() {
   const mount = document.getElementById('viewport');
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(dpr);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 0.92;
   mount.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.4, 950);
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.4, 1400);
 
-  const hemiLight = new THREE.HemisphereLight(0xcfe4ff, 0x3b4436, 0.85);
+  const hemiLight = new THREE.HemisphereLight(0xcfe4ff, 0x3b4436, 0.55);
   scene.add(hemiLight);
 
-  const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.2);
+  const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.75);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
-  sunLight.shadow.camera.near = 10;
-  sunLight.shadow.camera.far = 520;
-  const d = 190;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.near = 5;
+  sunLight.shadow.camera.far = 320;
+  const d = 85;
   sunLight.shadow.camera.left = -d;
   sunLight.shadow.camera.right = d;
   sunLight.shadow.camera.top = d;
   sunLight.shadow.camera.bottom = -d;
-  sunLight.shadow.bias = -0.0006;
+  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.normalBias = 0.03;
   scene.add(sunLight);
+  scene.add(sunLight.target);
 
-  const { waterMaterial, colliders, worldRefs } = buildSrinagarWorld(scene);
-  const atmosphere = new KashmirAtmosphere(scene, sunLight, hemiLight, waterMaterial, worldRefs);
+  const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const { waterMaterial, colliders, worldRefs } = buildSrinagarWorld(scene, maxAnisotropy);
+  const atmosphere = new KashmirAtmosphere(scene, renderer, sunLight, hemiLight, waterMaterial, worldRefs);
   const traffic = new TrafficAndShikaras(scene);
   const player = new PlayerController(scene, camera, colliders, atmosphere);
   const missions = new MissionSystem(scene);
 
-  // Wire HUD Controls
   const seasonSelect = document.getElementById('season-select');
   const timeSlider = document.getElementById('time-slider');
   const timeLabel = document.getElementById('time-label');
@@ -53,6 +57,9 @@ function initApp() {
   const sirenBtn = document.getElementById('btn-siren');
   const minimap = document.getElementById('minimap');
   const mctx = minimap.getContext('2d');
+
+  timeSlider.value = '16.0';
+  timeLabel.textContent = '16:00';
 
   const formatTime = (h) => {
     const hrs = Math.floor(h);
@@ -104,7 +111,6 @@ function initApp() {
     missionRow.appendChild(b);
   }
 
-  // Mobile touch D-pad
   document.querySelectorAll('[data-touch]').forEach((btn) => {
     const code = btn.getAttribute('data-touch');
     const down = (e) => { e.preventDefault(); player.setTouchInput(code, true); };
@@ -123,11 +129,11 @@ function initApp() {
   function nearestDistrict(pos) {
     let best = SRINAGAR_DISTRICTS[0];
     let bestD = Infinity;
-    for (const d of SRINAGAR_DISTRICTS) {
-      const dist = Math.hypot(pos.x - d.x, pos.z - d.z);
-      if (dist < bestD) {
-        bestD = dist;
-        best = d;
+    for (const dist of SRINAGAR_DISTRICTS) {
+      const len = Math.hypot(pos.x - dist.x, pos.z - dist.z);
+      if (len < bestD) {
+        bestD = len;
+        best = dist;
       }
     }
     return best.name;
@@ -137,25 +143,18 @@ function initApp() {
     const w = minimap.width;
     const h = minimap.height;
     mctx.clearRect(0, 0, w, h);
-
-    // Land & Dal Lake stylized backdrop
-    mctx.fillStyle = '#14202b';
+    mctx.fillStyle = '#0d1824';
     mctx.fillRect(0, 0, w, h);
 
-    const toMap = (wx, wz) => [
-      ((wx + 240) / 540) * w,
-      ((wz + 250) / 490) * h
-    ];
+    const toMap = (wx, wz) => [((wx + 240) / 540) * w, ((wz + 250) / 490) * h];
 
-    // Dal Lake polygon tint
     const [dx, dz] = toMap(190, -70);
-    mctx.fillStyle = 'rgba(14, 116, 144, 0.55)';
+    mctx.fillStyle = 'rgba(14, 116, 144, 0.58)';
     mctx.beginPath();
     mctx.ellipse(dx, dz, 42, 66, 0, 0, Math.PI * 2);
     mctx.fill();
 
-    // Jhelum River line
-    mctx.strokeStyle = 'rgba(14, 116, 144, 0.65)';
+    mctx.strokeStyle = 'rgba(14, 116, 144, 0.68)';
     mctx.lineWidth = 6;
     mctx.beginPath();
     const [j1x, j1y] = toMap(-230, 81);
@@ -164,16 +163,14 @@ function initApp() {
     mctx.lineTo(j2x, j2y);
     mctx.stroke();
 
-    // Landmarks
-    for (const d of SRINAGAR_DISTRICTS) {
-      const [mx, my] = toMap(d.x, d.z);
-      mctx.fillStyle = d.color;
+    for (const dist of SRINAGAR_DISTRICTS) {
+      const [mx, my] = toMap(dist.x, dist.z);
+      mctx.fillStyle = dist.color;
       mctx.beginPath();
       mctx.arc(mx, my, 3, 0, Math.PI * 2);
       mctx.fill();
     }
 
-    // Active Mission Waypoint
     const wp = missions.getActiveWaypoint();
     if (wp) {
       const [wx, wy] = toMap(wp.x, wp.z);
@@ -184,7 +181,6 @@ function initApp() {
       mctx.stroke();
     }
 
-    // Player dot
     const [px, py] = toMap(pos.x, pos.z);
     mctx.fillStyle = '#ffffff';
     mctx.beginPath();
@@ -207,7 +203,6 @@ function initApp() {
     atmosphere.update(dt, pPos, elapsed);
     missions.update(dt, elapsed, pPos);
 
-    // Update HUD
     hudMode.textContent = player.mode === 'ambulance' ? 'Ambulance SUV' : player.mode === 'shikara' ? 'Dal Shikara' : 'On Foot';
     hudDistrict.textContent = nearestDistrict(pPos);
     hudSpeed.textContent = `${Math.round(player.getSpeedKmh())} km/h`;

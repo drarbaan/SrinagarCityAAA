@@ -1,155 +1,334 @@
 import * as THREE from 'three';
 
-function makeCanvas(w, h, drawFn) {
+function heightToNormalCanvas(heightData, w, h, strength = 2.6) {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
-  drawFn(ctx, w, h);
+  const img = ctx.createImageData(w, h);
+  const d = img.data;
+
+  const sample = (x, y) => heightData[((y + h) % h) * w + ((x + w) % w)];
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const tl = sample(x - 1, y - 1);
+      const t = sample(x, y - 1);
+      const tr = sample(x + 1, y - 1);
+      const l = sample(x - 1, y);
+      const r = sample(x + 1, y);
+      const bl = sample(x - 1, y + 1);
+      const b = sample(x, y + 1);
+      const br = sample(x + 1, y + 1);
+
+      const dx = (tr + 2 * r + br) - (tl + 2 * l + bl);
+      const dy = (bl + 2 * b + br) - (tl + 2 * t + tr);
+
+      let nx = -dx * strength;
+      let ny = -dy * strength;
+      let nz = 1.0;
+      const invLen = 1.0 / Math.hypot(nx, ny, nz);
+      nx *= invLen;
+      ny *= invLen;
+      nz *= invLen;
+
+      const idx = (y * w + x) * 4;
+      d[idx] = Math.round((nx * 0.5 + 0.5) * 255);
+      d[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+      d[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+      d[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return canvas;
+}
+
+function finalizeTexture(canvas, { repeat = [1, 1], srgb = true, anisotropy = 16 } = {}) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.repeat.set(repeat[0], repeat[1]);
+  tex.anisotropy = anisotropy;
+  tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   tex.needsUpdate = true;
   return tex;
 }
 
-export function createKashmirTextures() {
-  // 1. Taq Masonry: Kashmiri kiln brick + horizontal Deodar timber runner bands
-  const taqWall = makeCanvas(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#6d3f2c';
-    ctx.fillRect(0, 0, w, h);
-    const brickH = 16;
-    const brickW = 32;
-    for (let y = 0; y < h; y += brickH) {
-      const offset = ((y / brickH) % 2) * (brickW / 2);
-      for (let x = -brickW; x < w + brickW; x += brickW) {
-        const shade = ((x * 13 + y * 7) % 25) - 12;
-        ctx.fillStyle = `rgb(${115 + shade}, ${64 + Math.floor(shade * 0.6)}, ${45 + Math.floor(shade * 0.4)})`;
-        ctx.fillRect(x + offset + 1, y + 1, brickW - 2, brickH - 2);
+function makePBRSet(size, drawFn, repeat = [1, 1], normalStrength = 2.4, anisotropy = 16) {
+  const albedoC = document.createElement('canvas');
+  albedoC.width = size;
+  albedoC.height = size;
+  const actx = albedoC.getContext('2d');
+
+  const roughC = document.createElement('canvas');
+  roughC.width = size;
+  roughC.height = size;
+  const rctx = roughC.getContext('2d');
+
+  const height = new Float32Array(size * size);
+  drawFn(actx, rctx, height, size);
+
+  const normalC = heightToNormalCanvas(height, size, size, normalStrength);
+
+  return {
+    map: finalizeTexture(albedoC, { repeat, srgb: true, anisotropy }),
+    normalMap: finalizeTexture(normalC, { repeat, srgb: false, anisotropy }),
+    roughnessMap: finalizeTexture(roughC, { repeat, srgb: false, anisotropy })
+  };
+}
+
+function hash2(x, y) {
+  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+
+export function createKashmirTextures(maxAnisotropy = 16) {
+  // 1. High-Res Taq Brick + Deodar Timber Runner Bands (1024x1024)
+  const taq = makePBRSet(512, (actx, rctx, height, s) => {
+    // Mortar base
+    actx.fillStyle = '#8b7e72';
+    actx.fillRect(0, 0, s, s);
+    rctx.fillStyle = 'rgb(235,235,235)';
+    rctx.fillRect(0, 0, s, s);
+
+    const bh = 24;
+    const bw = 56;
+    for (let y = 0; y < s; y += bh) {
+      const row = Math.floor(y / bh);
+      const off = (row % 2) * (bw / 2);
+      for (let x = -bw; x < s + bw; x += bw) {
+        const h = hash2(x + off, y);
+        const r = Math.round(118 + h * 36);
+        const g = Math.round(58 + h * 22);
+        const b = Math.round(40 + h * 16);
+        actx.fillStyle = `rgb(${r},${g},${b})`;
+        actx.fillRect(x + off + 2, y + 2, bw - 4, bh - 4);
+
+        const rg = Math.round(180 + h * 45);
+        rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+        rctx.fillRect(x + off + 2, y + 2, bw - 4, bh - 4);
+
+        for (let py = Math.max(0, y + 2); py < Math.min(s, y + bh - 2); py++) {
+          for (let px = Math.max(0, x + off + 2); px < Math.min(s, x + off + bw - 2); px++) {
+            height[py * s + px] = 0.68 + h * 0.16;
+          }
+        }
       }
     }
-    // Horizontal Deodar timber runner bands (Taq seismic lacing)
-    for (const bandY of [48, 128, 208]) {
-      ctx.fillStyle = '#3d281a';
-      ctx.fillRect(0, bandY, w, 18);
-      ctx.fillStyle = '#523724';
-      ctx.fillRect(0, bandY + 3, w, 4);
-      ctx.fillRect(0, bandY + 11, w, 3);
-    }
-  });
-  taqWall.repeat.set(2, 2);
 
-  // 2. Dhajji-Dewari: Timber-braced plaster & brick infill
-  const dhajjiWall = makeCanvas(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#cfc4b2';
-    ctx.fillRect(0, 0, w, h);
-    // Subtle plaster grain
-    for (let i = 0; i < 600; i++) {
-      const px = (i * 73) % w;
-      const py = (i * 137) % h;
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)';
-      ctx.fillRect(px, py, 4, 4);
-    }
-    // Timber frame & diagonal braces
-    ctx.strokeStyle = '#40291a';
-    ctx.lineWidth = 12;
-    ctx.strokeRect(6, 6, w - 12, h - 12);
-    ctx.beginPath();
-    ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
-    ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
-    ctx.lineWidth = 8;
-    ctx.moveTo(0, 0); ctx.lineTo(w / 2, h / 2);
-    ctx.moveTo(w, 0); ctx.lineTo(w / 2, h / 2);
-    ctx.moveTo(0, h); ctx.lineTo(w / 2, h / 2);
-    ctx.moveTo(w, h); ctx.lineTo(w / 2, h / 2);
-    ctx.stroke();
-  });
-  dhajjiWall.repeat.set(2, 1);
-
-  // 3. Pinjrakari Lattice Window Texture
-  const pinjraWindow = makeCanvas(128, 128, (ctx, w, h) => {
-    ctx.fillStyle = '#241811';
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#e2a856';
-    ctx.fillRect(10, 10, w - 20, h - 20);
-    ctx.strokeStyle = '#3b2416';
-    ctx.lineWidth = 4;
-    for (let i = 16; i < w - 10; i += 16) {
-      ctx.beginPath();
-      ctx.moveTo(i, 10); ctx.lineTo(i, h - 10);
-      ctx.moveTo(10, i); ctx.lineTo(w - 10, i);
-      ctx.stroke();
-    }
-    // Diamond lattice
-    ctx.lineWidth = 2;
-    for (let d = -w; d < w * 2; d += 24) {
-      ctx.beginPath();
-      ctx.moveTo(d, 10); ctx.lineTo(d + h, h - 10);
-      ctx.moveTo(d, h - 10); ctx.lineTo(d + h, 10);
-      ctx.stroke();
-    }
-  });
-
-  // 4. Corrugated Galvanized Zinc Roof
-  const zincRoof = makeCanvas(128, 128, (ctx, w, h) => {
-    ctx.fillStyle = '#5c6670';
-    ctx.fillRect(0, 0, w, h);
-    for (let x = 0; x < w; x += 8) {
-      ctx.fillStyle = (x / 8) % 2 === 0 ? '#6e7883' : '#4a535c';
-      ctx.fillRect(x, 0, 4, h);
-    }
-  });
-  zincRoof.repeat.set(3, 3);
-
-  // 5. Boulevard Road Asphalt with center divider
-  const asphaltRoad = makeCanvas(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#2b2f36';
-    ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 900; i++) {
-      const px = (i * 97) % w;
-      const py = (i * 53) % h;
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.08)';
-      ctx.fillRect(px, py, 3, 3);
-    }
-    // Side curbs
-    ctx.fillStyle = '#8b8e94';
-    ctx.fillRect(0, 0, 14, h);
-    ctx.fillRect(w - 14, 0, 14, h);
-    // Dashed center line
-    ctx.fillStyle = '#e6c35c';
-    for (let y = 8; y < h; y += 44) {
-      ctx.fillRect(w / 2 - 3, y, 6, 24);
-    }
-  });
-  asphaltRoad.repeat.set(1, 20);
-
-  // 6. Cedarwood planks (Houseboats & Shikaras & Zero Bridge)
-  const cedarWood = makeCanvas(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#4e3220';
-    ctx.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 24) {
-      const shade = ((y * 19) % 16) - 8;
-      ctx.fillStyle = `rgb(${82 + shade}, ${52 + shade}, ${32 + Math.floor(shade * 0.6)})`;
-      ctx.fillRect(0, y + 1, w, 22);
-    }
-  });
-
-  // 7. Devri Cobblestone
-  const cobblestone = makeCanvas(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#5c5a57';
-    ctx.fillRect(0, 0, w, h);
-    const s = 32;
-    for (let y = 0; y < h; y += s) {
-      const off = ((y / s) % 2) * (s / 2);
-      for (let x = -s; x < w + s; x += s) {
-        const v = 98 + ((x * 7 + y * 11) % 24);
-        ctx.fillStyle = `rgb(${v}, ${v - 2}, ${v - 5})`;
-        ctx.fillRect(x + off + 2, y + 2, s - 4, s - 4);
+    // Horizontal Deodar timber lacing (hatab)
+    for (const bandY of [88, 256, 424]) {
+      actx.fillStyle = '#3b2416';
+      actx.fillRect(0, bandY, s, 28);
+      rctx.fillStyle = 'rgb(165,165,165)';
+      rctx.fillRect(0, bandY, s, 28);
+      for (let py = bandY; py < bandY + 28; py++) {
+        const grain = Math.sin(py * 0.7) * 0.08;
+        actx.fillStyle = py % 4 === 0 ? 'rgba(255,220,180,0.06)' : 'rgba(0,0,0,0.08)';
+        actx.fillRect(0, py, s, 1);
+        for (let px = 0; px < s; px++) {
+          height[py * s + px] = 0.92 + grain;
+        }
       }
     }
-  });
-  cobblestone.repeat.set(12, 12);
+  }, [2, 2], 2.8, maxAnisotropy);
 
-  return { taqWall, dhajjiWall, pinjraWindow, zincRoof, asphaltRoad, cedarWood, cobblestone };
+  // 2. Dhajji-Dewari Timber Frame & Lime Plaster
+  const dhajji = makePBRSet(512, (actx, rctx, height, s) => {
+    actx.fillStyle = '#d5cab8';
+    actx.fillRect(0, 0, s, s);
+    rctx.fillStyle = 'rgb(225,225,225)';
+    rctx.fillRect(0, 0, s, s);
+
+    for (let y = 0; y < s; y += 2) {
+      for (let x = 0; x < s; x += 2) {
+        const n = hash2(x, y);
+        const v = Math.round(205 + n * 24);
+        actx.fillStyle = `rgb(${v}, ${v - 10}, ${v - 24})`;
+        actx.fillRect(x, y, 2, 2);
+        const hv = 0.45 + n * 0.1;
+        height[y * s + x] = hv;
+        height[y * s + x + 1] = hv;
+      }
+    }
+
+    const drawBeam = (x0, y0, x1, y1, w) => {
+      actx.strokeStyle = '#3a2315';
+      actx.lineWidth = w;
+      actx.beginPath();
+      actx.moveTo(x0, y0);
+      actx.lineTo(x1, y1);
+      actx.stroke();
+
+      rctx.strokeStyle = 'rgb(155,155,155)';
+      rctx.lineWidth = w;
+      rctx.beginPath();
+      rctx.moveTo(x0, y0);
+      rctx.lineTo(x1, y1);
+      rctx.stroke();
+    };
+    drawBeam(0, 12, s, 12, 24);
+    drawBeam(0, s - 12, s, s - 12, 24);
+    drawBeam(12, 0, 12, s, 24);
+    drawBeam(s - 12, 0, s - 12, s, 24);
+    drawBeam(s / 2, 0, s / 2, s, 18);
+    drawBeam(0, s / 2, s, s / 2, 18);
+    drawBeam(0, 0, s / 2, s / 2, 14);
+    drawBeam(s, 0, s / 2, s / 2, 14);
+    drawBeam(0, s, s / 2, s / 2, 14);
+    drawBeam(s, s, s / 2, s / 2, 14);
+
+    // Raise timber height in heightfield
+    const imgData = actx.getImageData(0, 0, s, s).data;
+    for (let i = 0; i < s * s; i++) {
+      if (imgData[i * 4] < 95) height[i] = 0.95;
+    }
+  }, [2, 1], 2.5, maxAnisotropy);
+
+  // 3. Boulevard Asphalt with Aggregate + Puddle Roughness Map
+  const asphalt = makePBRSet(512, (actx, rctx, height, s) => {
+    for (let y = 0; y < s; y += 2) {
+      for (let x = 0; x < s; x += 2) {
+        const n = hash2(x, y);
+        const puddle = Math.sin(x * 0.025) * Math.cos(y * 0.03) + n * 0.2;
+        const isWet = puddle > 0.65;
+        const base = isWet ? 26 + n * 10 : 44 + n * 18;
+        actx.fillStyle = `rgb(${base},${base + 2},${base + 5})`;
+        actx.fillRect(x, y, 2, 2);
+        const rg = isWet ? 24 : Math.round(175 + n * 50);
+        rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+        rctx.fillRect(x, y, 2, 2);
+        const hv = isWet ? 0.35 : 0.48 + n * 0.16;
+        height[y * s + x] = hv;
+        height[y * s + x + 1] = hv;
+      }
+    }
+    // Sidewalks / gutters & crisp double yellow/white markings
+    actx.fillStyle = '#9aa1ab';
+    actx.fillRect(0, 0, 22, s);
+    actx.fillRect(s - 22, 0, 22, s);
+    actx.fillStyle = '#f5f5f4';
+    actx.fillRect(26, 0, 6, s);
+    actx.fillRect(s - 32, 0, 6, s);
+    actx.fillStyle = '#eab308';
+    for (let y = 12; y < s; y += 64) {
+      actx.fillRect(s / 2 - 4, y, 8, 36);
+    }
+  }, [1, 18], 1.6, maxAnisotropy);
+
+  // 4. Devri Cobblestone Plaza
+  const cobblestone = makePBRSet(512, (actx, rctx, height, s) => {
+    actx.fillStyle = '#2d3138';
+    actx.fillRect(0, 0, s, s);
+    rctx.fillStyle = 'rgb(210,210,210)';
+    rctx.fillRect(0, 0, s, s);
+
+    const step = 42;
+    for (let y = 0; y < s; y += step) {
+      const off = (Math.floor(y / step) % 2) * (step / 2);
+      for (let x = -step; x < s + step; x += step) {
+        const h = hash2(x + off, y);
+        const wet = h > 0.72;
+        const c = Math.round((wet ? 58 : 82) + h * 30);
+        actx.fillStyle = `rgb(${c}, ${c + 2}, ${c + 6})`;
+        actx.fillRect(x + off + 3, y + 3, step - 6, step - 6);
+
+        const rg = wet ? 45 : Math.round(150 + h * 55);
+        rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+        rctx.fillRect(x + off + 3, y + 3, step - 6, step - 6);
+
+        for (let py = Math.max(0, y + 3); py < Math.min(s, y + step - 3); py++) {
+          for (let px = Math.max(0, x + off + 3); px < Math.min(s, x + off + step - 3); px++) {
+            height[py * s + px] = 0.75 + h * 0.15;
+          }
+        }
+      }
+    }
+  }, [14, 14], 2.5, maxAnisotropy);
+
+  // 5. Corrugated Galvanized Zinc Roof
+  const zincRoof = makePBRSet(256, (actx, rctx, height, s) => {
+    for (let x = 0; x < s; x++) {
+      const wave = Math.sin((x / s) * Math.PI * 24);
+      const c = Math.round(105 + wave * 24);
+      actx.fillStyle = `rgb(${c},${c + 4},${c + 10})`;
+      actx.fillRect(x, 0, 1, s);
+      const rg = Math.round(115 - wave * 25);
+      rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+      rctx.fillRect(x, 0, 1, s);
+      for (let y = 0; y < s; y++) {
+        height[y * s + x] = 0.5 + wave * 0.35;
+      }
+    }
+  }, [4, 4], 2.2, maxAnisotropy);
+
+  // 6. Cedarwood Planks
+  const cedar = makePBRSet(256, (actx, rctx, height, s) => {
+    actx.fillStyle = '#5c3a23';
+    actx.fillRect(0, 0, s, s);
+    rctx.fillStyle = 'rgb(165,165,165)';
+    rctx.fillRect(0, 0, s, s);
+    for (let y = 0; y < s; y += 24) {
+      const h = hash2(0, y);
+      const r = Math.round(86 + h * 26);
+      const g = Math.round(52 + h * 18);
+      const b = Math.round(31 + h * 12);
+      actx.fillStyle = `rgb(${r},${g},${b})`;
+      actx.fillRect(0, y + 1, s, 22);
+      for (let py = y + 1; py < Math.min(s, y + 23); py++) {
+        for (let px = 0; px < s; px++) {
+          height[py * s + px] = 0.72 + Math.sin(px * 0.15 + h * 6) * 0.05;
+        }
+      }
+    }
+  }, [2, 2], 2.0, maxAnisotropy);
+
+  // 7. Pinjrakari Lattice & Reflective Glass Windows
+  const pinjraWindow = makePBRSet(256, (actx, rctx, height, s) => {
+    actx.fillStyle = '#19222d';
+    actx.fillRect(0, 0, s, s);
+    rctx.fillStyle = 'rgb(28,28,28)'; // glossy reflective glass!
+    rctx.fillRect(0, 0, s, s);
+
+    // Warm interior glow behind lattice
+    const grad = actx.createRadialGradient(s / 2, s / 2, 12, s / 2, s / 2, s * 0.55);
+    grad.addColorStop(0, '#ffcf7d');
+    grad.addColorStop(0.65, '#c47b35');
+    grad.addColorStop(1, '#261a14');
+    actx.fillStyle = grad;
+    actx.fillRect(14, 14, s - 28, s - 28);
+
+    // Carved Deodar lattice grid
+    actx.strokeStyle = '#3b2416';
+    actx.lineWidth = 10;
+    actx.strokeRect(10, 10, s - 20, s - 20);
+    actx.lineWidth = 5;
+    for (let i = 32; i < s - 16; i += 32) {
+      actx.beginPath();
+      actx.moveTo(i, 12); actx.lineTo(i, s - 12);
+      actx.moveTo(12, i); actx.lineTo(s - 12, i);
+      actx.stroke();
+    }
+    actx.lineWidth = 3;
+    for (let d = -s; d < s * 2; d += 36) {
+      actx.beginPath();
+      actx.moveTo(d, 12); actx.lineTo(d + s, s - 12);
+      actx.moveTo(d, s - 12); actx.lineTo(d + s, 12);
+      actx.stroke();
+    }
+
+    const img = actx.getImageData(0, 0, s, s).data;
+    for (let i = 0; i < s * s; i++) {
+      const isWood = img[i * 4] < 80 && img[i * 4 + 1] < 60;
+      if (isWood) {
+        height[i] = 0.9;
+        rctx.fillStyle = 'rgb(190,190,190)';
+        rctx.fillRect(i % s, Math.floor(i / s), 1, 1);
+      } else {
+        height[i] = 0.25;
+      }
+    }
+  }, [1, 1], 2.2, maxAnisotropy);
+
+  return { taq, dhajji, asphalt, cobblestone, zincRoof, cedar, pinjraWindow };
 }

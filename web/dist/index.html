@@ -24272,70 +24272,46 @@
 	}
 
 	/**
-	 * A geometry class for representing a dodecahedron.
+	 * A geometry class for representing an icosahedron.
 	 *
 	 * ```js
-	 * const geometry = new THREE.DodecahedronGeometry();
+	 * const geometry = new THREE.IcosahedronGeometry();
 	 * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
-	 * const dodecahedron = new THREE.Mesh( geometry, material );
-	 * scene.add( dodecahedron );
+	 * const icosahedron = new THREE.Mesh( geometry, material );
+	 * scene.add( icosahedron );
 	 * ```
 	 *
 	 * @augments PolyhedronGeometry
-	 * @demo scenes/geometry-browser.html#DodecahedronGeometry
+	 * @demo scenes/geometry-browser.html#IcosahedronGeometry
 	 */
-	class DodecahedronGeometry extends PolyhedronGeometry {
+	class IcosahedronGeometry extends PolyhedronGeometry {
 
 		/**
-		 * Constructs a new dodecahedron geometry.
+		 * Constructs a new icosahedron geometry.
 		 *
-		 * @param {number} [radius=1] - Radius of the dodecahedron.
-		 * @param {number} [detail=0] - Setting this to a value greater than `0` adds vertices making it no longer a dodecahedron.
+		 * @param {number} [radius=1] - Radius of the icosahedron.
+		 * @param {number} [detail=0] - Setting this to a value greater than `0` adds vertices making it no longer a icosahedron.
 		 */
 		constructor( radius = 1, detail = 0 ) {
 
 			const t = ( 1 + Math.sqrt( 5 ) ) / 2;
-			const r = 1 / t;
 
 			const vertices = [
-
-				// (±1, ±1, ±1)
-				-1, -1, -1,	-1, -1, 1,
-				-1, 1, -1, -1, 1, 1,
-				1, -1, -1, 1, -1, 1,
-				1, 1, -1, 1, 1, 1,
-
-				// (0, ±1/φ, ±φ)
-				0, - r, - t, 0, - r, t,
-				0, r, - t, 0, r, t,
-
-				// (±1/φ, ±φ, 0)
-				- r, - t, 0, - r, t, 0,
-				r, - t, 0, r, t, 0,
-
-				// (±φ, 0, ±1/φ)
-				- t, 0, - r, t, 0, - r,
-				- t, 0, r, t, 0, r
+				-1, t, 0, 	1, t, 0, 	-1, - t, 0, 	1, - t, 0,
+				0, -1, t, 	0, 1, t,	0, -1, - t, 	0, 1, - t,
+				t, 0, -1, 	t, 0, 1, 	- t, 0, -1, 	- t, 0, 1
 			];
 
 			const indices = [
-				3, 11, 7, 	3, 7, 15, 	3, 15, 13,
-				7, 19, 17, 	7, 17, 6, 	7, 6, 15,
-				17, 4, 8, 	17, 8, 10, 	17, 10, 6,
-				8, 0, 16, 	8, 16, 2, 	8, 2, 10,
-				0, 12, 1, 	0, 1, 18, 	0, 18, 16,
-				6, 10, 2, 	6, 2, 13, 	6, 13, 15,
-				2, 16, 18, 	2, 18, 3, 	2, 3, 13,
-				18, 1, 9, 	18, 9, 11, 	18, 11, 3,
-				4, 14, 12, 	4, 12, 0, 	4, 0, 8,
-				11, 9, 5, 	11, 5, 19, 	11, 19, 7,
-				19, 5, 14, 	19, 14, 4, 	19, 4, 17,
-				1, 12, 14, 	1, 14, 5, 	1, 5, 9
+				0, 11, 5, 	0, 5, 1, 	0, 1, 7, 	0, 7, 10, 	0, 10, 11,
+				1, 5, 9, 	5, 11, 4,	11, 10, 2,	10, 7, 6,	7, 1, 8,
+				3, 9, 4, 	3, 4, 2,	3, 2, 6,	3, 6, 8,	3, 8, 9,
+				4, 9, 5, 	2, 4, 11,	6, 2, 10,	8, 6, 7,	9, 8, 1
 			];
 
 			super( vertices, indices, radius, detail );
 
-			this.type = 'DodecahedronGeometry';
+			this.type = 'IcosahedronGeometry';
 
 			/**
 			 * Holds the constructor parameters that have been
@@ -24356,11 +24332,11 @@
 		 * JSON object.
 		 *
 		 * @param {Object} data - A JSON object representing the serialized geometry.
-		 * @return {DodecahedronGeometry} A new instance.
+		 * @return {IcosahedronGeometry} A new instance.
 		 */
 		static fromJSON( data ) {
 
-			return new DodecahedronGeometry( data.radius, data.detail );
+			return new IcosahedronGeometry( data.radius, data.detail );
 
 		}
 
@@ -48195,158 +48171,337 @@ void main() {
 
 	}
 
-	function makeCanvas(w, h, drawFn) {
+	function heightToNormalCanvas(heightData, w, h, strength = 2.6) {
 	  const canvas = document.createElement('canvas');
 	  canvas.width = w;
 	  canvas.height = h;
 	  const ctx = canvas.getContext('2d');
-	  drawFn(ctx, w, h);
+	  const img = ctx.createImageData(w, h);
+	  const d = img.data;
+
+	  const sample = (x, y) => heightData[((y + h) % h) * w + ((x + w) % w)];
+
+	  for (let y = 0; y < h; y++) {
+	    for (let x = 0; x < w; x++) {
+	      const tl = sample(x - 1, y - 1);
+	      const t = sample(x, y - 1);
+	      const tr = sample(x + 1, y - 1);
+	      const l = sample(x - 1, y);
+	      const r = sample(x + 1, y);
+	      const bl = sample(x - 1, y + 1);
+	      const b = sample(x, y + 1);
+	      const br = sample(x + 1, y + 1);
+
+	      const dx = (tr + 2 * r + br) - (tl + 2 * l + bl);
+	      const dy = (bl + 2 * b + br) - (tl + 2 * t + tr);
+
+	      let nx = -dx * strength;
+	      let ny = -dy * strength;
+	      let nz = 1.0;
+	      const invLen = 1.0 / Math.hypot(nx, ny, nz);
+	      nx *= invLen;
+	      ny *= invLen;
+	      nz *= invLen;
+
+	      const idx = (y * w + x) * 4;
+	      d[idx] = Math.round((nx * 0.5 + 0.5) * 255);
+	      d[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+	      d[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+	      d[idx + 3] = 255;
+	    }
+	  }
+	  ctx.putImageData(img, 0, 0);
+	  return canvas;
+	}
+
+	function finalizeTexture(canvas, { repeat = [1, 1], srgb = true, anisotropy = 16 } = {}) {
 	  const tex = new CanvasTexture(canvas);
 	  tex.wrapS = RepeatWrapping;
 	  tex.wrapT = RepeatWrapping;
-	  tex.colorSpace = SRGBColorSpace;
+	  tex.repeat.set(repeat[0], repeat[1]);
+	  tex.anisotropy = anisotropy;
+	  tex.colorSpace = srgb ? SRGBColorSpace : NoColorSpace;
 	  tex.needsUpdate = true;
 	  return tex;
 	}
 
-	function createKashmirTextures() {
-	  // 1. Taq Masonry: Kashmiri kiln brick + horizontal Deodar timber runner bands
-	  const taqWall = makeCanvas(256, 256, (ctx, w, h) => {
-	    ctx.fillStyle = '#6d3f2c';
-	    ctx.fillRect(0, 0, w, h);
-	    const brickH = 16;
-	    const brickW = 32;
-	    for (let y = 0; y < h; y += brickH) {
-	      const offset = ((y / brickH) % 2) * (brickW / 2);
-	      for (let x = -brickW; x < w + brickW; x += brickW) {
-	        const shade = ((x * 13 + y * 7) % 25) - 12;
-	        ctx.fillStyle = `rgb(${115 + shade}, ${64 + Math.floor(shade * 0.6)}, ${45 + Math.floor(shade * 0.4)})`;
-	        ctx.fillRect(x + offset + 1, y + 1, brickW - 2, brickH - 2);
+	function makePBRSet(size, drawFn, repeat = [1, 1], normalStrength = 2.4, anisotropy = 16) {
+	  const albedoC = document.createElement('canvas');
+	  albedoC.width = size;
+	  albedoC.height = size;
+	  const actx = albedoC.getContext('2d');
+
+	  const roughC = document.createElement('canvas');
+	  roughC.width = size;
+	  roughC.height = size;
+	  const rctx = roughC.getContext('2d');
+
+	  const height = new Float32Array(size * size);
+	  drawFn(actx, rctx, height, size);
+
+	  const normalC = heightToNormalCanvas(height, size, size, normalStrength);
+
+	  return {
+	    map: finalizeTexture(albedoC, { repeat, srgb: true, anisotropy }),
+	    normalMap: finalizeTexture(normalC, { repeat, srgb: false, anisotropy }),
+	    roughnessMap: finalizeTexture(roughC, { repeat, srgb: false, anisotropy })
+	  };
+	}
+
+	function hash2(x, y) {
+	  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+	  return n - Math.floor(n);
+	}
+
+	function createKashmirTextures(maxAnisotropy = 16) {
+	  // 1. High-Res Taq Brick + Deodar Timber Runner Bands (1024x1024)
+	  const taq = makePBRSet(512, (actx, rctx, height, s) => {
+	    // Mortar base
+	    actx.fillStyle = '#8b7e72';
+	    actx.fillRect(0, 0, s, s);
+	    rctx.fillStyle = 'rgb(235,235,235)';
+	    rctx.fillRect(0, 0, s, s);
+
+	    const bh = 24;
+	    const bw = 56;
+	    for (let y = 0; y < s; y += bh) {
+	      const row = Math.floor(y / bh);
+	      const off = (row % 2) * (bw / 2);
+	      for (let x = -bw; x < s + bw; x += bw) {
+	        const h = hash2(x + off, y);
+	        const r = Math.round(118 + h * 36);
+	        const g = Math.round(58 + h * 22);
+	        const b = Math.round(40 + h * 16);
+	        actx.fillStyle = `rgb(${r},${g},${b})`;
+	        actx.fillRect(x + off + 2, y + 2, bw - 4, bh - 4);
+
+	        const rg = Math.round(180 + h * 45);
+	        rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+	        rctx.fillRect(x + off + 2, y + 2, bw - 4, bh - 4);
+
+	        for (let py = Math.max(0, y + 2); py < Math.min(s, y + bh - 2); py++) {
+	          for (let px = Math.max(0, x + off + 2); px < Math.min(s, x + off + bw - 2); px++) {
+	            height[py * s + px] = 0.68 + h * 0.16;
+	          }
+	        }
 	      }
 	    }
-	    // Horizontal Deodar timber runner bands (Taq seismic lacing)
-	    for (const bandY of [48, 128, 208]) {
-	      ctx.fillStyle = '#3d281a';
-	      ctx.fillRect(0, bandY, w, 18);
-	      ctx.fillStyle = '#523724';
-	      ctx.fillRect(0, bandY + 3, w, 4);
-	      ctx.fillRect(0, bandY + 11, w, 3);
-	    }
-	  });
-	  taqWall.repeat.set(2, 2);
 
-	  // 2. Dhajji-Dewari: Timber-braced plaster & brick infill
-	  const dhajjiWall = makeCanvas(256, 256, (ctx, w, h) => {
-	    ctx.fillStyle = '#cfc4b2';
-	    ctx.fillRect(0, 0, w, h);
-	    // Subtle plaster grain
-	    for (let i = 0; i < 600; i++) {
-	      const px = (i * 73) % w;
-	      const py = (i * 137) % h;
-	      ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)';
-	      ctx.fillRect(px, py, 4, 4);
-	    }
-	    // Timber frame & diagonal braces
-	    ctx.strokeStyle = '#40291a';
-	    ctx.lineWidth = 12;
-	    ctx.strokeRect(6, 6, w - 12, h - 12);
-	    ctx.beginPath();
-	    ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
-	    ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
-	    ctx.lineWidth = 8;
-	    ctx.moveTo(0, 0); ctx.lineTo(w / 2, h / 2);
-	    ctx.moveTo(w, 0); ctx.lineTo(w / 2, h / 2);
-	    ctx.moveTo(0, h); ctx.lineTo(w / 2, h / 2);
-	    ctx.moveTo(w, h); ctx.lineTo(w / 2, h / 2);
-	    ctx.stroke();
-	  });
-	  dhajjiWall.repeat.set(2, 1);
-
-	  // 3. Pinjrakari Lattice Window Texture
-	  const pinjraWindow = makeCanvas(128, 128, (ctx, w, h) => {
-	    ctx.fillStyle = '#241811';
-	    ctx.fillRect(0, 0, w, h);
-	    ctx.fillStyle = '#e2a856';
-	    ctx.fillRect(10, 10, w - 20, h - 20);
-	    ctx.strokeStyle = '#3b2416';
-	    ctx.lineWidth = 4;
-	    for (let i = 16; i < w - 10; i += 16) {
-	      ctx.beginPath();
-	      ctx.moveTo(i, 10); ctx.lineTo(i, h - 10);
-	      ctx.moveTo(10, i); ctx.lineTo(w - 10, i);
-	      ctx.stroke();
-	    }
-	    // Diamond lattice
-	    ctx.lineWidth = 2;
-	    for (let d = -w; d < w * 2; d += 24) {
-	      ctx.beginPath();
-	      ctx.moveTo(d, 10); ctx.lineTo(d + h, h - 10);
-	      ctx.moveTo(d, h - 10); ctx.lineTo(d + h, 10);
-	      ctx.stroke();
-	    }
-	  });
-
-	  // 4. Corrugated Galvanized Zinc Roof
-	  const zincRoof = makeCanvas(128, 128, (ctx, w, h) => {
-	    ctx.fillStyle = '#5c6670';
-	    ctx.fillRect(0, 0, w, h);
-	    for (let x = 0; x < w; x += 8) {
-	      ctx.fillStyle = (x / 8) % 2 === 0 ? '#6e7883' : '#4a535c';
-	      ctx.fillRect(x, 0, 4, h);
-	    }
-	  });
-	  zincRoof.repeat.set(3, 3);
-
-	  // 5. Boulevard Road Asphalt with center divider
-	  const asphaltRoad = makeCanvas(256, 256, (ctx, w, h) => {
-	    ctx.fillStyle = '#2b2f36';
-	    ctx.fillRect(0, 0, w, h);
-	    for (let i = 0; i < 900; i++) {
-	      const px = (i * 97) % w;
-	      const py = (i * 53) % h;
-	      ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.08)';
-	      ctx.fillRect(px, py, 3, 3);
-	    }
-	    // Side curbs
-	    ctx.fillStyle = '#8b8e94';
-	    ctx.fillRect(0, 0, 14, h);
-	    ctx.fillRect(w - 14, 0, 14, h);
-	    // Dashed center line
-	    ctx.fillStyle = '#e6c35c';
-	    for (let y = 8; y < h; y += 44) {
-	      ctx.fillRect(w / 2 - 3, y, 6, 24);
-	    }
-	  });
-	  asphaltRoad.repeat.set(1, 20);
-
-	  // 6. Cedarwood planks (Houseboats & Shikaras & Zero Bridge)
-	  const cedarWood = makeCanvas(256, 256, (ctx, w, h) => {
-	    ctx.fillStyle = '#4e3220';
-	    ctx.fillRect(0, 0, w, h);
-	    for (let y = 0; y < h; y += 24) {
-	      const shade = ((y * 19) % 16) - 8;
-	      ctx.fillStyle = `rgb(${82 + shade}, ${52 + shade}, ${32 + Math.floor(shade * 0.6)})`;
-	      ctx.fillRect(0, y + 1, w, 22);
-	    }
-	  });
-
-	  // 7. Devri Cobblestone
-	  const cobblestone = makeCanvas(256, 256, (ctx, w, h) => {
-	    ctx.fillStyle = '#5c5a57';
-	    ctx.fillRect(0, 0, w, h);
-	    const s = 32;
-	    for (let y = 0; y < h; y += s) {
-	      const off = ((y / s) % 2) * (s / 2);
-	      for (let x = -s; x < w + s; x += s) {
-	        const v = 98 + ((x * 7 + y * 11) % 24);
-	        ctx.fillStyle = `rgb(${v}, ${v - 2}, ${v - 5})`;
-	        ctx.fillRect(x + off + 2, y + 2, s - 4, s - 4);
+	    // Horizontal Deodar timber lacing (hatab)
+	    for (const bandY of [88, 256, 424]) {
+	      actx.fillStyle = '#3b2416';
+	      actx.fillRect(0, bandY, s, 28);
+	      rctx.fillStyle = 'rgb(165,165,165)';
+	      rctx.fillRect(0, bandY, s, 28);
+	      for (let py = bandY; py < bandY + 28; py++) {
+	        const grain = Math.sin(py * 0.7) * 0.08;
+	        actx.fillStyle = py % 4 === 0 ? 'rgba(255,220,180,0.06)' : 'rgba(0,0,0,0.08)';
+	        actx.fillRect(0, py, s, 1);
+	        for (let px = 0; px < s; px++) {
+	          height[py * s + px] = 0.92 + grain;
+	        }
 	      }
 	    }
-	  });
-	  cobblestone.repeat.set(12, 12);
+	  }, [2, 2], 2.8, maxAnisotropy);
 
-	  return { taqWall, dhajjiWall, pinjraWindow, zincRoof, asphaltRoad, cedarWood, cobblestone };
+	  // 2. Dhajji-Dewari Timber Frame & Lime Plaster
+	  const dhajji = makePBRSet(512, (actx, rctx, height, s) => {
+	    actx.fillStyle = '#d5cab8';
+	    actx.fillRect(0, 0, s, s);
+	    rctx.fillStyle = 'rgb(225,225,225)';
+	    rctx.fillRect(0, 0, s, s);
+
+	    for (let y = 0; y < s; y += 2) {
+	      for (let x = 0; x < s; x += 2) {
+	        const n = hash2(x, y);
+	        const v = Math.round(205 + n * 24);
+	        actx.fillStyle = `rgb(${v}, ${v - 10}, ${v - 24})`;
+	        actx.fillRect(x, y, 2, 2);
+	        const hv = 0.45 + n * 0.1;
+	        height[y * s + x] = hv;
+	        height[y * s + x + 1] = hv;
+	      }
+	    }
+
+	    const drawBeam = (x0, y0, x1, y1, w) => {
+	      actx.strokeStyle = '#3a2315';
+	      actx.lineWidth = w;
+	      actx.beginPath();
+	      actx.moveTo(x0, y0);
+	      actx.lineTo(x1, y1);
+	      actx.stroke();
+
+	      rctx.strokeStyle = 'rgb(155,155,155)';
+	      rctx.lineWidth = w;
+	      rctx.beginPath();
+	      rctx.moveTo(x0, y0);
+	      rctx.lineTo(x1, y1);
+	      rctx.stroke();
+	    };
+	    drawBeam(0, 12, s, 12, 24);
+	    drawBeam(0, s - 12, s, s - 12, 24);
+	    drawBeam(12, 0, 12, s, 24);
+	    drawBeam(s - 12, 0, s - 12, s, 24);
+	    drawBeam(s / 2, 0, s / 2, s, 18);
+	    drawBeam(0, s / 2, s, s / 2, 18);
+	    drawBeam(0, 0, s / 2, s / 2, 14);
+	    drawBeam(s, 0, s / 2, s / 2, 14);
+	    drawBeam(0, s, s / 2, s / 2, 14);
+	    drawBeam(s, s, s / 2, s / 2, 14);
+
+	    // Raise timber height in heightfield
+	    const imgData = actx.getImageData(0, 0, s, s).data;
+	    for (let i = 0; i < s * s; i++) {
+	      if (imgData[i * 4] < 95) height[i] = 0.95;
+	    }
+	  }, [2, 1], 2.5, maxAnisotropy);
+
+	  // 3. Boulevard Asphalt with Aggregate + Puddle Roughness Map
+	  const asphalt = makePBRSet(512, (actx, rctx, height, s) => {
+	    for (let y = 0; y < s; y += 2) {
+	      for (let x = 0; x < s; x += 2) {
+	        const n = hash2(x, y);
+	        const puddle = Math.sin(x * 0.025) * Math.cos(y * 0.03) + n * 0.2;
+	        const isWet = puddle > 0.65;
+	        const base = isWet ? 26 + n * 10 : 44 + n * 18;
+	        actx.fillStyle = `rgb(${base},${base + 2},${base + 5})`;
+	        actx.fillRect(x, y, 2, 2);
+	        const rg = isWet ? 24 : Math.round(175 + n * 50);
+	        rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+	        rctx.fillRect(x, y, 2, 2);
+	        const hv = isWet ? 0.35 : 0.48 + n * 0.16;
+	        height[y * s + x] = hv;
+	        height[y * s + x + 1] = hv;
+	      }
+	    }
+	    // Sidewalks / gutters & crisp double yellow/white markings
+	    actx.fillStyle = '#9aa1ab';
+	    actx.fillRect(0, 0, 22, s);
+	    actx.fillRect(s - 22, 0, 22, s);
+	    actx.fillStyle = '#f5f5f4';
+	    actx.fillRect(26, 0, 6, s);
+	    actx.fillRect(s - 32, 0, 6, s);
+	    actx.fillStyle = '#eab308';
+	    for (let y = 12; y < s; y += 64) {
+	      actx.fillRect(s / 2 - 4, y, 8, 36);
+	    }
+	  }, [1, 18], 1.6, maxAnisotropy);
+
+	  // 4. Devri Cobblestone Plaza
+	  const cobblestone = makePBRSet(512, (actx, rctx, height, s) => {
+	    actx.fillStyle = '#2d3138';
+	    actx.fillRect(0, 0, s, s);
+	    rctx.fillStyle = 'rgb(210,210,210)';
+	    rctx.fillRect(0, 0, s, s);
+
+	    const step = 42;
+	    for (let y = 0; y < s; y += step) {
+	      const off = (Math.floor(y / step) % 2) * (step / 2);
+	      for (let x = -step; x < s + step; x += step) {
+	        const h = hash2(x + off, y);
+	        const wet = h > 0.72;
+	        const c = Math.round((wet ? 58 : 82) + h * 30);
+	        actx.fillStyle = `rgb(${c}, ${c + 2}, ${c + 6})`;
+	        actx.fillRect(x + off + 3, y + 3, step - 6, step - 6);
+
+	        const rg = wet ? 45 : Math.round(150 + h * 55);
+	        rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+	        rctx.fillRect(x + off + 3, y + 3, step - 6, step - 6);
+
+	        for (let py = Math.max(0, y + 3); py < Math.min(s, y + step - 3); py++) {
+	          for (let px = Math.max(0, x + off + 3); px < Math.min(s, x + off + step - 3); px++) {
+	            height[py * s + px] = 0.75 + h * 0.15;
+	          }
+	        }
+	      }
+	    }
+	  }, [14, 14], 2.5, maxAnisotropy);
+
+	  // 5. Corrugated Galvanized Zinc Roof
+	  const zincRoof = makePBRSet(256, (actx, rctx, height, s) => {
+	    for (let x = 0; x < s; x++) {
+	      const wave = Math.sin((x / s) * Math.PI * 24);
+	      const c = Math.round(105 + wave * 24);
+	      actx.fillStyle = `rgb(${c},${c + 4},${c + 10})`;
+	      actx.fillRect(x, 0, 1, s);
+	      const rg = Math.round(115 - wave * 25);
+	      rctx.fillStyle = `rgb(${rg},${rg},${rg})`;
+	      rctx.fillRect(x, 0, 1, s);
+	      for (let y = 0; y < s; y++) {
+	        height[y * s + x] = 0.5 + wave * 0.35;
+	      }
+	    }
+	  }, [4, 4], 2.2, maxAnisotropy);
+
+	  // 6. Cedarwood Planks
+	  const cedar = makePBRSet(256, (actx, rctx, height, s) => {
+	    actx.fillStyle = '#5c3a23';
+	    actx.fillRect(0, 0, s, s);
+	    rctx.fillStyle = 'rgb(165,165,165)';
+	    rctx.fillRect(0, 0, s, s);
+	    for (let y = 0; y < s; y += 24) {
+	      const h = hash2(0, y);
+	      const r = Math.round(86 + h * 26);
+	      const g = Math.round(52 + h * 18);
+	      const b = Math.round(31 + h * 12);
+	      actx.fillStyle = `rgb(${r},${g},${b})`;
+	      actx.fillRect(0, y + 1, s, 22);
+	      for (let py = y + 1; py < Math.min(s, y + 23); py++) {
+	        for (let px = 0; px < s; px++) {
+	          height[py * s + px] = 0.72 + Math.sin(px * 0.15 + h * 6) * 0.05;
+	        }
+	      }
+	    }
+	  }, [2, 2], 2.0, maxAnisotropy);
+
+	  // 7. Pinjrakari Lattice & Reflective Glass Windows
+	  const pinjraWindow = makePBRSet(256, (actx, rctx, height, s) => {
+	    actx.fillStyle = '#19222d';
+	    actx.fillRect(0, 0, s, s);
+	    rctx.fillStyle = 'rgb(28,28,28)'; // glossy reflective glass!
+	    rctx.fillRect(0, 0, s, s);
+
+	    // Warm interior glow behind lattice
+	    const grad = actx.createRadialGradient(s / 2, s / 2, 12, s / 2, s / 2, s * 0.55);
+	    grad.addColorStop(0, '#ffcf7d');
+	    grad.addColorStop(0.65, '#c47b35');
+	    grad.addColorStop(1, '#261a14');
+	    actx.fillStyle = grad;
+	    actx.fillRect(14, 14, s - 28, s - 28);
+
+	    // Carved Deodar lattice grid
+	    actx.strokeStyle = '#3b2416';
+	    actx.lineWidth = 10;
+	    actx.strokeRect(10, 10, s - 20, s - 20);
+	    actx.lineWidth = 5;
+	    for (let i = 32; i < s - 16; i += 32) {
+	      actx.beginPath();
+	      actx.moveTo(i, 12); actx.lineTo(i, s - 12);
+	      actx.moveTo(12, i); actx.lineTo(s - 12, i);
+	      actx.stroke();
+	    }
+	    actx.lineWidth = 3;
+	    for (let d = -s; d < s * 2; d += 36) {
+	      actx.beginPath();
+	      actx.moveTo(d, 12); actx.lineTo(d + s, s - 12);
+	      actx.moveTo(d, s - 12); actx.lineTo(d + s, 12);
+	      actx.stroke();
+	    }
+
+	    const img = actx.getImageData(0, 0, s, s).data;
+	    for (let i = 0; i < s * s; i++) {
+	      const isWood = img[i * 4] < 80 && img[i * 4 + 1] < 60;
+	      if (isWood) {
+	        height[i] = 0.9;
+	        rctx.fillStyle = 'rgb(190,190,190)';
+	        rctx.fillRect(i % s, Math.floor(i / s), 1, 1);
+	      } else {
+	        height[i] = 0.25;
+	      }
+	    }
+	  }, [1, 1], 2.2, maxAnisotropy);
+
+	  return { taq, dhajji, asphalt, cobblestone, zincRoof, cedar, pinjraWindow };
 	}
 
 	function createDalWaterMaterial() {
@@ -48430,245 +48585,376 @@ void main() {
 	  { id: 'lal_chowk', name: 'Lal Chowk (Ghanta Ghar)', x: -135, z: 35, color: '#f59e0b' },
 	  { id: 'polo_view', name: 'Polo View & Zero Bridge', x: -20, z: 40, color: '#38bdf8' },
 	  { id: 'boulevard', name: 'Boulevard Ghat', x: 75, z: 25, color: '#22c55e' },
-	  { id: 'dal_lake', name: 'Dal Lake Houseboats', x: 165, z: -20, color: '#06b6d4' },
+	  { id: 'dal_lake', name: 'Dal Lake Houseboats', x: 145, z: -20, color: '#06b6d4' },
 	  { id: 'old_city', name: 'Jamia Masjid (Old City)', x: -120, z: -135, color: '#fb7185' },
 	  { id: 'hazratbal', name: 'Hazratbal Shrine', x: 120, z: -185, color: '#e2e8f0' },
 	  { id: 'shankaracharya', name: 'Shankaracharya Hill', x: 95, z: 145, color: '#a78bfa' }
 	];
 
 	function isWaterArea(x, z) {
-	  // Dal Lake occupies East/North-East basin; Jhelum River runs roughly along z = 75..100 for x < 70
-	  const inDal = x > 86 && z > -240 && z < 110 && (x - 86) + Math.max(0, 50 - (z + 200)) > 12;
-	  const inJhelum = x < 92 && z > 66 && z < 96;
+	  const inDal = x >= 88 && z >= -240 && z <= 110;
+	  const inJhelum = x <= 88 && z >= 67 && z <= 95;
 	  return inDal || inJhelum;
 	}
 
+	function fbmNoise(x, z) {
+	  const s1 = Math.sin(x * 0.014) * Math.cos(z * 0.013);
+	  const s2 = Math.sin(x * 0.031 + 1.4) * Math.cos(z * 0.029 - 0.8) * 0.5;
+	  const s3 = Math.sin(x * 0.067 - 2.1) * Math.cos(z * 0.062 + 1.9) * 0.25;
+	  return (s1 + s2 + s3) / 1.75;
+	}
+
+	function getTerrainElevation(x, z) {
+	  // Carve Dal Lake & Jhelum River basins cleanly below water surface (-0.25m)
+	  if (x >= 87 && z >= -245 && z <= 112) {
+	    // East Zabarwan foothills rise steeply past x > 265
+	    if (x > 265) {
+	      const m = (x - 265) / 170;
+	      const ridge = Math.abs(fbmNoise(x * 0.8, z * 0.8)) * 0.75 + 0.35;
+	      return Math.pow(m, 1.2) * 125 * ridge;
+	    }
+	    return -3.8;
+	  }
+	  if (x < 87 && z >= 66 && z <= 96) {
+	    return -3.5;
+	  }
+
+	  let h = 0;
+	  const dShank = Math.hypot(x - 95, z - 155);
+	  if (dShank < 72) {
+	    h = Math.max(h, Math.pow(1 - dShank / 72, 1.4) * 38 + Math.max(0, fbmNoise(x, z)) * 4);
+	  }
+	  const dHari = Math.hypot(x + 55, z + 165);
+	  if (dHari < 50) {
+	    h = Math.max(h, Math.pow(1 - dHari / 50, 1.4) * 24 + Math.max(0, fbmNoise(x, z)) * 2.5);
+	  }
+	  const zabarwanMask =
+	    Math.max(0, (x - 255) / 175) +
+	    Math.max(0, (-z - 235) / 165) +
+	    Math.max(0, (z - 220) / 185) * 0.65;
+	  if (zabarwanMask > 0) {
+	    const ridge = Math.abs(fbmNoise(x * 0.8, z * 0.8)) * 0.75 + 0.35;
+	    h = Math.max(h, Math.pow(zabarwanMask, 1.25) * 125 * ridge);
+	  }
+	  return h;
+	}
+
 	function getGroundHeightAt(x, z) {
-	  // Zero Bridge deck spans Jhelum River around x in [-30, -10], z in [64, 98]
 	  if (x >= -29 && x <= -11 && z >= 64 && z <= 98) {
 	    const t = Math.sin(((z - 64) / 34) * Math.PI);
 	    return 1.2 + t * 2.1;
 	  }
-	  // Shankaracharya Hill rise in SE
-	  const dxS = x - 95;
-	  const dzS = z - 155;
-	  const distS = Math.hypot(dxS, dzS);
-	  if (distS < 68) {
-	    return Math.max(0, (1 - distS / 68) * 34);
-	  }
-	  // Hari Parbat hill in NW
-	  const dxH = x - (-55);
-	  const dzH = z - (-165);
-	  const distH = Math.hypot(dxH, dzH);
-	  if (distH < 48) {
-	    return Math.max(0, (1 - distH / 48) * 22);
-	  }
-	  if (isWaterArea(x, z)) {
-	    return -0.25;
-	  }
-	  return 0.0;
+	  if (isWaterArea(x, z)) return -0.25;
+	  return getTerrainElevation(x, z);
 	}
 
-	function buildSrinagarWorld(scene) {
-	  const tex = createKashmirTextures();
-	  const colliders = []; // { minX, maxX, minZ, maxZ, maxY }
+	function buildSrinagarWorld(scene, maxAnisotropy = 8) {
+	  const tex = createKashmirTextures(maxAnisotropy);
+	  const colliders = [];
 
-	  const addCollider = (cx, cz, w, d, h = 10) => {
-	    colliders.push({
-	      minX: cx - w / 2,
-	      maxX: cx + w / 2,
-	      minZ: cz - d / 2,
-	      maxZ: cz + d / 2,
-	      maxY: h
-	    });
+	  const addCollider = (cx, cz, w, d, h = 12) => {
+	    colliders.push({ minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2, maxY: h });
 	  };
 
-	  // Materials
-	  const groundMat = new MeshStandardMaterial({ color: 0x6f5938, roughness: 0.92 });
-	  const plazaMat = new MeshStandardMaterial({ map: tex.cobblestone, roughness: 0.85 });
-	  const asphaltMat = new MeshStandardMaterial({ map: tex.asphaltRoad, roughness: 0.72 });
-	  const taqMat = new MeshStandardMaterial({ map: tex.taqWall, roughness: 0.86 });
-	  const dhajjiMat = new MeshStandardMaterial({ map: tex.dhajjiWall, roughness: 0.88 });
-	  const cedarMat = new MeshStandardMaterial({ map: tex.cedarWood, roughness: 0.75 });
-	  const snowRoofMat = new MeshStandardMaterial({ map: tex.zincRoof, color: 0x5c6670, roughness: 0.5, metalness: 0.6 });
-	  const chinarMat = new MeshStandardMaterial({ color: 0xc94a1f, roughness: 0.82 });
-	  const trunkMat = new MeshStandardMaterial({ color: 0x4b382a, roughness: 0.95 });
-	  const marbleMat = new MeshStandardMaterial({ color: 0xf0eee9, roughness: 0.35 });
-	  const lampEmissiveMat = new MeshStandardMaterial({
-	    color: 0xffdf9e,
-	    emissive: 0xffb84d,
-	    emissiveIntensity: 0.6,
-	    roughness: 0.2
+	  const plazaMat = new MeshStandardMaterial({
+	    map: tex.cobblestone.map,
+	    normalMap: tex.cobblestone.normalMap,
+	    roughnessMap: tex.cobblestone.roughnessMap,
+	    roughness: 0.88,
+	    envMapIntensity: 0.85
+	  });
+	  const asphaltMat = new MeshStandardMaterial({
+	    map: tex.asphalt.map,
+	    normalMap: tex.asphalt.normalMap,
+	    roughnessMap: tex.asphalt.roughnessMap,
+	    roughness: 0.9,
+	    envMapIntensity: 0.95
+	  });
+	  const taqMat = new MeshStandardMaterial({
+	    map: tex.taq.map,
+	    normalMap: tex.taq.normalMap,
+	    roughnessMap: tex.taq.roughnessMap,
+	    roughness: 0.92
+	  });
+	  const dhajjiMat = new MeshStandardMaterial({
+	    map: tex.dhajji.map,
+	    normalMap: tex.dhajji.normalMap,
+	    roughnessMap: tex.dhajji.roughnessMap,
+	    roughness: 0.92
+	  });
+	  const cedarMat = new MeshStandardMaterial({
+	    map: tex.cedar.map,
+	    normalMap: tex.cedar.normalMap,
+	    roughnessMap: tex.cedar.roughnessMap,
+	    roughness: 0.86
+	  });
+	  const snowRoofMat = new MeshStandardMaterial({
+	    map: tex.zincRoof.map,
+	    normalMap: tex.zincRoof.normalMap,
+	    roughnessMap: tex.zincRoof.roughnessMap,
+	    metalness: 0.55,
+	    roughness: 0.68,
+	    envMapIntensity: 0.9
 	  });
 	  const windowMat = new MeshStandardMaterial({
-	    map: tex.pinjraWindow,
+	    map: tex.pinjraWindow.map,
+	    normalMap: tex.pinjraWindow.normalMap,
+	    roughnessMap: tex.pinjraWindow.roughnessMap,
 	    emissive: 0xffa73b,
-	    emissiveMap: tex.pinjraWindow,
-	    emissiveIntensity: 0.4,
-	    roughness: 0.4
+	    emissiveMap: tex.pinjraWindow.map,
+	    emissiveIntensity: 0.45,
+	    metalness: 0.15,
+	    roughness: 0.35,
+	    envMapIntensity: 1.25
 	  });
 
-	  // 1. Valley Ground Plane
-	  const ground = new Mesh(new PlaneGeometry(900, 900), groundMat);
-	  ground.rotation.x = -Math.PI / 2;
-	  ground.position.y = -0.05;
-	  ground.receiveShadow = true;
-	  scene.add(ground);
+	  const sidewalkMat = new MeshStandardMaterial({ color: 0x7b8089, roughness: 0.85 });
+	  const chinarMat = new MeshStandardMaterial({ color: 0xd1491d, roughness: 0.85 });
+	  const trunkMat = new MeshStandardMaterial({ color: 0x453224, roughness: 0.95 });
+	  const marbleMat = new MeshStandardMaterial({ color: 0xece8df, roughness: 0.3, envMapIntensity: 0.9 });
+	  const lampEmissiveMat = new MeshStandardMaterial({
+	    color: 0xffe4ad,
+	    emissive: 0xffb84d,
+	    emissiveIntensity: 1.1,
+	    roughness: 0.25
+	  });
 
-	  // 2. Dal Lake & Jhelum River Water Shader Surface
+	  // 1. Displaced FBM Valley & Zabarwan Mountain Amphitheater Terrain
+	  const terrainGeom = new PlaneGeometry(1100, 1100, 128, 128);
+	  terrainGeom.rotateX(-Math.PI / 2);
+	  const posAttr = terrainGeom.attributes.position;
+	  const colors = new Float32Array(posAttr.count * 3);
+
+	  const paintTerrain = (winterMode) => {
+	    for (let i = 0; i < posAttr.count; i++) {
+	      const vx = posAttr.getX(i);
+	      const vz = posAttr.getZ(i);
+	      const vy = getTerrainElevation(vx, vz);
+	      posAttr.setY(i, vy - 0.05);
+
+	      const snowLine = winterMode ? 4 : 44;
+	      let col;
+	      if (vy < -0.5) {
+	        col = new Color(0x1f363d);
+	      } else if (vy > snowLine) {
+	        col = new Color(0xdde7f0);
+	      } else if (vy > 14) {
+	        const t = (vy - 14) / (snowLine - 14);
+	        col = new Color(0x3a4f38).lerp(new Color(0x5a636e), t);
+	      } else {
+	        col = winterMode ? new Color(0xcfdbe6) : new Color(0x4b5c3b);
+	      }
+	      colors[i * 3] = col.r;
+	      colors[i * 3 + 1] = col.g;
+	      colors[i * 3 + 2] = col.b;
+	    }
+	    terrainGeom.setAttribute('color', new BufferAttribute(colors, 3));
+	    terrainGeom.computeVertexNormals();
+	  };
+	  paintTerrain(false);
+
+	  const terrainMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0.02 });
+	  const terrain = new Mesh(terrainGeom, terrainMat);
+	  terrain.receiveShadow = true;
+	  scene.add(terrain);
+
+	  // 2. Dal Lake & Jhelum River
 	  const waterMaterial = createDalWaterMaterial();
-	  const dalWater = new Mesh(new PlaneGeometry(340, 380, 72, 72), waterMaterial);
+	  const dalWater = new Mesh(new PlaneGeometry(240, 360, 56, 56), waterMaterial);
 	  dalWater.rotation.x = -Math.PI / 2;
-	  dalWater.position.set(245, -0.35, -75);
+	  dalWater.position.set(205, -0.25, -65);
 	  scene.add(dalWater);
 
-	  const jhelumWater = new Mesh(new PlaneGeometry(360, 34, 48, 8), waterMaterial);
+	  const jhelumWater = new Mesh(new PlaneGeometry(360, 32, 42, 6), waterMaterial);
 	  jhelumWater.rotation.x = -Math.PI / 2;
-	  jhelumWater.position.set(-88, -0.35, 81);
+	  jhelumWater.position.set(-92, -0.25, 81);
 	  scene.add(jhelumWater);
 
-	  // 3. Zabarwan Mountain Amphitheater (East & North-East Ridge)
-	  const mountainMat = new MeshStandardMaterial({ color: 0x4d5a66, roughness: 0.92, flatShading: true });
-	  const snowPeakMat = new MeshStandardMaterial({ color: 0xdce6f0, roughness: 0.85, flatShading: true });
-	  const peakDefs = [
-	    [340, -240, 120, 110],
-	    [365, -110, 130, 125],
-	    [350, 20, 115, 95],
-	    [310, 145, 110, 88],
-	    [200, 240, 120, 84],
-	    [260, -320, 135, 120],
-	    [90, -340, 130, 95],
-	    [-120, -330, 140, 90]
-	  ];
-	  for (const [px, pz, rad, h] of peakDefs) {
-	    const cone = new Mesh(new ConeGeometry(rad, h, 7), mountainMat);
-	    cone.position.set(px, h / 2 - 4, pz);
-	    cone.rotation.y = px * 0.1;
-	    scene.add(cone);
+	  // Stone Lakefront Promenade Retaining Wall along Boulevard (x=87.5)
+	  const seawall = new Mesh(new BoxGeometry(2.0, 2.2, 340), sidewalkMat);
+	  seawall.position.set(87, -0.3, -65);
+	  seawall.receiveShadow = true;
+	  scene.add(seawall);
 
-	    const cap = new Mesh(new ConeGeometry(rad * 0.44, h * 0.42, 7), snowPeakMat);
-	    cap.position.set(px, h * 0.78 - 4, pz);
-	    cap.rotation.y = px * 0.1;
-	    scene.add(cap);
-	  }
-
-	  // 4. Shankaracharya Hill + Temple Spire
-	  const shankHill = new Mesh(new ConeGeometry(68, 35, 14), groundMat);
-	  shankHill.position.set(95, 17, 155);
-	  shankHill.receiveShadow = true;
-	  scene.add(shankHill);
-
-	  const templeBase = new Mesh(new CylinderGeometry(5, 6.5, 6, 8), marbleMat);
-	  templeBase.position.set(95, 36.5, 155);
+	  // 3. Shankaracharya Temple & Hari Parbat Fort
+	  const templeBase = new Mesh(new CylinderGeometry(5.5, 7, 6.5, 8), marbleMat);
+	  templeBase.position.set(95, getTerrainElevation(95, 155) + 2.8, 155);
 	  templeBase.castShadow = true;
 	  scene.add(templeBase);
-	  const templeSpire = new Mesh(new ConeGeometry(4.5, 7, 8), new MeshStandardMaterial({ color: 0xb88644, roughness: 0.5 }));
-	  templeSpire.position.set(95, 42.5, 155);
+	  const templeSpire = new Mesh(new ConeGeometry(4.8, 7.5, 8), new MeshStandardMaterial({ color: 0xc59247, roughness: 0.42, metalness: 0.25 }));
+	  templeSpire.position.set(95, templeBase.position.y + 6.8, 155);
 	  scene.add(templeSpire);
 
-	  // 5. Hari Parbat Hill & Fort Walls
-	  const hariHill = new Mesh(new ConeGeometry(48, 23, 12), groundMat);
-	  hariHill.position.set(-55, 11, -165);
-	  scene.add(hariHill);
-	  const fortWall = new Mesh(new BoxGeometry(18, 5, 14), taqMat);
-	  fortWall.position.set(-55, 23, -165);
+	  const fortWall = new Mesh(new BoxGeometry(20, 6, 15), taqMat);
+	  fortWall.position.set(-55, getTerrainElevation(-55, -165) + 2.5, -165);
 	  fortWall.castShadow = true;
 	  scene.add(fortWall);
 
-	  // 6. Road Network (Lal Chowk -> Residency -> Polo View -> Boulevard Rd -> Hazratbal)
+	  // 4. Asphalt Roads with Raised Stone Sidewalks & Crosswalks
 	  const addRoad = (x, z, w, l, rotY = 0) => {
-	    const mesh = new Mesh(new PlaneGeometry(w, l), asphaltMat);
-	    mesh.rotation.x = -Math.PI / 2;
-	    mesh.rotation.z = rotY;
-	    mesh.position.set(x, 0.02, z);
-	    mesh.receiveShadow = true;
-	    scene.add(mesh);
+	    const road = new Mesh(new PlaneGeometry(w, l), asphaltMat);
+	    road.rotation.x = -Math.PI / 2;
+	    road.rotation.z = rotY;
+	    road.position.set(x, 0.03, z);
+	    road.receiveShadow = true;
+	    scene.add(road);
+
+	    for (const side of [-1, 1]) {
+	      const curb = new Mesh(new BoxGeometry(2.6, 0.22, l), sidewalkMat);
+	      if (rotY === 0) {
+	        curb.position.set(x + side * (w / 2 + 1.3), 0.11, z);
+	      } else {
+	        curb.rotation.y = rotY;
+	        curb.position.set(x, 0.11, z + side * (w / 2 + 1.3));
+	      }
+	      curb.receiveShadow = true;
+	      scene.add(curb);
+	    }
 	  };
-	  // Main East-West Avenue (Lal Chowk to Boulevard)
 	  addRoad(-35, 35, 14, 240, Math.PI / 2);
-	  // North-South Boulevard along Dal Lake shore
 	  addRoad(75, -75, 14, 240, 0);
-	  // North-South Lal Chowk to Old City
 	  addRoad(-125, -60, 12, 200, 0);
-	  // South link across Zero Bridge to Sonwar
 	  addRoad(-20, 125, 12, 65, 0);
 
+	  const stripeMat = new MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.72 });
+	  for (let i = -5; i <= 5; i += 2) {
+	    const cw1 = new Mesh(new PlaneGeometry(1.1, 3.6), stripeMat);
+	    cw1.rotation.x = -Math.PI / 2;
+	    cw1.position.set(-20 + i, 0.045, 27.5);
+	    scene.add(cw1);
+	    const cw2 = new Mesh(new PlaneGeometry(3.6, 1.1), stripeMat);
+	    cw2.rotation.x = -Math.PI / 2;
+	    cw2.position.set(66.5, 0.045, 35 + i);
+	    scene.add(cw2);
+	  }
+
 	  // Lal Chowk Cobblestone Plaza
-	  const plaza = new Mesh(new PlaneGeometry(54, 54), plazaMat);
+	  const plaza = new Mesh(new PlaneGeometry(58, 58), plazaMat);
 	  plaza.rotation.x = -Math.PI / 2;
-	  plaza.position.set(-135, 0.03, 35);
+	  plaza.position.set(-135, 0.04, 35);
 	  plaza.receiveShadow = true;
 	  scene.add(plaza);
 
-	  // 7. Lal Chowk Ghanta Ghar (Clock Tower)
-	  const ghantaBase = new Mesh(new BoxGeometry(8, 7, 8), taqMat);
-	  ghantaBase.position.set(-135, 3.5, 35);
-	  ghantaBase.castShadow = true;
-	  scene.add(ghantaBase);
-	  const ghantaMid = new Mesh(new BoxGeometry(6, 10, 6), dhajjiMat);
-	  ghantaMid.position.set(-135, 12, 35);
-	  ghantaMid.castShadow = true;
-	  scene.add(ghantaMid);
-	  const ghantaClock = new Mesh(new BoxGeometry(6.3, 3.2, 6.3), lampEmissiveMat);
-	  ghantaClock.position.set(-135, 15.2, 35);
-	  scene.add(ghantaClock);
-	  const ghantaRoof = new Mesh(new ConeGeometry(5.5, 5.5, 4), snowRoofMat);
-	  ghantaRoof.rotation.y = Math.PI / 4;
-	  ghantaRoof.position.set(-135, 19.7, 35);
-	  ghantaRoof.castShadow = true;
-	  scene.add(ghantaRoof);
-	  addCollider(-135, 35, 8.2, 8.2, 22);
+	  // 5. Lal Chowk Ghanta Ghar (Clock Tower)
+	  const ghantaGroup = new Group();
+	  const gBase = new Mesh(new BoxGeometry(8.4, 6.5, 8.4), taqMat);
+	  gBase.position.y = 3.25;
+	  gBase.castShadow = true;
+	  gBase.receiveShadow = true;
+	  ghantaGroup.add(gBase);
 
-	  // 8. Zero Bridge (Timber Kadal arch bridge over Jhelum)
+	  const gBalcony = new Mesh(new BoxGeometry(9.6, 0.7, 9.6), cedarMat);
+	  gBalcony.position.y = 6.7;
+	  gBalcony.castShadow = true;
+	  ghantaGroup.add(gBalcony);
+
+	  const gMid = new Mesh(new BoxGeometry(6.4, 9.5, 6.4), dhajjiMat);
+	  gMid.position.y = 11.6;
+	  gMid.castShadow = true;
+	  ghantaGroup.add(gMid);
+
+	  for (const [cx, cz, ry] of [[0, 3.28, 0], [0, -3.28, Math.PI], [3.28, 0, Math.PI / 2], [-3.28, 0, -Math.PI / 2]]) {
+	    const dial = new Mesh(new CylinderGeometry(1.5, 1.5, 0.18, 20), lampEmissiveMat);
+	    dial.rotation.x = Math.PI / 2;
+	    dial.rotation.z = ry;
+	    dial.position.set(cx, 14.2, cz);
+	    ghantaGroup.add(dial);
+	  }
+
+	  const gEave = new Mesh(new BoxGeometry(7.8, 0.5, 7.8), cedarMat);
+	  gEave.position.y = 16.5;
+	  ghantaGroup.add(gEave);
+
+	  const gRoof = new Mesh(new ConeGeometry(5.8, 6.0, 4), snowRoofMat);
+	  gRoof.rotation.y = Math.PI / 4;
+	  gRoof.position.y = 19.7;
+	  gRoof.castShadow = true;
+	  ghantaGroup.add(gRoof);
+
+	  ghantaGroup.position.set(-135, 0, 35);
+	  scene.add(ghantaGroup);
+	  addCollider(-135, 35, 8.6, 8.6, 23);
+
+	  // 6. Zero Bridge
 	  const bridgeGroup = new Group();
-	  for (let i = 0; i < 11; i++) {
-	    const z = 65 + i * 3.1;
-	    const t = Math.sin((i / 10) * Math.PI);
-	    const plank = new Mesh(new BoxGeometry(16, 0.7, 3.3), cedarMat);
-	    plank.position.set(-20, 1.0 + t * 2.1, z);
+	  for (const pz of [72, 90]) {
+	    const pier = new Mesh(new BoxGeometry(17, 4.5, 3.2), plazaMat);
+	    pier.position.set(-20, 0.5, pz);
+	    pier.castShadow = true;
+	    bridgeGroup.add(pier);
+	  }
+	  for (let i = 0; i < 14; i++) {
+	    const z = 64.5 + i * 2.5;
+	    const t = Math.sin((i / 13) * Math.PI);
+	    const plank = new Mesh(new BoxGeometry(16, 0.65, 2.7), cedarMat);
+	    plank.position.set(-20, 1.05 + t * 2.1, z);
 	    plank.castShadow = true;
 	    plank.receiveShadow = true;
 	    bridgeGroup.add(plank);
-	    // Railings
 	    for (const rx of [-27.6, -12.4]) {
-	      const rail = new Mesh(new BoxGeometry(0.4, 1.3, 3.3), cedarMat);
+	      const rail = new Mesh(new BoxGeometry(0.45, 1.25, 2.7), cedarMat);
 	      rail.position.set(rx, 2.0 + t * 2.1, z);
 	      bridgeGroup.add(rail);
 	    }
 	  }
 	  scene.add(bridgeGroup);
 
-	  // 9. Procedural Kashmiri Buildings (Taq + Dhajji-Dewari + Pitched Zinc Roofs + Pinjrakari Windows)
-	  const addKashmirBuilding = (x, z, w, d, floors, style = 'taq') => {
-	    const h = floors * 3.4;
+	  // 7. Detailed Kashmiri Buildings
+	  const awningColors = [0x991b1b, 0x1e40af, 0x065f46, 0x92400e];
+	  const addKashmirBuilding = (x, z, w, d, floors, style = 'taq', idx = 0) => {
+	    const h = floors * 3.5;
 	    const wallMat = style === 'taq' ? taqMat : dhajjiMat;
+	    const g = new Group();
+
 	    const body = new Mesh(new BoxGeometry(w, h, d), wallMat);
-	    body.position.set(x, h / 2, z);
+	    body.position.y = h / 2;
 	    body.castShadow = true;
 	    body.receiveShadow = true;
-	    scene.add(body);
+	    g.add(body);
 
-	    // Pitched Kashmiri roof
-	    const roofH = Math.min(w, d) * 0.36;
-	    const roof = new Mesh(new ConeGeometry(Math.max(w, d) * 0.74, roofH, 4), snowRoofMat);
-	    roof.rotation.y = Math.PI / 4;
-	    roof.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d));
-	    roof.position.set(x, h + roofH / 2, z);
-	    roof.castShadow = true;
-	    scene.add(roof);
+	    const awning = new Mesh(
+	      new BoxGeometry(w * 0.85, 0.35, d + 1.8),
+	      new MeshStandardMaterial({ color: awningColors[idx % awningColors.length], roughness: 0.75 })
+	    );
+	    awning.position.y = 3.2;
+	    awning.castShadow = true;
+	    g.add(awning);
 
-	    // Glowing Pinjrakari window strip on front/back
-	    for (let fl = 0; fl < floors; fl++) {
-	      const wy = 1.9 + fl * 3.4;
-	      const winBand = new Mesh(new BoxGeometry(w * 0.72, 1.3, d + 0.14), windowMat);
-	      winBand.position.set(x, wy, z);
-	      scene.add(winBand);
+	    for (let fl = 1; fl < floors; fl++) {
+	      const wy = 1.9 + fl * 3.5;
+	      const winBand = new Mesh(new BoxGeometry(w * 0.74, 1.45, d + 0.18), windowMat);
+	      winBand.position.y = wy;
+	      g.add(winBand);
+	      const winBandSide = new Mesh(new BoxGeometry(w + 0.18, 1.45, d * 0.65), windowMat);
+	      winBandSide.position.y = wy;
+	      g.add(winBandSide);
+
+	      if (fl === 1) {
+	        const dub = new Mesh(new BoxGeometry(w * 0.5, 0.45, d + 1.2), cedarMat);
+	        dub.position.y = wy - 0.85;
+	        dub.castShadow = true;
+	        g.add(dub);
+	      }
 	    }
 
+	    const eaves = new Mesh(new BoxGeometry(w + 1.4, 0.45, d + 1.4), cedarMat);
+	    eaves.position.y = h + 0.2;
+	    eaves.castShadow = true;
+	    g.add(eaves);
+
+	    const roofH = Math.min(w, d) * 0.38;
+	    const roof = new Mesh(new ConeGeometry(Math.max(w, d) * 0.78, roofH, 4), snowRoofMat);
+	    roof.rotation.y = Math.PI / 4;
+	    roof.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d));
+	    roof.position.y = h + 0.4 + roofH / 2;
+	    roof.castShadow = true;
+	    g.add(roof);
+
+	    g.position.set(x, 0, z);
+	    scene.add(g);
 	    addCollider(x, z, w, d, h + roofH);
 	  };
 
-	  // Lal Chowk & Residency Road blocks
 	  const cityBlocks = [
 	    [-162, 12, 16, 14, 4, 'taq'],
 	    [-162, 58, 18, 14, 3, 'dhajji'],
@@ -48679,12 +48965,10 @@ void main() {
 	    [-6, 15, 14, 12, 3, 'dhajji'],
 	    [25, 15, 18, 12, 3, 'taq'],
 	    [52, 14, 14, 12, 4, 'dhajji'],
-	    // Boulevard west-side heritage hotels
 	    [52, -25, 15, 22, 4, 'dhajji'],
 	    [52, -65, 16, 20, 3, 'taq'],
 	    [52, -108, 15, 22, 4, 'dhajji'],
 	    [52, -150, 16, 20, 3, 'taq'],
-	    // Old City Shehr-e-Khaas narrow street grid
 	    [-148, -35, 14, 14, 3, 'taq'],
 	    [-148, -68, 14, 16, 4, 'dhajji'],
 	    [-148, -102, 15, 14, 3, 'taq'],
@@ -48692,106 +48976,85 @@ void main() {
 	    [-102, -72, 14, 15, 4, 'taq'],
 	    [-102, -104, 14, 14, 3, 'taq']
 	  ];
-	  for (const b of cityBlocks) {
-	    addKashmirBuilding(...b);
-	  }
+	  cityBlocks.forEach((b, idx) => addKashmirBuilding(...b, idx));
 
-	  // 10. Jamia Masjid Courtyard (Old City)
-	  const jamiaBase = new Mesh(new BoxGeometry(34, 4.5, 34), taqMat);
-	  jamiaBase.position.set(-125, 2.25, -142);
+	  // 8. Jamia Masjid & Hazratbal Shrine
+	  const jamiaBase = new Mesh(new BoxGeometry(34, 5, 34), taqMat);
+	  jamiaBase.position.set(-125, 2.5, -142);
 	  jamiaBase.castShadow = true;
 	  scene.add(jamiaBase);
-	  const jamiaSpire = new Mesh(new ConeGeometry(8, 11, 4), snowRoofMat);
+	  const jamiaSpire = new Mesh(new ConeGeometry(8.5, 11, 4), snowRoofMat);
 	  jamiaSpire.rotation.y = Math.PI / 4;
-	  jamiaSpire.position.set(-125, 10, -142);
+	  jamiaSpire.position.set(-125, 10.5, -142);
 	  jamiaSpire.castShadow = true;
 	  scene.add(jamiaSpire);
-	  addCollider(-125, -142, 34, 34, 15);
+	  addCollider(-125, -142, 34, 34, 16);
 
-	  // 11. Hazratbal Shrine (White Marble Dome + Minaret)
 	  const hazBase = new Mesh(new BoxGeometry(24, 9, 22), marbleMat);
 	  hazBase.position.set(118, 4.5, -185);
 	  hazBase.castShadow = true;
 	  scene.add(hazBase);
-	  const hazDome = new Mesh(new SphereGeometry(7.2, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), marbleMat);
+	  const hazDome = new Mesh(new SphereGeometry(7.4, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), marbleMat);
 	  hazDome.position.set(118, 9, -185);
 	  hazDome.castShadow = true;
 	  scene.add(hazDome);
-	  const hazMinaret = new Mesh(new CylinderGeometry(1.4, 1.8, 20, 12), marbleMat);
-	  hazMinaret.position.set(132, 10, -177);
+	  const hazMinaret = new Mesh(new CylinderGeometry(1.4, 1.8, 22, 14), marbleMat);
+	  hazMinaret.position.set(132, 11, -177);
 	  hazMinaret.castShadow = true;
 	  scene.add(hazMinaret);
-	  addCollider(118, -185, 24, 22, 16);
+	  addCollider(118, -185, 24, 22, 18);
 
-	  // 12. Dal Lake Houseboat Row + Ghats + Floating Gardens (Rad)
+	  // 9. Dal Lake Ornate Houseboats & Boulevard Ghat Pier
 	  const addHouseboat = (x, z, rotY = 0) => {
 	    const hb = new Group();
-	    const hull = new Mesh(new BoxGeometry(22, 2.2, 5.2), cedarMat);
-	    hull.position.y = 1.0;
+	    const hull = new Mesh(new BoxGeometry(22, 2.0, 5.2), cedarMat);
+	    hull.position.y = 0.9;
 	    hull.castShadow = true;
 	    hb.add(hull);
-
-	    const cabin = new Mesh(new BoxGeometry(16, 2.6, 4.4), dhajjiMat);
+	    const cabin = new Mesh(new BoxGeometry(16, 2.7, 4.4), dhajjiMat);
 	    cabin.position.set(-1, 3.2, 0);
 	    cabin.castShadow = true;
 	    hb.add(cabin);
-
-	    const cabinWin = new Mesh(new BoxGeometry(13, 1.1, 4.55), windowMat);
+	    const cabinWin = new Mesh(new BoxGeometry(13.2, 1.15, 4.55), windowMat);
 	    cabinWin.position.set(-1, 3.3, 0);
 	    hb.add(cabinWin);
-
-	    const roof = new Mesh(new BoxGeometry(17.5, 0.4, 4.9), snowRoofMat);
-	    roof.position.set(-1, 4.7, 0);
+	    const roof = new Mesh(new BoxGeometry(17.8, 0.45, 5.0), snowRoofMat);
+	    roof.position.set(-1, 4.75, 0);
 	    hb.add(roof);
-
-	    const lantern = new Mesh(new SphereGeometry(0.38, 8, 8), lampEmissiveMat);
-	    lantern.position.set(9.2, 3.4, 0);
+	    const veranda = new Mesh(new BoxGeometry(4.2, 0.25, 4.8), cedarMat);
+	    veranda.position.set(8.8, 2.0, 0);
+	    hb.add(veranda);
+	    const lantern = new Mesh(new SphereGeometry(0.36, 10, 10), lampEmissiveMat);
+	    lantern.position.set(9.8, 3.5, 0);
 	    hb.add(lantern);
 
 	    hb.position.set(x, -0.35, z);
 	    hb.rotation.y = rotY;
 	    scene.add(hb);
 	  };
-
 	  for (const [hx, hz, rot] of [
-	    [122, -10, 0.1],
-	    [124, -26, 0.05],
-	    [123, -44, -0.08],
-	    [152, -55, 0.25],
-	    [164, -85, -0.15],
-	    [146, -120, 0.18],
-	    [172, 18, -0.12]
+	    [126, -10, 0.1], [128, -26, 0.05], [127, -44, -0.08],
+	    [154, -55, 0.25], [166, -85, -0.15], [148, -120, 0.18], [174, 18, -0.12]
 	  ]) {
 	    addHouseboat(hx, hz, rot);
 	  }
 
-	  // Boulevard Timber Ghat Pier
 	  const ghat = new Mesh(new BoxGeometry(16, 0.7, 8), cedarMat);
-	  ghat.position.set(88, 0.2, 25);
+	  ghat.position.set(90, 0.2, 25);
 	  ghat.receiveShadow = true;
 	  scene.add(ghat);
 
-	  // Floating Rad gardens (lily patches)
-	  const radMat = new MeshStandardMaterial({ color: 0x3b6e38, roughness: 0.9 });
-	  for (const [rx, rz] of [[140, 12], [185, -35], [135, -80], [180, -135]]) {
-	    const rad = new Mesh(new CylinderGeometry(6.5, 7, 0.35, 9), radMat);
-	    rad.position.set(rx, -0.15, rz);
-	    scene.add(rad);
-	  }
-
-	  // 13. Chinar Trees & Streetlamps along Boulevard & Polo View
+	  // 10. Multi-cluster Chinar Trees (clear gap at Boulevard Ghat z in [14, 36]) & Streetlamps
 	  const addChinarTree = (x, z, scale = 1.0) => {
 	    const tree = new Group();
-	    const trunk = new Mesh(new CylinderGeometry(0.45 * scale, 0.75 * scale, 4.5 * scale, 7), trunkMat);
-	    trunk.position.y = 2.25 * scale;
+	    const trunk = new Mesh(new CylinderGeometry(0.42 * scale, 0.78 * scale, 5.0 * scale, 8), trunkMat);
+	    trunk.position.y = 2.5 * scale;
 	    trunk.castShadow = true;
 	    tree.add(trunk);
 	    for (const [cx, cy, cz, r] of [
-	      [0, 6.2, 0, 3.6],
-	      [-1.8, 5.2, 1.2, 2.5],
-	      [1.7, 5.4, -1.1, 2.6]
+	      [0, 6.8, 0, 3.2], [-2.1, 5.6, 1.4, 2.3], [2.0, 5.8, -1.2, 2.4], [0.8, 6.1, 2.1, 2.1], [-1.3, 6.3, -1.8, 2.2]
 	    ]) {
-	      const crown = new Mesh(new DodecahedronGeometry(r * scale, 1), chinarMat);
+	      const crown = new Mesh(new IcosahedronGeometry(r * scale, 1), chinarMat);
 	      crown.position.set(cx * scale, cy * scale, cz * scale);
 	      crown.castShadow = true;
 	      tree.add(crown);
@@ -48799,97 +49062,801 @@ void main() {
 	    tree.position.set(x, getGroundHeightAt(x, z), z);
 	    scene.add(tree);
 	  };
-
 	  for (let z = -170; z <= 30; z += 24) {
-	    addChinarTree(83, z, 1.05);
-	    if (z % 48 === 0) addChinarTree(66, z, 0.95);
+	    if (z < 12 || z > 38) addChinarTree(84, z, 1.08);
+	    if (z % 48 === 0) addChinarTree(65, z, 0.95);
 	  }
-	  for (let x = -110; x <= 60; x += 28) {
-	    addChinarTree(x, 26, 0.9);
-	  }
+	  for (let x = -110; x <= 60; x += 28) addChinarTree(x, 26, 0.92);
 
-	  // Streetlamps
-	  const poleMat = new MeshStandardMaterial({ color: 0x22262b, metalness: 0.7, roughness: 0.4 });
+	  const poleMat = new MeshStandardMaterial({ color: 0x1e242b, metalness: 0.8, roughness: 0.35 });
 	  const addLamp = (x, z) => {
-	    const pole = new Mesh(new CylinderGeometry(0.12, 0.16, 5.2, 6), poleMat);
-	    pole.position.set(x, 2.6, z);
+	    const pole = new Mesh(new CylinderGeometry(0.11, 0.16, 5.6, 8), poleMat);
+	    pole.position.set(x, 2.8, z);
+	    pole.castShadow = true;
 	    scene.add(pole);
-	    const bulb = new Mesh(new SphereGeometry(0.32, 8, 8), lampEmissiveMat);
-	    bulb.position.set(x, 5.3, z);
+	    const arm = new Mesh(new BoxGeometry(1.1, 0.12, 0.12), poleMat);
+	    arm.position.set(x + 0.45, 5.5, z);
+	    scene.add(arm);
+	    const bulb = new Mesh(new SphereGeometry(0.32, 10, 10), lampEmissiveMat);
+	    bulb.position.set(x + 0.9, 5.4, z);
 	    scene.add(bulb);
 	  };
-	  for (let z = -160; z <= 30; z += 30) addLamp(68, z);
-	  for (let x = -140; x <= 60; x += 32) addLamp(x, 42);
+	  for (let z = -160; z <= 30; z += 28) addLamp(66.5, z);
+	  for (let x = -140; x <= 60; x += 30) addLamp(x, 43.5);
 
 	  return {
 	    waterMaterial,
 	    colliders,
 	    worldRefs: {
-	      groundMat,
 	      chinarMat,
 	      snowRoofMat,
 	      lampEmissiveMat,
-	      windowMat
+	      windowMat,
+	      updateTerrainSnow: paintTerrain
 	    }
 	  };
 	}
 
+	// The cloud noise is baked into a texture of NOISE_SIZE texels that tiles over NOISE_CELLS noise cells.
+	const NOISE_SIZE = 512;
+	const NOISE_CELLS = 32;
+
+	const _viewport = /*@__PURE__*/ new Vector4();
+
+	// warns when the deprecated uniform is set, reads stay silent for the renderer
+	function deprecateValue( uniform, message ) {
+
+		let value = uniform.value;
+
+		Object.defineProperty( uniform, 'value', {
+			get: () => value,
+			set: ( newValue ) => {
+
+				warnOnce( message );
+				value = newValue;
+
+			}
+		} );
+
+	}
+
+	/**
+	 * Represents a skydome for scene backgrounds. Based on [A Practical Analytic Model for Daylight](https://www.researchgate.net/publication/220720443_A_Practical_Analytic_Model_for_Daylight)
+	 * aka The Preetham Model, the de facto standard for analytical skydomes.
+	 *
+	 * Note that this class can only be used with {@link WebGLRenderer}.
+	 * When using {@link WebGPURenderer}, use {@link SkyMesh}.
+	 *
+	 * More references:
+	 *
+	 * - {@link http://simonwallner.at/project/atmospheric-scattering/}
+	 * - {@link http://blenderartists.org/forum/showthread.php?245954-preethams-sky-impementation-HDR}
+	 *
+	 *
+	 * ```js
+	 * const sky = new Sky();
+	 * sky.scale.setScalar( 10000 );
+	 * scene.add( sky );
+	 * ```
+	 *
+	 * It can be useful to hide the sun disc when generating an environment map to avoid artifacts
+	 *
+	 * ```js
+	 * // disable before rendering environment map
+	 * sky.material.uniforms.showSunDisc.value = false;
+	 * // ...
+	 * // re-enable before scene sky box rendering
+	 * sky.material.uniforms.showSunDisc.value = true;
+	 * ```
+	 *
+	 * @augments Mesh
+	 * @three_import import { Sky } from 'three/addons/objects/Sky.js';
+	 */
+	class Sky extends Mesh {
+
+		/**
+		 * Constructs a new skydome.
+		 */
+		constructor() {
+
+			const shader = Sky.SkyShader;
+
+			const material = new ShaderMaterial( {
+				name: shader.name,
+				uniforms: UniformsUtils.clone( shader.uniforms ),
+				vertexShader: shader.vertexShader,
+				fragmentShader: shader.fragmentShader,
+				side: BackSide,
+				depthWrite: false
+			} );
+
+			super( new BoxGeometry( 1, 1, 1 ), material );
+
+			deprecateValue( material.uniforms.turbidity, 'Sky: "turbidity" has been deprecated. Multiply "mieCoefficient" by turbidity / 2 instead.' ); // @deprecated r188
+
+			/**
+			 * This flag can be used for type testing.
+			 *
+			 * @type {boolean}
+			 * @readonly
+			 * @default true
+			 */
+			this.isSky = true;
+
+			// The clouds read their gradient noise from a tiling, mipmapped texture. It is
+			// rendered once on the GPU, the first time the sky is drawn.
+
+			/**
+			 * The render target holding the baked cloud noise.
+			 *
+			 * @private
+			 * @type {WebGLRenderTarget}
+			 */
+			this._noiseTarget = new WebGLRenderTarget( NOISE_SIZE, NOISE_SIZE, {
+				type: HalfFloatType,
+				format: RedFormat,
+				depthBuffer: false,
+				generateMipmaps: true,
+				minFilter: LinearMipmapLinearFilter,
+				magFilter: LinearFilter,
+				wrapS: RepeatWrapping,
+				wrapT: RepeatWrapping
+			} );
+
+			const noiseGeometry = new BufferGeometry();
+			noiseGeometry.setAttribute( 'position', new Float32BufferAttribute( [ -1, 3, 0, -1, -1, 0, 3, -1, 0 ], 3 ) );
+			noiseGeometry.setAttribute( 'uv', new Float32BufferAttribute( [ 0, 2, 0, 0, 2, 0 ], 2 ) );
+
+			/**
+			 * The full-screen triangle that renders the cloud noise.
+			 *
+			 * @private
+			 * @type {Mesh}
+			 */
+			this._noiseMesh = new Mesh( noiseGeometry, new ShaderMaterial( {
+				name: NoiseShader.name,
+				vertexShader: NoiseShader.vertexShader,
+				fragmentShader: NoiseShader.fragmentShader,
+				depthTest: false,
+				depthWrite: false
+			} ) );
+			this._noiseMesh.frustumCulled = false;
+
+			const noiseCamera = new OrthographicCamera( -1, 1, 1, -1, 0, 1 );
+			const noiseTarget = this._noiseTarget;
+			const noiseMesh = this._noiseMesh;
+			let noiseNeedsUpdate = true;
+
+			material.uniforms.noiseMap.value = noiseTarget.texture;
+
+			material.onBeforeRender = function ( renderer, scene, camera ) {
+
+				if ( noiseNeedsUpdate === true ) {
+
+					noiseNeedsUpdate = false;
+					renderNoise( renderer, camera );
+
+				}
+
+				// the angle covered by one pixel at the centre of the view, and the view direction,
+				// to pick the mipmap level of the cloud noise
+
+				renderer.getCurrentViewport( _viewport );
+
+				material.uniforms.pixelAngle.value = 2 / ( camera.projectionMatrix.elements[ 5 ] * _viewport.w );
+				material.uniforms.cameraDirection.value.setFromMatrixColumn( camera.matrixWorld, 2 ).negate();
+
+			};
+
+			function renderNoise( renderer, camera ) {
+
+				const currentRenderTarget = renderer.getRenderTarget();
+				const currentActiveCubeFace = renderer.getActiveCubeFace();
+				const currentActiveMipmapLevel = renderer.getActiveMipmapLevel();
+				const currentXrEnabled = renderer.xr.enabled;
+				const currentShadowAutoUpdate = renderer.shadowMap.autoUpdate;
+
+				renderer.xr.enabled = false;
+				renderer.shadowMap.autoUpdate = false;
+
+				renderer.setRenderTarget( noiseTarget );
+				renderer.render( noiseMesh, noiseCamera );
+
+				renderer.xr.enabled = currentXrEnabled;
+				renderer.shadowMap.autoUpdate = currentShadowAutoUpdate;
+
+				renderer.setRenderTarget( currentRenderTarget, currentActiveCubeFace, currentActiveMipmapLevel );
+
+				// restore the viewport of the camera being rendered, e.g. for array cameras
+
+				const viewport = camera.viewport;
+
+				if ( viewport !== undefined ) renderer.state.viewport( viewport );
+
+			}
+
+		}
+
+		/**
+		 * Frees the GPU-related resources allocated by this instance. Call this
+		 * method whenever the sky is no longer used in your app.
+		 */
+		dispose() {
+
+			super.dispose();
+
+			this.geometry.dispose();
+			this.material.dispose();
+
+			this._noiseTarget.dispose();
+			this._noiseMesh.geometry.dispose();
+			this._noiseMesh.material.dispose();
+
+		}
+
+	}
+
+	// Renders tiling gradient noise into the cloud noise texture.
+	const NoiseShader = {
+
+		name: 'SkyNoiseShader',
+
+		vertexShader: /* glsl */`
+		varying vec2 vUv;
+
+		void main() {
+
+			vUv = uv;
+			gl_Position = vec4( position.xy, 0.0, 1.0 );
+
+		}`,
+
+		fragmentShader: /* glsl */`
+		varying vec2 vUv;
+
+		const float NOISE_CELLS = ${ NOISE_CELLS }.0;
+
+		// gradient at a lattice corner, wrapped so the texture tiles; sinless hash so every GPU produces the same clouds
+		vec2 gradient( vec2 i ) {
+			vec3 p = fract( mod( i, NOISE_CELLS ).xyx * vec3( 0.1031, 0.1030, 0.0973 ) );
+			p += dot( p, p.yzx + 33.33 );
+			return fract( ( p.xx + p.yz ) * p.zy ) * 2.0 - 1.0;
+		}
+
+		// 2D gradient noise: isotropic lobes like Perlin at value-noise cost
+		float noise( vec2 p ) {
+			vec2 i = floor( p );
+			vec2 f = fract( p );
+			vec2 u = f * f * f * ( f * ( f * 6.0 - 15.0 ) + 10.0 ); // quintic fade
+			float a = dot( gradient( i ), f );
+			float b = dot( gradient( i + vec2( 1.0, 0.0 ) ), f - vec2( 1.0, 0.0 ) );
+			float c = dot( gradient( i + vec2( 0.0, 1.0 ) ), f - vec2( 0.0, 1.0 ) );
+			float d = dot( gradient( i + vec2( 1.0, 1.0 ) ), f - vec2( 1.0, 1.0 ) );
+			return mix( mix( a, b, u.x ), mix( c, d, u.x ), u.y ) * 1.6; // ~[-1,1]
+		}
+
+		void main() {
+
+			gl_FragColor = vec4( noise( vUv * NOISE_CELLS ), 0.0, 0.0, 1.0 );
+
+		}`
+
+	};
+
+	Sky.SkyShader = {
+
+		name: 'SkyShader',
+
+		uniforms: {
+			'turbidity': { value: 2 },
+			'rayleigh': { value: 1 },
+			'mieCoefficient': { value: 0.005 },
+			'mieDirectionalG': { value: 0.8 },
+			'mieDirectionalGSpread': { value: 0 },
+			'mieColor': { value: new Color( 0.451084, 0.681483, 1.0 ) },
+			'mieAlbedo': { value: new Color( 1, 1, 1 ) },
+			'absorptionScale': { value: 1 },
+			'absorptionColor': { value: new Color( 0.3125, 1.0, 0.04375 ) },
+			'sunPosition': { value: new Vector3() },
+			'sunSize': { value: 1 },
+			'cloudScale': { value: 0.0002 },
+			'cloudSpeed': { value: 0.00002 },
+			'cloudCoverage': { value: 0.4 },
+			'cloudDensity': { value: 0.4 },
+			'cloudElevation': { value: 0.5 },
+			'showSunDisc': { value: 1 },
+			'time': { value: 0.0 },
+			'noiseMap': { value: null },
+			'pixelAngle': { value: 0.001 },
+			'cameraDirection': { value: new Vector3( 0, 0, -1 ) }
+		},
+
+		vertexShader: /* glsl */`
+		uniform vec3 sunPosition;
+		uniform float rayleigh;
+		uniform float turbidity;
+		uniform float mieCoefficient;
+		uniform vec3 mieColor;
+		uniform vec3 mieAlbedo;
+		uniform float absorptionScale;
+		uniform vec3 absorptionColor;
+
+		varying vec3 vWorldPosition;
+		varying vec3 vSunDirection;
+		varying vec3 vBetaR;
+		varying vec3 vBetaM;
+		varying vec3 vBetaMExt;
+		varying vec3 vSunE;
+		varying vec3 vSunFex;
+
+		// constants for atmospheric scattering
+		const float pi = 3.141592653589793238462643383279502884197169;
+
+		// wavelength of used primaries, according to preetham
+		const vec3 lambda = vec3( 680E-9, 550E-9, 450E-9 );
+		// this pre-calculation replaces older TotalRayleigh(vec3 lambda) function:
+		// (8.0 * pow(pi, 3.0) * pow(pow(n, 2.0) - 1.0, 2.0) * (6.0 + 3.0 * pn)) / (3.0 * N * pow(lambda, vec3(4.0)) * (6.0 - 7.0 * pn))
+		const vec3 totalRayleigh = vec3( 5.804542996261093E-6, 1.3562911419845635E-5, 3.0265902468824876E-5 );
+
+		// mie stuff
+		// K coefficient for the primaries
+		const float v = 4.0;
+		const vec3 K = vec3( 0.686, 0.678, 0.666 );
+		// MieConst = pi * pow( ( 2.0 * pi ) / lambda, vec3( v - 2.0 ) ) * K
+		const float MieConst = 4.0790479543861094E14;
+
+		// earth shadow hack
+		// cutoffAngle = pi / 1.95;
+		const float cutoffAngle = 1.6110731556870734;
+		const float steepness = 1.5;
+		const float EE = 1000.0;
+		const float ozoneExtinction = 0.016;
+
+		float sunIntensity( float zenithAngleCos ) {
+			zenithAngleCos = clamp( zenithAngleCos, -1.0, 1.0 );
+			return EE * max( 0.0, 1.0 - exp( -( ( cutoffAngle - acos( zenithAngleCos ) ) / steepness ) ) );
+		}
+
+		float totalMie( float T ) {
+			float c = ( 0.2 * T ) * 10E-18;
+			return 0.434 * c * MieConst;
+		}
+
+		void main() {
+
+			vec4 worldPosition = modelMatrix * vec4( position, 1.0 );
+			vWorldPosition = worldPosition.xyz;
+
+			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+			#ifdef USE_REVERSED_DEPTH_BUFFER
+
+				gl_Position.z = 0.0; // set z to camera.far
+
+			#else
+
+				gl_Position.z = gl_Position.w; // set z to camera.far
+
+			#endif
+
+			vSunDirection = normalize( sunPosition );
+
+			// stratospheric ozone (Chappuis band) absorption along incoming sun path
+			float sunCos = max( 0.0, vSunDirection.y );
+			float sunOzoneAirMass = 1.0 / sqrt( sunCos * sunCos + 0.004 );
+			vSunE = sunIntensity( vSunDirection.y ) * exp( -( absorptionScale * ozoneExtinction ) * absorptionColor * sunOzoneAirMass );
+
+			float sunfade = 1.0 - clamp( 1.0 - exp( vSunDirection.y ), 0.0, 1.0 );
+
+			float rayleighCoefficient = max( 0.0, rayleigh - ( 1.0 - sunfade ) );
+
+			// extinction (absorption + out scattering)
+			// rayleigh coefficients
+			vBetaR = totalRayleigh * rayleighCoefficient;
+
+			// mie coefficients, the aerosols scatter mieAlbedo of the light they extinguish
+			vBetaMExt = totalMie( turbidity ) * mieCoefficient * mieColor;
+			vBetaM = vBetaMExt * mieAlbedo;
+
+			// sun-path transmittance through lower troposphere to cloud altitude (~2km)
+			float sunCloudCos = max( 0.0, vSunDirection.y + 0.03 );
+			float sunCloudAirMass = 2.0 / ( sunCloudCos + sqrt( sunCloudCos * sunCloudCos + 0.012 ) );
+			vSunFex = exp( -( ( vBetaR * 4600.0 + vBetaMExt * 190.0 ) * sunCloudAirMass ) );
+
+		}`,
+
+		fragmentShader: /* glsl */`
+		varying vec3 vWorldPosition;
+		varying vec3 vSunDirection;
+		varying vec3 vBetaR;
+		varying vec3 vBetaM;
+		varying vec3 vBetaMExt;
+		varying vec3 vSunE;
+		varying vec3 vSunFex;
+
+		uniform float mieDirectionalG;
+		uniform float mieDirectionalGSpread;
+		uniform float sunSize;
+		uniform float cloudScale;
+		uniform float cloudSpeed;
+		uniform float cloudCoverage;
+		uniform float cloudDensity;
+		uniform float cloudElevation;
+		uniform float showSunDisc;
+		uniform float time;
+		uniform sampler2D noiseMap;
+		uniform float pixelAngle;
+		uniform vec3 cameraDirection;
+
+		const float NOISE_SIZE = ${ NOISE_SIZE }.0;
+		const float NOISE_CELLS = ${ NOISE_CELLS }.0;
+		const float OCTAVE_LEVEL = 1.0566; // log2( 2.08 ), the mipmap step between noise octaves
+
+		// gradient noise baked into a tiling texture; level picks the mipmap that fits the pixel footprint
+		float noise( vec2 p, float level ) {
+			return textureLod( noiseMap, p / NOISE_CELLS, level ).r;
+		}
+
+		// Fast scalar value noise for low-frequency macro weather modulation
+		float hash( vec2 i ) {
+			vec3 p = fract( vec3( i.xyx ) * 0.1031 );
+			p += dot( p, p.yzx + 33.33 );
+			return fract( ( p.x + p.y ) * p.z );
+		}
+
+		float vnoise( vec2 p ) {
+			vec2 i = floor( p );
+			vec2 f = fract( p );
+			vec2 u = f * f * ( 3.0 - 2.0 * f );
+			return mix(
+				mix( hash( i ), hash( i + vec2( 1.0, 0.0 ) ), u.x ),
+				mix( hash( i + vec2( 0.0, 1.0 ) ), hash( i + vec2( 1.0, 1.0 ) ), u.x ),
+				u.y
+			) * 2.0 - 1.0;
+		}
+
+		// Advance one rotated FBM octave (3-4-5 Pythagorean rotation avoids grid alignment)
+		vec2 nextOctave( vec2 p, float drift ) {
+			return vec2( p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6 ) * 2.08 + drift;
+		}
+
+		// 2-octave turret field for directional sun self-shadowing
+		float cloudShadow( vec2 uv, float drift, float level ) {
+			vec2 p = uv * 600.0;
+			float base = 0.58 * noise( p, level );
+			p = nextOctave( p, drift );
+			base += 0.32 * noise( p, level + OCTAVE_LEVEL );
+			return base * 0.72 + 0.5;
+		}
+
+		// optical length at zenith for molecules
+		const float rayleighZenithLength = 8.4E3;
+		const float mieZenithLength = 1.25E3;
+		// angular radius of the sun disc in radians
+		const float sunAngularRadius = 0.009308389071322325;
+
+		// 3.0 / ( 16.0 * pi )
+		const float THREE_OVER_SIXTEENPI = 0.05968310365946075;
+		// 1.0 / ( 4.0 * pi )
+		const float ONE_OVER_FOURPI = 0.07957747154594767;
+
+		float rayleighPhase( float cosTheta ) {
+			return THREE_OVER_SIXTEENPI * ( 1.0 + cosTheta * cosTheta );
+		}
+
+		vec3 hgPhase( float cosTheta, vec3 g ) {
+			vec3 g2 = g * g;
+			vec3 invSqrt = inversesqrt( max( vec3( 1e-4 ), 1.0 - 2.0 * g * cosTheta + g2 ) );
+			return ONE_OVER_FOURPI * ( 1.0 - g2 ) * ( invSqrt * invSqrt * invSqrt );
+		}
+
+		void main() {
+
+			vec3 direction = normalize( vWorldPosition - cameraPosition );
+
+			// optical length (rational Kasten-Young air mass fit, <0.06% error on [0, 1])
+			float cosZenith = max( 0.0, direction.y );
+			float inverse = 1.0 / ( cosZenith + 0.02739 / ( 1.0 + cosZenith * ( 18.6 + 26.0 * cosZenith ) ) );
+			float sR = rayleighZenithLength * inverse;
+			float sM = mieZenithLength * inverse;
+
+			// combined extinction factor
+			vec3 Fex = exp( -( vBetaR * sR + vBetaMExt * sM ) );
+
+			// in scattering
+			float cosTheta = dot( direction, vSunDirection );
+			float horizonMask = smoothstep( -0.15, 0.0, direction.y );
+
+			float rPhase = rayleighPhase( ( cosTheta * horizonMask ) * 0.5 + 0.5 );
+			vec3 betaRTheta = vBetaR * rPhase;
+
+			// shorter wavelengths can scatter more strongly forward
+			vec3 g = clamp( mieDirectionalG + mieDirectionalGSpread * vec3( -1.0, 0.0, 1.0 ), -0.99, 0.99 );
+			vec3 mPhase = hgPhase( cosTheta, g ) * smoothstep( -0.06, 0.0, direction.y );
+			vec3 betaMTheta = vBetaM * mPhase;
+
+			vec3 betaScatOverExt = ( betaRTheta + betaMTheta ) / ( vBetaR + vBetaMExt );
+			vec3 LinBase = max( vec3( 0.0 ), vSunE * betaScatOverExt * ( 1.0 - Fex ) );
+			vec3 Lin = LinBase * sqrt( LinBase );
+			float sunHorizon = clamp( 1.0 - vSunDirection.y, 0.0, 1.0 );
+			float sunHorizon2 = sunHorizon * sunHorizon;
+			Lin *= mix( vec3( 1.0 ), sqrt( max( vec3( 0.0 ), vSunE * betaScatOverExt * Fex ) ), sunHorizon2 * sunHorizon2 * sunHorizon );
+
+			// nightsky
+			vec3 L0 = vec3( 0.1 ) * Fex;
+
+			// composition + solar disc with photospheric limb darkening: a linear law per channel
+			// ( u ~ 0.54, 0.62, 0.73 ), normalized so the disc keeps its average color
+			// small angles: 1 - cos( x ) = x * x / 2
+			float sunRadius = sunAngularRadius * sunSize;
+			float mu2 = clamp( 1.0 - 2.0 * ( 1.0 - cosTheta ) / ( sunRadius * sunRadius ), 0.0, 1.0 );
+			float mu = sqrt( mu2 );
+			vec3 sundisc = smoothstep( 0.0, 0.1, mu2 ) * ( vec3( 0.561, 0.479, 0.3568 ) + vec3( 0.6585, 0.7815, 0.9648 ) * mu ) * showSunDisc * smoothstep( -0.002, 0.002, direction.y );
+			vec3 sundiscColor = ( 760.0 * sundisc ) * min( vSunE * Fex, 80.0 );
+
+			vec3 skyInscatter = Lin * 0.04 + vec3( 0.0, 0.0003, 0.00075 );
+			vec3 texColor = skyInscatter + L0 * 0.04 + sundiscColor;
+
+			// Volumetric Cloud Slab
+			if ( direction.y > 0.0 && cloudCoverage > 0.0 ) {
+
+				// Intersect view ray with base and top of a curved planetary cloud slab
+				float elevation = mix( 1.0, 0.1, cloudElevation );
+				float slabThickness = 0.26 * mix( 0.45, 1.0, smoothstep( 0.02, 0.20, direction.y ) );
+				float shellBase = 2.0 / ( sqrt( direction.y * direction.y + 0.015 ) + direction.y );
+				float shellTop = 2.0 * ( 1.0 + slabThickness ) / ( sqrt( direction.y * direction.y + 0.015 * ( 1.0 + slabThickness ) ) + direction.y );
+
+				vec2 driftUV = vec2( time * cloudSpeed );
+				vec2 uvBase = direction.xz * ( shellBase / elevation ) * cloudScale + driftUV;
+				vec2 uvTop = direction.xz * ( shellTop / elevation ) * cloudScale + driftUV + vec2( 0.75, 0.3 ) * cloudScale;
+
+				// mipmap level of the cloud noise, from the footprint of one pixel on the cloud layer:
+				// the larger of the tangential and radial rates at which the shell coordinates change with view angle
+				float shell = sqrt( direction.y * direction.y + 0.015 );
+				float tangentialRate = 0.5 * shellBase;
+				float radialRate = direction.y * tangentialRate + ( 1.0 - direction.y * direction.y ) * tangentialRate * tangentialRate * ( 1.0 + direction.y / shell );
+				float footprint = pixelAngle * max( dot( direction, cameraDirection ), 0.05 ) * max( tangentialRate, radialRate );
+				float noiseLevel = log2( footprint * cloudScale * ( 1200.0 * NOISE_SIZE / NOISE_CELLS ) / elevation + 1e-8 );
+
+				float evolve = time * cloudSpeed * 200.0;
+				float covEnv = cloudCoverage * ( 1.0 - cloudCoverage );
+				float minThreshold = 1.0 - min( 1.0, cloudCoverage + covEnv * 0.75 );
+
+				// Evaluate 2-octave macro field at slab base first to reject clear sky in 2 noise calls
+				vec2 pBase = uvBase * 600.0;
+				float macroBase = 0.55 * noise( pBase, noiseLevel );
+				pBase = nextOctave( pBase, evolve );
+				macroBase = ( macroBase + 0.275 * noise( pBase, noiseLevel + OCTAVE_LEVEL ) ) * 0.72 + 0.5;
+
+				if ( macroBase + 0.34 > minThreshold ) {
+
+					// Subtle large-scale weather modulation for natural cloud banks and storm breaks
+					float weather = covEnv > 0.005 ? vnoise( ( uvBase + uvTop ) * 75.0 + vec2( 2.1, 1.3 ) ) : 0.0;
+					float localCov = clamp( cloudCoverage + weather * covEnv * 0.65, 0.0, 1.0 );
+					float threshold = 1.0 - localCov;
+
+					if ( localCov > 0.005 && macroBase + 0.34 > threshold ) {
+
+						vec2 pTop = uvTop * 600.0;
+						float macroTop = 0.55 * noise( pTop, noiseLevel );
+						pTop = nextOctave( pTop, evolve );
+						macroTop = ( macroTop + 0.275 * noise( pTop, noiseLevel + OCTAVE_LEVEL ) ) * 0.72 + 0.5;
+
+						if ( max( macroBase, macroTop ) + 0.24 > threshold ) {
+
+							// Estimate smooth front-surface hit height to sample turret & billow detail once in 3D
+							float baseHit = smoothstep( threshold - 0.12, threshold + 0.18, macroBase );
+							float slopeDiff = macroTop - macroBase;
+							float hPeak = clamp( 0.5 + 0.45 * slopeDiff / ( abs( slopeDiff ) + 0.12 ), 0.15, 0.82 );
+							float hProbe = mix( hPeak, 0.18, baseHit * 0.80 );
+
+							vec2 pHit = nextOctave( mix( pBase, pTop, hProbe ), evolve );
+							float n3 = noise( pHit, noiseLevel + 2.0 * OCTAVE_LEVEL );
+							pHit = nextOctave( pHit, evolve );
+							float n4 = noise( pHit, noiseLevel + 3.0 * OCTAVE_LEVEL );
+
+							// Feathery fractal wisps at fringes, transitioning to cauliflower billows on cumulus bodies
+							float detailFade = smoothstep( 0.025, 0.24, direction.y );
+							float micro = 0.0;
+							float midMax = max( macroBase, macroTop ) + 0.12 * n3 + 0.06 * n4 * detailFade;
+
+							if ( detailFade > 0.01 && midMax + 0.10 > threshold ) {
+
+								pHit = nextOctave( pHit, evolve );
+								float n5 = noise( pHit, noiseLevel + 4.0 * OCTAVE_LEVEL );
+								vec2 ep = vec2( pHit.x * 0.8 + pHit.y * 0.6, pHit.y * 0.8 - pHit.x * 0.6 ) * 2.15 - evolve * 0.7;
+								float n6 = noise( ep, noiseLevel + 4.0 * OCTAVE_LEVEL + 1.1043 ); // ep is scaled by 2.15, log2( 2.15 ) = 1.1043
+
+								float wispy = 0.65 * n5 + 0.35 * n6;
+								float billow = ( 0.66 * abs( n5 ) + 0.34 * abs( n6 ) - 0.46 ) * 1.45;
+								float bodyMask = smoothstep( threshold - 0.01, threshold + 0.15, midMax );
+								micro = mix( wispy * 0.09, billow * 0.16, bodyMask );
+
+							}
+
+							float sculpt = 0.12 * n3 + ( 0.06 * n4 + micro ) * detailFade;
+							float fieldBase = clamp( macroBase + sculpt * mix( 0.90, 0.60, clamp( macroBase, 0.0, 1.0 ) ), 0.0, 1.0 );
+							float fieldTop = clamp( macroTop + sculpt * mix( 1.20, 0.80, clamp( macroTop, 0.0, 1.0 ) ), 0.0, 1.0 );
+
+							if ( max( fieldBase, fieldTop ) > threshold ) {
+
+								float depthNorm = max( 0.18, 0.88 - threshold * 0.88 );
+								float pathStretch = 1.0 / max( direction.y, 0.28 );
+								float stepSigma = cloudDensity * ( 22.0 / 4.0 ) * mix( 1.0, pathStretch, 0.55 );
+
+								float vis = 1.0;
+								float densitySum = 0.0;
+								float accumH = 0.0;
+								float accumTower = 0.0;
+								float accumField = 0.0;
+
+								// Branchless 4-step slab integration (zero noise, sqrt, or exp inside loop)
+								for ( int i = 0; i < 4; i ++ ) {
+
+									float h = ( float( i ) + 0.5 ) * 0.25;
+									float colNoise = mix( fieldBase, fieldTop, h );
+									float colClamped = clamp( ( colNoise - threshold ) / depthNorm, 0.0, 1.0 );
+									float towerHeight = ( 2.25 * colClamped ) / ( 1.0 + 1.25 * colClamped );
+
+									float baseShape = smoothstep( 0.0, 0.13, h );
+									float crownCap = smoothstep( 0.0, 0.32, towerHeight - h + 0.07 );
+									float localDensity = colClamped * ( 0.45 + 0.75 * baseShape ) * crownCap;
+
+									float x = localDensity * stepSigma;
+									float stepTrans = 1.0 / ( 1.0 + x + 0.5 * x * x );
+									float w = vis * ( 1.0 - stepTrans );
+									accumH += w * h;
+									accumTower += w * towerHeight;
+									accumField += w * colNoise;
+									vis *= stepTrans;
+									densitySum += localDensity;
+
+								}
+
+								float horizonFade = smoothstep( 0.0, 0.015 + 0.03 * cloudElevation, direction.y );
+								float alpha = ( 1.0 - exp( -densitySum * stepSigma ) ) * horizonFade;
+
+								if ( alpha > 0.001 ) {
+
+									float invW = 1.0 / max( 1.0 - vis, 1e-4 );
+									float hEff = accumH * invW;
+									float towerEff = accumTower * invW;
+									float fieldEff = accumField * invW;
+
+									// Project from 3D scattering point toward the sun for turret & belly self-shadowing
+									vec2 uvHit = mix( uvBase, uvTop, hEff );
+									float sunDist = mix( 0.95, 0.50, max( 0.0, vSunDirection.y ) ) * ( 1.15 - 0.50 * hEff );
+									vec2 sunStep = vSunDirection.xz * ( ( sunDist / elevation ) * cloudScale );
+									float sunRaw = cloudShadow( uvHit + sunStep, evolve, noiseLevel );
+									float sunColDepth = clamp( ( sunRaw - threshold ) / depthNorm, 0.0, 1.0 );
+									float sunTower = ( 2.25 * sunColDepth ) / ( 1.0 + 1.25 * sunColDepth );
+
+									float sunRise = max( 0.0, vSunDirection.y ) * 0.26;
+									float shadow3D = max( 0.0, sunTower - ( hEff + sunRise ) );
+									float slopeShadow = max( 0.0, sunRaw - fieldEff );
+									float overheadDepth = max( 0.0, towerEff - hEff );
+									float densityExt = cloudDensity * ( 0.70 + 1.30 * cloudDensity );
+									float tau = densityExt * ( shadow3D * 3.8 + slopeShadow * 6.0 + overheadDepth * mix( 0.8, 3.0, max( 0.0, vSunDirection.y ) ) + sunColDepth * 0.8 );
+
+									// Dual-lobe Henyey-Greenstein phase + Beer-powder multiple scattering
+									float fwdInv = inversesqrt( 1.5184 - 1.44 * cosTheta );
+									float hgFwd = min( 0.4816 * fwdInv * fwdInv * fwdInv, 4.5 );
+									float backInv = inversesqrt( 1.0625 + 0.5 * cosTheta );
+									float hgBack = 0.9375 * backInv * backInv * backInv;
+									float phase = mix( hgBack, hgFwd, 0.6 );
+
+									float optDepth = densitySum * stepSigma;
+									float powder = mix( 1.0 - 0.36 * exp( -optDepth * 1.3 ), 1.0, max( 0.0, cosTheta ) );
+									// direct sunlight fades exponentially with depth; multiply scattered sunlight
+									// fades with the slower two-stream law, which keeps thick clouds gray
+									float scatter = exp( -tau ) * phase * powder
+										+ 0.48 / ( 1.0 + 0.32 * tau ) * mix( 1.0, min( phase, 1.3 ), 0.28 );
+
+									// Attenuate overhead sky ambient through column above hEff to shade flat cloud bases
+									float dayFactor = max( smoothstep( -0.1, 0.02, vSunDirection.y ), 0.03 );
+									vec3 sunColor = vSunE * vSunFex * mix( 0.011, 0.028, smoothstep( 0.0, 0.5, vSunDirection.y ) );
+									vec3 ambientScat = ( vBetaR * ( THREE_OVER_SIXTEENPI * 1.5 ) + vBetaM * ONE_OVER_FOURPI ) / ( vBetaR + vBetaMExt );
+									vec3 ambientBase = max( vec3( 0.0 ), vSunE * ambientScat * ( 1.0 - Fex ) );
+									vec3 skyAmbientTop = ambientBase * sqrt( ambientBase ) * 0.04 + vec3( 0.0, 0.0003, 0.00075 );
+
+									float baseAlbedo = mix( 0.42, 0.20, cloudDensity );
+									float skyAccess = exp( -overheadDepth * ( 0.65 + 1.65 * cloudDensity ) );
+									float heightBounce = baseAlbedo + ( 1.08 - baseAlbedo ) * skyAccess * mix( 0.72, 1.0, hEff );
+									vec3 cloudColor = ( skyAmbientTop * heightBounce + sunColor * scatter ) * dayFactor;
+
+									// Composite through sub-cloud airlight while occluding solar disc and nightsky behind clouds
+									float airFraction = mix( 0.35, 0.08, cloudElevation );
+									float cloudOpticalDepth = dot( vBetaR * sR * airFraction + vBetaMExt * sM * min( 1.0, airFraction * 2.5 ), vec3( 0.2126, 0.7152, 0.0722 ) );
+									float cloudTransmittance = exp( -cloudOpticalDepth );
+									vec3 aerialCloud = mix( skyInscatter, cloudColor, cloudTransmittance );
+									texColor = mix( texColor, aerialCloud, alpha );
+
+								}
+
+							}
+
+						}
+
+					}
+
+				}
+
+			}
+
+			gl_FragColor = vec4( texColor, 1.0 );
+
+			#include <tonemapping_fragment>
+			#include <colorspace_fragment>
+
+		}`
+
+	};
+
 	const KASHMIR_SEASONS = {
-	  sonth: {
-	    label: 'Sonth (Spring)',
-	    chinarColor: 0x4b8f42,
-	    groundColor: 0x4a663d,
-	    mountainSnow: 0.35,
-	    iceFactor: 0.0,
-	    tireGrip: 0.88,
-	    particleMode: 'rain',
-	    fogMult: 1.15
-	  },
-	  retkol: {
-	    label: 'Retkol (Summer)',
-	    chinarColor: 0x2f6d31,
-	    groundColor: 0x52633e,
-	    mountainSnow: 0.10,
-	    iceFactor: 0.0,
-	    tireGrip: 1.0,
-	    particleMode: 'none',
-	    fogMult: 0.75
-	  },
 	  harud: {
 	    label: 'Harud (Autumn Chinar)',
-	    chinarColor: 0xc94a1f,
-	    groundColor: 0x6f5938,
-	    mountainSnow: 0.25,
+	    chinarColor: 0xd1491d,
 	    iceFactor: 0.0,
 	    tireGrip: 0.94,
 	    particleMode: 'leaves',
-	    fogMult: 1.05
+	    fogMult: 0.65,
+	    cloudCoverage: 0.36
+	  },
+	  retkol: {
+	    label: 'Retkol (Summer Clear)',
+	    chinarColor: 0x2f7532,
+	    iceFactor: 0.0,
+	    tireGrip: 1.0,
+	    particleMode: 'none',
+	    fogMult: 0.45,
+	    cloudCoverage: 0.22
+	  },
+	  sonth: {
+	    label: 'Sonth (Spring Rain)',
+	    chinarColor: 0x4b9944,
+	    iceFactor: 0.0,
+	    tireGrip: 0.85,
+	    particleMode: 'rain',
+	    fogMult: 0.85,
+	    cloudCoverage: 0.62
 	  },
 	  wandah: {
 	    label: 'Wandah (Winter Snow)',
-	    chinarColor: 0xc8d4de,
-	    groundColor: 0xd9e4ec,
-	    mountainSnow: 0.95,
+	    chinarColor: 0xdbe6f0,
 	    iceFactor: 0.65,
 	    tireGrip: 0.56,
 	    particleMode: 'snow',
-	    fogMult: 1.65
+	    fogMult: 1.05,
+	    cloudCoverage: 0.55
 	  }
 	};
 
 	class KashmirAtmosphere {
-	  constructor(scene, sunLight, hemiLight, waterMaterial, worldRefs) {
+	  constructor(scene, renderer, sunLight, hemiLight, waterMaterial, worldRefs) {
 	    this.scene = scene;
+	    this.renderer = renderer;
 	    this.sunLight = sunLight;
 	    this.hemiLight = hemiLight;
 	    this.waterMaterial = waterMaterial;
 	    this.worldRefs = worldRefs;
 
+	    this.pmrem = new PMREMGenerator(renderer);
+	    this.envRT = null;
+
+	    this.sky = new Sky();
+	    this.sky.scale.setScalar(4500);
+	    scene.add(this.sky);
+
+	    this.skyEnvScene = new Scene();
+	    this.skyEnvMesh = new Sky();
+	    this.skyEnvMesh.scale.setScalar(1000);
+	    this.skyEnvScene.add(this.skyEnvMesh);
+
 	    this.seasonKey = 'harud';
-	    this.timeHours = 16.5; // Golden hour over Dal Lake default
+	    this.timeHours = 16.0; // Warm crisp late afternoon sunlight
 	    this.tireGrip = 0.94;
 
-	    this.particleCount = 1200;
+	    this.particleCount = 1100;
 	    this.particleData = [];
 	    this.particles = this._createParticles();
 	    scene.add(this.particles);
@@ -48904,15 +49871,12 @@ void main() {
 	      pos[i * 3] = (Math.random() - 0.5) * 180;
 	      pos[i * 3 + 1] = Math.random() * 55;
 	      pos[i * 3 + 2] = (Math.random() - 0.5) * 180;
-	      this.particleData.push({
-	        vy: 2 + Math.random() * 3,
-	        drift: Math.random() * Math.PI * 2
-	      });
+	      this.particleData.push({ vy: 2.2 + Math.random() * 3.0, drift: Math.random() * Math.PI * 2 });
 	    }
 	    geom.setAttribute('position', new BufferAttribute(pos, 3));
 	    const mat = new PointsMaterial({
 	      color: 0xffffff,
-	      size: 0.45,
+	      size: 0.42,
 	      transparent: true,
 	      opacity: 0.85,
 	      depthWrite: false
@@ -48926,98 +49890,119 @@ void main() {
 	    const cfg = KASHMIR_SEASONS[seasonKey] || KASHMIR_SEASONS.harud;
 	    this.tireGrip = cfg.tireGrip;
 
-	    // Sun angle around Srinagar (~34 N)
-	    const dayPhase = ((this.timeHours - 6) / 12) * Math.PI; // 0 at 06:00, PI at 18:00
+	    const dayPhase = ((this.timeHours - 6) / 12) * Math.PI;
 	    const sunElev = Math.sin(dayPhase);
-	    const sunX = Math.cos(dayPhase) * 260;
-	    const sunY = Math.max(sunElev * 240, -60);
-	    const sunZ = -140;
+	    const phi = MathUtils.degToRad(90 - MathUtils.clamp(sunElev * 68, -12, 72));
+	    const theta = MathUtils.degToRad(135 + (this.timeHours - 12) * 8);
 
-	    this.sunLight.position.set(sunX, Math.max(sunY, 18), sunZ);
-	    const isNight = sunElev < 0.03;
-	    const isGolden = sunElev >= 0.03 && sunElev < 0.34;
+	    const sunDir = new Vector3().setFromSphericalCoords(1, phi, theta);
+	    this.sunDir = sunDir.clone().normalize();
 
-	    let skyHex = 0x679fd9;
-	    let fogHex = 0xa9c5de;
-	    let sunHex = 0xfff3dc;
-	    let sunInt = 2.4;
-	    let hemiInt = 0.85;
+	    const isNight = sunElev < 0.02;
+	    const isGolden = sunElev >= 0.02 && sunElev < 0.34;
+
+	    const updateSkyUniforms = (skyObj, showDisc) => {
+	      const u = skyObj.material.uniforms;
+	      u.sunPosition.value.copy(sunDir);
+	      u.rayleigh.value = isNight ? 0.35 : isGolden ? 2.1 : 1.25;
+	      u.mieCoefficient.value = seasonKey === 'wandah' ? 0.009 : isGolden ? 0.0045 : 0.003;
+	      u.mieDirectionalG.value = 0.78;
+	      u.cloudCoverage.value = cfg.cloudCoverage;
+	      u.cloudDensity.value = seasonKey === 'wandah' ? 0.5 : 0.42;
+	      u.showSunDisc.value = showDisc ? 1 : 0;
+	    };
+
+	    updateSkyUniforms(this.sky, !isNight);
+	    updateSkyUniforms(this.skyEnvMesh, false);
+
+	    if (this.envRT) this.envRT.dispose();
+	    this.envRT = this.pmrem.fromScene(this.skyEnvScene, 0.04);
+	    this.scene.environment = this.envRT.texture;
+	    this.scene.environmentIntensity = isNight ? 0.35 : 0.62;
+
+	    let fogHex = 0x8eb4d6;
+	    let sunHex = 0xfff0d4;
+	    let sunInt = 1.75;
+	    let hemiInt = 0.55;
 
 	    if (isNight) {
-	      skyHex = 0x0b1628;
-	      fogHex = 0x101d32;
-	      sunHex = 0x7ea5d9;
+	      fogHex = 0x0b1628;
+	      sunHex = 0x6b93c9;
 	      sunInt = 0.45;
 	      hemiInt = 0.32;
 	    } else if (isGolden) {
-	      skyHex = 0xd98a5b;
-	      fogHex = 0xdfb18a;
-	      sunHex = 0xffb36b;
-	      sunInt = 2.1;
-	      hemiInt = 0.65;
-	    } else if (seasonKey === 'wandah') {
-	      skyHex = 0x8ea3b8;
-	      fogHex = 0xc3d0dc;
-	      sunHex = 0xe8f1fa;
+	      fogHex = 0xc9966f;
+	      sunHex = 0xffb878;
 	      sunInt = 1.65;
-	      hemiInt = 0.9;
+	      hemiInt = 0.52;
+	    } else if (seasonKey === 'wandah') {
+	      fogHex = 0xb5c4d2;
+	      sunHex = 0xeaf2fa;
+	      sunInt = 1.45;
+	      hemiInt = 0.68;
 	    }
 
-	    this.scene.background = new Color(skyHex);
-	    const fogDensity = (isNight ? 0.0021 : 0.00145) * cfg.fogMult;
+	    const fogDensity = (isNight ? 0.0014 : 0.00075) * cfg.fogMult;
 	    this.scene.fog = new FogExp2(fogHex, fogDensity);
 
 	    this.sunLight.color.setHex(sunHex);
 	    this.sunLight.intensity = sunInt;
 	    this.hemiLight.intensity = hemiInt;
 
-	    this.waterMaterial.uniforms.uSunDir.value.copy(this.sunLight.position).normalize();
+	    this.waterMaterial.uniforms.uSunDir.value.copy(this.sunDir);
 	    this.waterMaterial.uniforms.uSunColor.value.setHex(sunHex);
-	    this.waterMaterial.uniforms.uSkyColor.value.setHex(skyHex);
+	    this.waterMaterial.uniforms.uSkyColor.value.setHex(isNight ? 0x0f2038 : isGolden ? 0xc98a5f : 0x5c96d4);
 	    this.waterMaterial.uniforms.uFogColor.value.setHex(fogHex);
 	    this.waterMaterial.uniforms.uFogDensity.value = fogDensity;
 	    this.waterMaterial.uniforms.uIceFactor.value = cfg.iceFactor;
 
-	    // Update Chinar foliage, ground, roofs & night lamps
 	    if (this.worldRefs.chinarMat) {
 	      this.worldRefs.chinarMat.color.setHex(cfg.chinarColor);
 	    }
-	    if (this.worldRefs.groundMat) {
-	      this.worldRefs.groundMat.color.setHex(cfg.groundColor);
-	    }
 	    if (this.worldRefs.snowRoofMat) {
-	      const snowTint = seasonKey === 'wandah' ? 0xdbe5ee : 0x5c6670;
-	      this.worldRefs.snowRoofMat.color.setHex(snowTint);
+	      this.worldRefs.snowRoofMat.color.setHex(seasonKey === 'wandah' ? 0xe1eaf2 : 0xffffff);
 	    }
 	    if (this.worldRefs.lampEmissiveMat) {
-	      this.worldRefs.lampEmissiveMat.emissiveIntensity = isNight ? 2.4 : isGolden ? 1.1 : 0.15;
+	      this.worldRefs.lampEmissiveMat.emissiveIntensity = isNight ? 1.8 : isGolden ? 1.1 : 0.2;
 	    }
 	    if (this.worldRefs.windowMat) {
-	      this.worldRefs.windowMat.emissiveIntensity = isNight ? 1.4 : isGolden ? 0.65 : 0.08;
+	      this.worldRefs.windowMat.emissiveIntensity = isNight ? 1.2 : isGolden ? 0.55 : 0.1;
+	    }
+	    if (this.worldRefs.updateTerrainSnow) {
+	      this.worldRefs.updateTerrainSnow(seasonKey === 'wandah');
 	    }
 
-	    // Configure particles
 	    if (cfg.particleMode === 'none') {
 	      this.particles.visible = false;
 	    } else {
 	      this.particles.visible = true;
 	      if (cfg.particleMode === 'snow') {
 	        this.particles.material.color.setHex(0xf4f8ff);
-	        this.particles.material.size = 0.55;
+	        this.particles.material.size = 0.45;
 	      } else if (cfg.particleMode === 'leaves') {
 	        this.particles.material.color.setHex(0xd95826);
-	        this.particles.material.size = 0.52;
+	        this.particles.material.size = 0.45;
 	      } else {
 	        this.particles.material.color.setHex(0xa8c6e0);
-	        this.particles.material.size = 0.35;
+	        this.particles.material.size = 0.3;
 	      }
 	    }
 	  }
 
 	  update(dt, playerPos, elapsed) {
 	    this.waterMaterial.uniforms.uTime.value = elapsed;
-	    if (!this.particles.visible) return;
+	    this.sky.material.uniforms.time.value = elapsed * 0.45;
 
+	    const sunDist = 140;
+	    this.sunLight.position.set(
+	      playerPos.x + this.sunDir.x * sunDist,
+	      Math.max(24, playerPos.y + this.sunDir.y * sunDist),
+	      playerPos.z + this.sunDir.z * sunDist
+	    );
+	    this.sunLight.target.position.set(playerPos.x, 0, playerPos.z);
+	    this.sunLight.target.updateMatrixWorld();
+
+	    if (!this.particles.visible) return;
 	    const cfg = KASHMIR_SEASONS[this.seasonKey];
 	    const speedMult = cfg.particleMode === 'rain' ? 4.8 : cfg.particleMode === 'leaves' ? 0.65 : 1.0;
 	    const posAttr = this.particles.geometry.attributes.position;
@@ -49030,7 +50015,6 @@ void main() {
 	      if (cfg.particleMode !== 'rain') {
 	        arr[idx] += Math.sin(elapsed * 1.4 + pd.drift) * 0.9 * dt;
 	      }
-	      // Keep particle box centered near player
 	      if (arr[idx + 1] < 0) {
 	        arr[idx] = playerPos.x + (Math.random() - 0.5) * 160;
 	        arr[idx + 1] = 48 + Math.random() * 12;
@@ -49039,6 +50023,121 @@ void main() {
 	    }
 	    posAttr.needsUpdate = true;
 	  }
+	}
+
+	function buildSculptedVehicle(bodyColorHex, isAmbulance = false) {
+	  const g = new Group();
+	  const paintMat = new MeshStandardMaterial({
+	    color: bodyColorHex,
+	    roughness: 0.24,
+	    metalness: 0.55,
+	    envMapIntensity: 1.75
+	  });
+	  const glassMat = new MeshStandardMaterial({
+	    color: 0x101826,
+	    roughness: 0.08,
+	    metalness: 0.2,
+	    envMapIntensity: 2.2
+	  });
+	  const trimMat = new MeshStandardMaterial({ color: 0x1c2026, roughness: 0.65, metalness: 0.3 });
+	  const tireMat = new MeshStandardMaterial({ color: 0x141619, roughness: 0.9 });
+	  const rimMat = new MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.25, metalness: 0.85, envMapIntensity: 1.5 });
+	  const headMat = new MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff5d6, emissiveIntensity: 2.4 });
+	  const tailMat = new MeshStandardMaterial({ color: 0xff2222, emissive: 0xff1e1e, emissiveIntensity: 2.0 });
+
+	  const len = isAmbulance ? 5.2 : 4.5;
+	  const wid = isAmbulance ? 2.2 : 1.96;
+
+	  // Lower sculpted body & front/rear bumpers
+	  const lower = new Mesh(new BoxGeometry(wid, 0.72, len), paintMat);
+	  lower.position.y = 0.64;
+	  lower.castShadow = true;
+	  lower.receiveShadow = true;
+	  g.add(lower);
+
+	  const frontBumper = new Mesh(new BoxGeometry(wid + 0.06, 0.28, 0.32), trimMat);
+	  frontBumper.position.set(0, 0.42, len / 2 + 0.05);
+	  g.add(frontBumper);
+
+	  const rearBumper = new Mesh(new BoxGeometry(wid + 0.06, 0.28, 0.28), trimMat);
+	  rearBumper.position.set(0, 0.42, -len / 2 - 0.04);
+	  g.add(rearBumper);
+
+	  // Cabin / sloped windshield profile
+	  if (isAmbulance) {
+	    const box = new Mesh(new BoxGeometry(wid - 0.08, 1.05, 3.25), paintMat);
+	    box.position.set(0, 1.48, -0.78);
+	    box.castShadow = true;
+	    g.add(box);
+
+	    const stripe = new Mesh(
+	      new BoxGeometry(wid + 0.03, 0.26, len + 0.02),
+	      new MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 })
+	    );
+	    stripe.position.y = 0.78;
+	    g.add(stripe);
+
+	    const cab = new Mesh(new BoxGeometry(wid - 0.14, 0.75, 1.25), paintMat);
+	    cab.position.set(0, 1.32, 1.2);
+	    cab.castShadow = true;
+	    g.add(cab);
+
+	    const windshield = new Mesh(new BoxGeometry(wid - 0.24, 0.62, 0.14), glassMat);
+	    windshield.position.set(0, 1.36, 1.85);
+	    windshield.rotation.x = -0.35;
+	    g.add(windshield);
+	  } else {
+	    const cabin = new Mesh(new BoxGeometry(wid - 0.24, 0.62, 2.15), paintMat);
+	    cabin.position.set(0, 1.28, -0.15);
+	    cabin.castShadow = true;
+	    g.add(cabin);
+
+	    const windshield = new Mesh(new BoxGeometry(wid - 0.3, 0.58, 0.12), glassMat);
+	    windshield.position.set(0, 1.26, 0.96);
+	    windshield.rotation.x = -0.52;
+	    g.add(windshield);
+
+	    const rearGlass = new Mesh(new BoxGeometry(wid - 0.32, 0.55, 0.12), glassMat);
+	    rearGlass.position.set(0, 1.26, -1.25);
+	    rearGlass.rotation.x = 0.48;
+	    g.add(rearGlass);
+
+	    const sideGlass = new Mesh(new BoxGeometry(wid - 0.19, 0.44, 1.85), glassMat);
+	    sideGlass.position.set(0, 1.28, -0.15);
+	    g.add(sideGlass);
+	  }
+
+	  // Headlights & Taillights
+	  for (const sx of [-wid * 0.34, wid * 0.34]) {
+	    const hl = new Mesh(new BoxGeometry(0.36, 0.18, 0.08), headMat);
+	    hl.position.set(sx, 0.72, len / 2 + 0.02);
+	    g.add(hl);
+	    const tl = new Mesh(new BoxGeometry(0.36, 0.18, 0.08), tailMat);
+	    tl.position.set(sx, 0.74, -len / 2 - 0.02);
+	    g.add(tl);
+	  }
+
+	  // Wheels + Alloy Rims
+	  const wheels = [];
+	  const wzOffset = isAmbulance ? 1.65 : 1.38;
+	  const wxOffset = wid / 2 - 0.06;
+	  for (const [wx, wz] of [[-wxOffset, wzOffset], [wxOffset, wzOffset], [-wxOffset, -wzOffset], [wxOffset, -wzOffset]]) {
+	    const wheelGroup = new Group();
+	    const tire = new Mesh(new CylinderGeometry(0.4, 0.4, 0.28, 16), tireMat);
+	    tire.rotation.z = Math.PI / 2;
+	    tire.castShadow = true;
+	    wheelGroup.add(tire);
+
+	    const rim = new Mesh(new CylinderGeometry(0.24, 0.24, 0.3, 12), rimMat);
+	    rim.rotation.z = Math.PI / 2;
+	    wheelGroup.add(rim);
+
+	    wheelGroup.position.set(wx, 0.4, wz);
+	    g.add(wheelGroup);
+	    wheels.push(wheelGroup);
+	  }
+
+	  return { group: g, wheels };
 	}
 
 	class TrafficAndShikaras {
@@ -49051,74 +50150,45 @@ void main() {
 	  }
 
 	  _spawnCars() {
-	    const colors = [0xd9463e, 0xf1f5f9, 0x3b82f6, 0xeab308, 0x10b981];
-	    const wheelMat = new MeshStandardMaterial({ color: 0x181a1f, roughness: 0.9 });
+	    const colors = [0xb91c1c, 0xe2e8f0, 0x1d4ed8, 0xd97706, 0x047857, 0x334155];
 
-	    // Boulevard N-S lane cars
 	    for (let i = 0; i < 6; i++) {
 	      const dir = i % 2 === 0 ? 1 : -1;
 	      const laneX = dir > 0 ? 78.5 : 71.5;
 	      const z = -170 + i * 38;
-	      const mesh = this._buildCarMesh(colors[i % colors.length], wheelMat);
-	      mesh.position.set(laneX, 0.45, z);
-	      mesh.rotation.y = dir > 0 ? 0 : Math.PI;
-	      this.scene.add(mesh);
-	      this.cars.push({ mesh, axis: 'z', dir, speed: 12 + (i % 3) * 3, min: -190, max: 35 });
+	      const { group, wheels } = buildSculptedVehicle(colors[i % colors.length], false);
+	      group.position.set(laneX, 0.02, z);
+	      group.rotation.y = dir > 0 ? 0 : Math.PI;
+	      this.scene.add(group);
+	      this.cars.push({ mesh: group, wheels, axis: 'z', dir, speed: 12 + (i % 3) * 3, min: -190, max: 35 });
 	    }
 
-	    // Lal Chowk <-> Boulevard E-W lane cars
 	    for (let i = 0; i < 5; i++) {
 	      const dir = i % 2 === 0 ? 1 : -1;
 	      const laneZ = dir > 0 ? 38.5 : 31.5;
 	      const x = -140 + i * 48;
-	      const mesh = this._buildCarMesh(colors[(i + 2) % colors.length], wheelMat);
-	      mesh.position.set(x, 0.45, laneZ);
-	      mesh.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-	      this.scene.add(mesh);
-	      this.cars.push({ mesh, axis: 'x', dir, speed: 11 + (i % 2) * 3, min: -155, max: 72 });
+	      const { group, wheels } = buildSculptedVehicle(colors[(i + 2) % colors.length], false);
+	      group.position.set(x, 0.02, laneZ);
+	      group.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+	      this.scene.add(group);
+	      this.cars.push({ mesh: group, wheels, axis: 'x', dir, speed: 11 + (i % 2) * 3, min: -155, max: 72 });
 	    }
-	  }
-
-	  _buildCarMesh(colorHex, wheelMat) {
-	    const g = new Group();
-	    const body = new Mesh(
-	      new BoxGeometry(2.0, 0.9, 4.2),
-	      new MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.4 })
-	    );
-	    body.position.y = 0.55;
-	    body.castShadow = true;
-	    g.add(body);
-
-	    const cab = new Mesh(
-	      new BoxGeometry(1.75, 0.72, 2.1),
-	      new MeshStandardMaterial({ color: 0x1e293b, roughness: 0.25 })
-	    );
-	    cab.position.set(0, 1.32, -0.15);
-	    g.add(cab);
-
-	    for (const [wx, wz] of [[-0.95, 1.3], [0.95, 1.3], [-0.95, -1.3], [0.95, -1.3]]) {
-	      const w = new Mesh(new CylinderGeometry(0.38, 0.38, 0.28, 10), wheelMat);
-	      w.rotation.z = Math.PI / 2;
-	      w.position.set(wx, 0.12, wz);
-	      g.add(w);
-	    }
-	    return g;
 	  }
 
 	  _spawnShikaras() {
-	    const woodMat = new MeshStandardMaterial({ color: 0x6b4423, roughness: 0.75 });
-	    const canopyColors = [0xe11d48, 0xf59e0b, 0x0ea5e9, 0x10b981];
+	    const woodMat = new MeshStandardMaterial({ color: 0x6b4423, roughness: 0.72 });
+	    const canopyColors = [0xe11d48, 0xf59e0b, 0x0284c7, 0x059669];
 
 	    for (let i = 0; i < 6; i++) {
 	      const g = new Group();
-	      const hull = new Mesh(new BoxGeometry(1.2, 0.45, 5.4), woodMat);
+	      const hull = new Mesh(new BoxGeometry(1.2, 0.42, 5.6), woodMat);
 	      hull.castShadow = true;
 	      g.add(hull);
 	      const canopy = new Mesh(
-	        new BoxGeometry(1.15, 0.85, 2.4),
-	        new MeshStandardMaterial({ color: canopyColors[i % canopyColors.length], roughness: 0.6 })
+	        new BoxGeometry(1.15, 0.85, 2.5),
+	        new MeshStandardMaterial({ color: canopyColors[i % canopyColors.length], roughness: 0.55 })
 	      );
-	      canopy.position.set(0, 0.68, 0);
+	      canopy.position.set(0, 0.65, 0);
 	      g.add(canopy);
 
 	      const cx = 135 + (i % 3) * 26;
@@ -49126,13 +50196,7 @@ void main() {
 	      g.position.set(cx, -0.18, cz);
 	      this.scene.add(g);
 	      this.shikaras.push({
-	        mesh: g,
-	        cx,
-	        cz,
-	        rx: 14 + (i % 3) * 6,
-	        rz: 18 + (i % 2) * 8,
-	        phase: i * 1.1,
-	        speed: 0.16 + (i % 3) * 0.04
+	        mesh: g, cx, cz, rx: 14 + (i % 3) * 6, rz: 18 + (i % 2) * 8, phase: i * 1.1, speed: 0.16 + (i % 3) * 0.04
 	      });
 	    }
 	  }
@@ -49141,9 +50205,10 @@ void main() {
 	    for (const c of this.cars) {
 	      let spd = c.speed;
 	      const dist = c.mesh.position.distanceTo(playerPos);
-	      // Yield/slow if player ambulance siren is nearby or player is right in front
 	      if (sirenActive && dist < 24) spd *= 0.2;
 	      else if (dist < 7.5) spd = 0;
+
+	      for (const w of c.wheels) w.rotation.x += spd * dt * 1.6;
 
 	      if (c.axis === 'z') {
 	        c.mesh.position.z += c.dir * spd * dt;
@@ -49175,27 +50240,25 @@ void main() {
 	    this.colliders = colliders;
 	    this.atmosphere = atmosphere;
 
-	    this.mode = 'foot'; // 'foot' | 'ambulance' | 'shikara'
+	    this.mode = 'foot';
 	    this.keys = {};
-	    this.yaw = Math.PI / 2;
-	    this.pitch = 0.28;
-	    this.camPos = new Vector3(-125, 8, 52);
-	    this.camLook = new Vector3(-125, 2, 35);
+	    this.yaw = Math.PI * 0.55;
+	    this.pitch = 0.22;
+	    this.camPos = new Vector3(-118, 6, 42);
+	    this.camLook = new Vector3(-135, 3, 35);
 
-	    // On-foot state
-	    this.footPos = new Vector3(-125, 0, 35);
+	    this.footPos = new Vector3(-124, 0, 35);
 	    this.footVelY = 0;
 	    this.onGround = true;
 
-	    // Ambulance state
 	    this.ambPos = new Vector3(-118, 0, 35);
 	    this.ambYaw = Math.PI / 2;
 	    this.ambSpeed = 0;
 	    this.sirenOn = false;
 
-	    // Shikara state (moored at Boulevard Ghat)
-	    this.boatPos = new Vector3(96, -0.2, 25);
-	    this.boatYaw = Math.PI / 2;
+	    // Moored in Dal Lake off Boulevard Ghat facing the Houseboat rows
+	    this.boatPos = new Vector3(108, -0.2, 25);
+	    this.boatYaw = Math.PI;
 	    this.boatSpeed = 0;
 
 	    this._buildPlayerAvatar();
@@ -49207,16 +50270,16 @@ void main() {
 	  _buildPlayerAvatar() {
 	    const g = new Group();
 	    const coat = new Mesh(
-	      new CylinderGeometry(0.32, 0.42, 1.25, 8),
-	      new MeshStandardMaterial({ color: 0x3f4c5e, roughness: 0.8 })
+	      new CylinderGeometry(0.30, 0.42, 1.25, 12),
+	      new MeshStandardMaterial({ color: 0x2b3648, roughness: 0.78 })
 	    );
 	    coat.position.y = 0.82;
 	    coat.castShadow = true;
 	    g.add(coat);
 
 	    const head = new Mesh(
-	      new SphereGeometry(0.24, 10, 10),
-	      new MeshStandardMaterial({ color: 0xd9a787, roughness: 0.65 })
+	      new SphereGeometry(0.24, 14, 14),
+	      new MeshStandardMaterial({ color: 0xd9a787, roughness: 0.62 })
 	    );
 	    head.position.y = 1.66;
 	    head.castShadow = true;
@@ -49228,45 +50291,24 @@ void main() {
 	  }
 
 	  _buildAmbulance() {
-	    const g = new Group();
-	    const body = new Mesh(
-	      new BoxGeometry(2.3, 1.7, 5.2),
-	      new MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.2 })
-	    );
-	    body.position.y = 1.15;
-	    body.castShadow = true;
-	    g.add(body);
-
-	    const stripe = new Mesh(
-	      new BoxGeometry(2.34, 0.35, 5.22),
-	      new MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 })
-	    );
-	    stripe.position.y = 0.95;
-	    g.add(stripe);
+	    const { group, wheels } = buildSculptedVehicle(0xf8fafc, true);
+	    this.ambWheels = wheels;
 
 	    this.sirenRed = new Mesh(
-	      new BoxGeometry(0.55, 0.22, 0.45),
-	      new MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.2 })
+	      new BoxGeometry(0.62, 0.22, 0.46),
+	      new MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.3 })
 	    );
-	    this.sirenRed.position.set(-0.4, 2.1, 0.8);
-	    g.add(this.sirenRed);
+	    this.sirenRed.position.set(-0.42, 2.08, 0.85);
+	    group.add(this.sirenRed);
 
 	    this.sirenBlue = new Mesh(
-	      new BoxGeometry(0.55, 0.22, 0.45),
-	      new MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x3b82f6, emissiveIntensity: 0.2 })
+	      new BoxGeometry(0.62, 0.22, 0.46),
+	      new MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x3b82f6, emissiveIntensity: 0.3 })
 	    );
-	    this.sirenBlue.position.set(0.4, 2.1, 0.8);
-	    g.add(this.sirenBlue);
+	    this.sirenBlue.position.set(0.42, 2.08, 0.85);
+	    group.add(this.sirenBlue);
 
-	    const wheelMat = new MeshStandardMaterial({ color: 0x181a1f, roughness: 0.9 });
-	    for (const [wx, wz] of [[-1.1, 1.6], [1.1, 1.6], [-1.1, -1.6], [1.1, -1.6]]) {
-	      const w = new Mesh(new CylinderGeometry(0.42, 0.42, 0.3, 12), wheelMat);
-	      w.rotation.z = Math.PI / 2;
-	      w.position.set(wx, 0.42, wz);
-	      g.add(w);
-	    }
-
-	    this.ambMesh = g;
+	    this.ambMesh = group;
 	    this.ambMesh.position.copy(this.ambPos);
 	    this.ambMesh.rotation.y = this.ambYaw;
 	    this.scene.add(this.ambMesh);
@@ -49275,15 +50317,14 @@ void main() {
 	  _buildPlayerShikara() {
 	    const g = new Group();
 	    const hull = new Mesh(
-	      new BoxGeometry(1.35, 0.5, 6.2),
-	      new MeshStandardMaterial({ color: 0x7c4a26, roughness: 0.7 })
+	      new BoxGeometry(1.38, 0.48, 6.2),
+	      new MeshStandardMaterial({ color: 0x7c4a26, roughness: 0.68 })
 	    );
 	    hull.castShadow = true;
 	    g.add(hull);
-
 	    const canopy = new Mesh(
 	      new BoxGeometry(1.3, 0.95, 2.6),
-	      new MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.65 })
+	      new MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.58 })
 	    );
 	    canopy.position.set(0, 0.75, 0);
 	    g.add(canopy);
@@ -49297,12 +50338,8 @@ void main() {
 	  _bindInputs() {
 	    window.addEventListener('keydown', (e) => {
 	      this.keys[e.code] = true;
-	      if (e.code === 'KeyH' && this.mode === 'ambulance') {
-	        this.sirenOn = !this.sirenOn;
-	      }
-	      if (e.code === 'KeyF') {
-	        this.toggleNearestVehicle();
-	      }
+	      if (e.code === 'KeyH' && this.mode === 'ambulance') this.sirenOn = !this.sirenOn;
+	      if (e.code === 'KeyF') this.toggleNearestVehicle();
 	    });
 	    window.addEventListener('keyup', (e) => {
 	      this.keys[e.code] = false;
@@ -49321,14 +50358,14 @@ void main() {
 	    window.addEventListener('mousemove', (e) => {
 	      if (document.pointerLockElement) {
 	        this.yaw -= e.movementX * 0.0028;
-	        this.pitch = MathUtils.clamp(this.pitch + e.movementY * 0.0022, -0.15, 1.15);
+	        this.pitch = MathUtils.clamp(this.pitch + e.movementY * 0.0022, -0.1, 1.05);
 	      } else if (dragging) {
 	        const dx = e.clientX - lastX;
 	        const dy = e.clientY - lastY;
 	        lastX = e.clientX;
 	        lastY = e.clientY;
 	        this.yaw -= dx * 0.0055;
-	        this.pitch = MathUtils.clamp(this.pitch + dy * 0.0045, -0.15, 1.15);
+	        this.pitch = MathUtils.clamp(this.pitch + dy * 0.0045, -0.1, 1.05);
 	      }
 	    });
 	  }
@@ -49339,9 +50376,7 @@ void main() {
 
 	  setMode(newMode) {
 	    if (newMode === this.mode) return;
-	    if (this.mode === 'foot') {
-	      this.footMesh.visible = false;
-	    }
+	    if (this.mode === 'foot') this.footMesh.visible = false;
 	    this.mode = newMode;
 	    if (newMode === 'foot') {
 	      this.footMesh.visible = true;
@@ -49349,10 +50384,10 @@ void main() {
 	      this.footPos.set(anchor.x + 2.5, Math.max(0, getGroundHeightAt(anchor.x + 2.5, anchor.z)), anchor.z);
 	    } else if (newMode === 'ambulance') {
 	      this.footMesh.visible = false;
-	      this.yaw = this.ambYaw;
+	      this.yaw = this.ambYaw + Math.PI;
 	    } else if (newMode === 'shikara') {
 	      this.footMesh.visible = false;
-	      this.yaw = this.boatYaw;
+	      this.yaw = this.boatYaw + Math.PI;
 	    }
 	  }
 
@@ -49364,13 +50399,8 @@ void main() {
 	      this.footMesh.visible = true;
 	      return;
 	    }
-	    const dAmb = this.footPos.distanceTo(this.ambPos);
-	    const dBoat = this.footPos.distanceTo(this.boatPos);
-	    if (dAmb < 8.5) {
-	      this.setMode('ambulance');
-	    } else if (dBoat < 11.0) {
-	      this.setMode('shikara');
-	    }
+	    if (this.footPos.distanceTo(this.ambPos) < 8.5) this.setMode('ambulance');
+	    else if (this.footPos.distanceTo(this.boatPos) < 13.0) this.setMode('shikara');
 	  }
 
 	  teleportTo(x, z) {
@@ -49379,9 +50409,8 @@ void main() {
 	      this.ambPos.set(x, y, z);
 	      this.ambSpeed = 0;
 	    } else if (this.mode === 'shikara') {
-	      if (isWaterArea(x, z)) {
-	        this.boatPos.set(x, -0.2, z);
-	      } else {
+	      if (isWaterArea(x, z)) this.boatPos.set(x, -0.2, z);
+	      else {
 	        this.setMode('foot');
 	        this.footPos.set(x, y, z);
 	      }
@@ -49431,23 +50460,19 @@ void main() {
 	    if (this.mode === 'foot') {
 	      const forward = new Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
 	      const right = new Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
-	      const move = new Vector3()
-	        .addScaledVector(forward, fwdInput)
-	        .addScaledVector(right, -turnInput);
+	      const move = new Vector3().addScaledVector(forward, fwdInput).addScaledVector(right, -turnInput);
 	      if (move.lengthSq() > 0.001) {
 	        move.normalize();
 	        const spd = this.keys.ShiftLeft || this.keys.ShiftRight ? 14 : 7.5;
 	        this.footPos.addScaledVector(move, spd * dt);
 	        this.footMesh.rotation.y = Math.atan2(move.x, move.z);
 	      }
-
 	      if (this.keys.Space && this.onGround) {
 	        this.footVelY = 7.5;
 	        this.onGround = false;
 	      }
 	      this.footVelY -= 20 * dt;
 	      this.footPos.y += this.footVelY * dt;
-
 	      this._resolveColliders(this.footPos, 0.75);
 	      const groundY = getGroundHeightAt(this.footPos.x, this.footPos.z);
 	      if (this.footPos.y <= groundY) {
@@ -49459,39 +50484,30 @@ void main() {
 	    } else if (this.mode === 'ambulance') {
 	      const grip = this.atmosphere.tireGrip;
 	      const accel = 24 * grip;
-	      if (fwdInput !== 0) {
-	        this.ambSpeed += fwdInput * accel * dt;
-	      } else {
-	        this.ambSpeed *= Math.exp(-3.2 * grip * dt);
-	      }
+	      if (fwdInput !== 0) this.ambSpeed += fwdInput * accel * dt;
+	      else this.ambSpeed *= Math.exp(-3.2 * grip * dt);
 	      this.ambSpeed = MathUtils.clamp(this.ambSpeed, -14, 30);
 
 	      if (Math.abs(this.ambSpeed) > 0.35) {
-	        const steerRate = 2.05 * grip * Math.sign(this.ambSpeed);
-	        this.ambYaw += turnInput * steerRate * dt;
+	        this.ambYaw += turnInput * 2.05 * grip * Math.sign(this.ambSpeed) * dt;
 	      }
+	      for (const w of this.ambWheels) w.rotation.x += this.ambSpeed * dt * 1.8;
 
-	      const dirX = Math.sin(this.ambYaw);
-	      const dirZ = Math.cos(this.ambYaw);
-	      const nextX = this.ambPos.x + dirX * this.ambSpeed * dt;
-	      const nextZ = this.ambPos.z + dirZ * this.ambSpeed * dt;
+	      const nextX = this.ambPos.x + Math.sin(this.ambYaw) * this.ambSpeed * dt;
+	      const nextZ = this.ambPos.z + Math.cos(this.ambYaw) * this.ambSpeed * dt;
 	      if (!isWaterArea(nextX, nextZ)) {
 	        this.ambPos.x = nextX;
 	        this.ambPos.z = nextZ;
 	      } else {
 	        this.ambSpeed *= -0.25;
 	      }
-
-	      this._resolveColliders(this.ambPos, 1.8);
+	      this._resolveColliders(this.ambPos, 1.85);
 	      this.ambPos.y = Math.max(0, getGroundHeightAt(this.ambPos.x, this.ambPos.z));
 	      this.ambMesh.position.copy(this.ambPos);
 	      this.ambMesh.rotation.y = this.ambYaw;
 	    } else if (this.mode === 'shikara') {
-	      if (fwdInput !== 0) {
-	        this.boatSpeed += fwdInput * 11 * dt;
-	      } else {
-	        this.boatSpeed *= Math.exp(-1.6 * dt);
-	      }
+	      if (fwdInput !== 0) this.boatSpeed += fwdInput * 11 * dt;
+	      else this.boatSpeed *= Math.exp(-1.6 * dt);
 	      this.boatSpeed = MathUtils.clamp(this.boatSpeed, -5, 13);
 	      this.boatYaw += turnInput * 1.45 * dt;
 
@@ -49509,27 +50525,31 @@ void main() {
 	      this.boatMesh.rotation.z = Math.sin(elapsed * 2.2) * 0.03;
 	    }
 
-	    // Siren lightbar animation
 	    if (this.sirenOn) {
 	      const flash = Math.sin(elapsed * 18) > 0;
-	      this.sirenRed.material.emissiveIntensity = flash ? 3.5 : 0.2;
-	      this.sirenBlue.material.emissiveIntensity = flash ? 0.2 : 3.5;
+	      this.sirenRed.material.emissiveIntensity = flash ? 2.8 : 0.2;
+	      this.sirenBlue.material.emissiveIntensity = flash ? 0.2 : 2.8;
 	    } else {
 	      this.sirenRed.material.emissiveIntensity = 0.2;
 	      this.sirenBlue.material.emissiveIntensity = 0.2;
 	    }
 
-	    // Frame-rate independent smooth follow camera (camera-systems skill)
+	    const targetFov = this.mode === 'ambulance' ? 62 + Math.min(12, Math.abs(this.ambSpeed) * 0.45) : 60;
+	    if (Math.abs(targetFov - this.camera.fov) > 0.05) {
+	      this.camera.fov += (targetFov - this.camera.fov) * (1 - Math.exp(-6 * dt));
+	      this.camera.updateProjectionMatrix();
+	    }
+
 	    const target = this.getActivePosition();
-	    const camDist = this.mode === 'foot' ? 8.5 : 13.5;
-	    const camHeightOffset = this.mode === 'foot' ? 1.8 : 2.5;
+	    const camDist = this.mode === 'foot' ? 7.2 : 10.6;
+	    const camHeightOffset = this.mode === 'foot' ? 1.65 : 2.1;
 	    const desiredCam = new Vector3(
 	      target.x + Math.sin(this.yaw) * Math.cos(this.pitch) * camDist,
-	      Math.max(getGroundHeightAt(target.x, target.z) + 1.2, target.y + camHeightOffset + Math.sin(this.pitch) * camDist),
+	      Math.max(getGroundHeightAt(target.x, target.z) + 1.1, target.y + camHeightOffset + Math.sin(this.pitch) * camDist),
 	      target.z + Math.cos(this.yaw) * Math.cos(this.pitch) * camDist
 	    );
 
-	    const alpha = 1 - Math.exp(-9 * dt);
+	    const alpha = 1 - Math.exp(-9.5 * dt);
 	    this.camPos.lerp(desiredCam, alpha);
 	    const desiredLook = new Vector3(target.x, target.y + camHeightOffset, target.z);
 	    this.camLook.lerp(desiredLook, alpha);
@@ -49561,7 +50581,7 @@ void main() {
 	      { label: 'Houseboat Row Alpha', x: 124, z: -26, radius: 12 },
 	      { label: 'Mid-Lake Houseboat', x: 152, z: -55, radius: 12 },
 	      { label: 'Hazratbal Channel', x: 146, z: -120, radius: 13 },
-	      { label: 'Return to Boulevard Ghat', x: 96, z: 25, radius: 12 }
+	      { label: 'Return to Boulevard Ghat', x: 108, z: 25, radius: 12 }
 	    ]
 	  },
 	  {
@@ -49618,9 +50638,9 @@ void main() {
 	    if (m.recommendedMode) {
 	      playerController.setMode(m.recommendedMode);
 	      if (m.id === 'boulevard_dispatch' || m.id === 'old_city_supply') {
-	        playerController.teleportTo(-125, 35);
+	        playerController.teleportTo(-112, 35);
 	      } else if (m.id === 'dal_rescue') {
-	        playerController.teleportTo(96, 25);
+	        playerController.teleportTo(108, 25);
 	      }
 	    }
 	    this._syncBeacon();
@@ -49674,41 +50694,45 @@ void main() {
 
 	function initApp() {
 	  const mount = document.getElementById('viewport');
+	  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
 	  const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-	  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	  renderer.setPixelRatio(dpr);
 	  renderer.setSize(window.innerWidth, window.innerHeight);
 	  renderer.shadowMap.enabled = true;
 	  renderer.shadowMap.type = PCFSoftShadowMap;
 	  renderer.toneMapping = ACESFilmicToneMapping;
-	  renderer.toneMappingExposure = 1.08;
+	  renderer.toneMappingExposure = 0.92;
 	  mount.appendChild(renderer.domElement);
 
 	  const scene = new Scene();
-	  const camera = new PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.4, 950);
+	  const camera = new PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.4, 1400);
 
-	  const hemiLight = new HemisphereLight(0xcfe4ff, 0x3b4436, 0.85);
+	  const hemiLight = new HemisphereLight(0xcfe4ff, 0x3b4436, 0.55);
 	  scene.add(hemiLight);
 
-	  const sunLight = new DirectionalLight(0xfff1d6, 2.2);
+	  const sunLight = new DirectionalLight(0xfff1d6, 1.75);
 	  sunLight.castShadow = true;
-	  sunLight.shadow.mapSize.set(2048, 2048);
-	  sunLight.shadow.camera.near = 10;
-	  sunLight.shadow.camera.far = 520;
-	  const d = 190;
+	  sunLight.shadow.mapSize.set(1024, 1024);
+	  sunLight.shadow.camera.near = 5;
+	  sunLight.shadow.camera.far = 320;
+	  const d = 85;
 	  sunLight.shadow.camera.left = -d;
 	  sunLight.shadow.camera.right = d;
 	  sunLight.shadow.camera.top = d;
 	  sunLight.shadow.camera.bottom = -d;
-	  sunLight.shadow.bias = -6e-4;
+	  sunLight.shadow.bias = -5e-4;
+	  sunLight.shadow.normalBias = 0.03;
 	  scene.add(sunLight);
+	  scene.add(sunLight.target);
 
-	  const { waterMaterial, colliders, worldRefs } = buildSrinagarWorld(scene);
-	  const atmosphere = new KashmirAtmosphere(scene, sunLight, hemiLight, waterMaterial, worldRefs);
+	  const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+	  const { waterMaterial, colliders, worldRefs } = buildSrinagarWorld(scene, maxAnisotropy);
+	  const atmosphere = new KashmirAtmosphere(scene, renderer, sunLight, hemiLight, waterMaterial, worldRefs);
 	  const traffic = new TrafficAndShikaras(scene);
 	  const player = new PlayerController(scene, camera, colliders, atmosphere);
 	  const missions = new MissionSystem(scene);
 
-	  // Wire HUD Controls
 	  const seasonSelect = document.getElementById('season-select');
 	  const timeSlider = document.getElementById('time-slider');
 	  const timeLabel = document.getElementById('time-label');
@@ -49720,6 +50744,9 @@ void main() {
 	  const sirenBtn = document.getElementById('btn-siren');
 	  const minimap = document.getElementById('minimap');
 	  const mctx = minimap.getContext('2d');
+
+	  timeSlider.value = '16.0';
+	  timeLabel.textContent = '16:00';
 
 	  const formatTime = (h) => {
 	    const hrs = Math.floor(h);
@@ -49771,7 +50798,6 @@ void main() {
 	    missionRow.appendChild(b);
 	  }
 
-	  // Mobile touch D-pad
 	  document.querySelectorAll('[data-touch]').forEach((btn) => {
 	    const code = btn.getAttribute('data-touch');
 	    const down = (e) => { e.preventDefault(); player.setTouchInput(code, true); };
@@ -49790,11 +50816,11 @@ void main() {
 	  function nearestDistrict(pos) {
 	    let best = SRINAGAR_DISTRICTS[0];
 	    let bestD = Infinity;
-	    for (const d of SRINAGAR_DISTRICTS) {
-	      const dist = Math.hypot(pos.x - d.x, pos.z - d.z);
-	      if (dist < bestD) {
-	        bestD = dist;
-	        best = d;
+	    for (const dist of SRINAGAR_DISTRICTS) {
+	      const len = Math.hypot(pos.x - dist.x, pos.z - dist.z);
+	      if (len < bestD) {
+	        bestD = len;
+	        best = dist;
 	      }
 	    }
 	    return best.name;
@@ -49804,25 +50830,18 @@ void main() {
 	    const w = minimap.width;
 	    const h = minimap.height;
 	    mctx.clearRect(0, 0, w, h);
-
-	    // Land & Dal Lake stylized backdrop
-	    mctx.fillStyle = '#14202b';
+	    mctx.fillStyle = '#0d1824';
 	    mctx.fillRect(0, 0, w, h);
 
-	    const toMap = (wx, wz) => [
-	      ((wx + 240) / 540) * w,
-	      ((wz + 250) / 490) * h
-	    ];
+	    const toMap = (wx, wz) => [((wx + 240) / 540) * w, ((wz + 250) / 490) * h];
 
-	    // Dal Lake polygon tint
 	    const [dx, dz] = toMap(190, -70);
-	    mctx.fillStyle = 'rgba(14, 116, 144, 0.55)';
+	    mctx.fillStyle = 'rgba(14, 116, 144, 0.58)';
 	    mctx.beginPath();
 	    mctx.ellipse(dx, dz, 42, 66, 0, 0, Math.PI * 2);
 	    mctx.fill();
 
-	    // Jhelum River line
-	    mctx.strokeStyle = 'rgba(14, 116, 144, 0.65)';
+	    mctx.strokeStyle = 'rgba(14, 116, 144, 0.68)';
 	    mctx.lineWidth = 6;
 	    mctx.beginPath();
 	    const [j1x, j1y] = toMap(-230, 81);
@@ -49831,16 +50850,14 @@ void main() {
 	    mctx.lineTo(j2x, j2y);
 	    mctx.stroke();
 
-	    // Landmarks
-	    for (const d of SRINAGAR_DISTRICTS) {
-	      const [mx, my] = toMap(d.x, d.z);
-	      mctx.fillStyle = d.color;
+	    for (const dist of SRINAGAR_DISTRICTS) {
+	      const [mx, my] = toMap(dist.x, dist.z);
+	      mctx.fillStyle = dist.color;
 	      mctx.beginPath();
 	      mctx.arc(mx, my, 3, 0, Math.PI * 2);
 	      mctx.fill();
 	    }
 
-	    // Active Mission Waypoint
 	    const wp = missions.getActiveWaypoint();
 	    if (wp) {
 	      const [wx, wy] = toMap(wp.x, wp.z);
@@ -49851,7 +50868,6 @@ void main() {
 	      mctx.stroke();
 	    }
 
-	    // Player dot
 	    const [px, py] = toMap(pos.x, pos.z);
 	    mctx.fillStyle = '#ffffff';
 	    mctx.beginPath();
@@ -49874,7 +50890,6 @@ void main() {
 	    atmosphere.update(dt, pPos, elapsed);
 	    missions.update(dt, elapsed, pPos);
 
-	    // Update HUD
 	    hudMode.textContent = player.mode === 'ambulance' ? 'Ambulance SUV' : player.mode === 'shikara' ? 'Dal Shikara' : 'On Foot';
 	    hudDistrict.textContent = nearestDistrict(pPos);
 	    hudSpeed.textContent = `${Math.round(player.getSpeedKmh())} km/h`;
